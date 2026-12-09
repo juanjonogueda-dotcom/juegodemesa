@@ -1,0 +1,44 @@
+{
+  "_nota": "CONTENIDO DE RELLENO. Reemplaza este archivo (o solo el arreglo 'questions') con el contenido real. Formato por pregunta: id, type (trivia | adivina | vf), prompt, options (omitir en vf), answer (indice de la opcion correcta; en vf 0 = Verdadero, 1 = Falso), explain (opcional), clues (solo adivina: pistas que se van revelando), image (opcional: URL o emoji).",
+  "types": {
+    "trivia": { "label": "Trivia", "emoji": "🧠", "intro": "Una sola respuesta es correcta. Las demas son trampas con buena intencion." },
+    "adivina": { "label": "Adivina el proyecto", "emoji": "🏛️", "intro": "Las pistas aparecen con el tiempo. Mientras antes adivines, mas puntos." },
+    "vf": { "label": "Verdadero o falso", "emoji": "⚖️", "intro": "Sin matices. O es cierto o es mentira." }
+  },
+  "copy": {
+    "up": [
+      "¡Avanza {n}! Que nadie diga que fue suerte.",
+      "Mueve la ficha {n}. Presume con moderacion.",
+      "{n} hacia adelante. La obra va en tiempo y forma (por primera vez)."
+    ],
+    "down": [
+      "Retrocede {n}. Es por tu bien.",
+      "Para atras {n}. Hasta la mejor arquitectura tiene derrumbes.",
+      "Regresa {n}. Aqui no hubo dictamen estructural favorable."
+    ],
+    "stay": [
+      "Te quedas donde estas. Estabilidad estructural.",
+      "Sin movimiento. La ficha agradece el descanso."
+    ]
+  },
+  "questions": [
+    { "id": "demo-t1", "type": "trivia", "prompt": "[DEMO] ¿Que material se usa tradicionalmente en las piezas de barro de este juego?", "options": ["Arcilla", "Titanio", "Gelatina", "Telgopor"], "answer": 0, "explain": "Pregunta de relleno." },
+    { "id": "demo-t2", "type": "trivia", "prompt": "[DEMO] ¿Cual de estos es un elemento estructural?", "options": ["Columna", "Cojin", "Cortina", "Maceta"], "answer": 0 },
+    { "id": "demo-t3", "type": "trivia", "prompt": "[DEMO] ¿Como se llama el dibujo que muestra un edificio cortado a la mitad?", "options": ["Planta", "Corte", "Boceto de servilleta", "Collage"], "answer": 1 },
+    { "id": "demo-t4", "type": "trivia", "prompt": "[DEMO] ¿Que significa 'render' en arquitectura?", "options": ["Una imagen generada para visualizar un proyecto", "Un tipo de concreto", "Un permiso de obra", "Una herramienta de albanil"], "answer": 0 },
+    { "id": "demo-t5", "type": "trivia", "prompt": "[DEMO] ¿Cual de estos NO suele aparecer en un plano?", "options": ["Cotas", "Ejes", "Olor a pintura fresca", "Escala"], "answer": 2 },
+    { "id": "demo-t6", "type": "trivia", "prompt": "[DEMO] ¿Cuantos lados tiene un hexagono?", "options": ["5", "6", "7", "8"], "answer": 1 },
+
+    { "id": "demo-a1", "type": "adivina", "image": "🏠", "prompt": "[DEMO] ¿Que proyecto es?", "clues": ["Esta en una ciudad con mucho sol.", "Tiene muros gruesos de color tierra.", "Los vecinos dicen que parece una galleta."], "options": ["Casa Galleta", "Torre Espiral", "Museo del Aire", "Pabellon Sombra"], "answer": 0 },
+    { "id": "demo-a2", "type": "adivina", "image": "🌉", "prompt": "[DEMO] ¿Que proyecto es?", "clues": ["Conecta dos orillas.", "Se camina, no se maneja.", "Sus barandales son de madera."], "options": ["Puente Peatonal Norte", "Mercado Alto", "Escuela Rio", "Biblioteca Pliegue"], "answer": 0 },
+    { "id": "demo-a3", "type": "adivina", "image": "🏫", "prompt": "[DEMO] ¿Que proyecto es?", "clues": ["Sirve para aprender.", "Tiene patios en vez de pasillos.", "Los salones se abren al jardin."], "options": ["Escuela Patio", "Hotel Duna", "Capilla Luz", "Galeria Doble"], "answer": 0 },
+    { "id": "demo-a4", "type": "adivina", "image": "⛪", "prompt": "[DEMO] ¿Que proyecto es?", "clues": ["Es pequeno.", "La luz entra por una sola rendija.", "Todos guardan silencio ahi."], "options": ["Capilla Rendija", "Mercado Sol", "Torre Nube", "Casa Cubo"], "answer": 0 },
+
+    { "id": "demo-v1", "type": "vf", "prompt": "[DEMO] Una escala 1:100 significa que 1 cm en el plano son 100 cm reales.", "answer": 0, "explain": "Cierto: 1 cm = 1 m." },
+    { "id": "demo-v2", "type": "vf", "prompt": "[DEMO] El concreto se seca con el sol, por eso no se puede construir en invierno.", "answer": 1, "explain": "Falso: fragua por reaccion quimica, no solo se 'seca'." },
+    { "id": "demo-v3", "type": "vf", "prompt": "[DEMO] Un arquitecto tambien puede dibujar a mano alzada.", "answer": 0 },
+    { "id": "demo-v4", "type": "vf", "prompt": "[DEMO] Las maquetas siempre se hacen en escala 1:1.", "answer": 1 },
+    { "id": "demo-v5", "type": "vf", "prompt": "[DEMO] El barro cocido se llama terracota.", "answer": 0 },
+    { "id": "demo-v6", "type": "vf", "prompt": "[DEMO] Todos los edificios necesitan puertas.", "answer": 1, "explain": "Hay quien opina que una ventana grande tambien sirve. (Protección Civil no.)" }
+  ]
+}
