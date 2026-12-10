@@ -6,7 +6,8 @@ const fail = (m) => { console.error('FALLO:', m); process.exit(1); };
 
 const staticPaths = [
   '/', '/style.css', '/app.js', '/minigames.js',
-  '/tablero/', '/tablero/board-data.json', '/tablero/board-svg.js', '/tablero/qr.js', '/tablero/city-drawing-tbe.jpg',
+  '/tablero/', '/tablero/board-data.json', '/tablero/board-svg.js', '/tablero/qr.js',
+  '/tablero/ciudad-imaginaria.webp', '/tablero/proyectos/01.jpg', '/tablero/proyectos/11.jpg', '/tablero/proyectos/27.jpg',
 ];
 for (const p of staticPaths) {
   const res = await fetch(BASE + p);

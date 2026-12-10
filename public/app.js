@@ -435,6 +435,47 @@ const teamOf = (id) => S.config.teams.find((t) => t.id === id) || { name: '?', c
 const teamName = (t) => pickLang(t.name, t.nameEn);
 const tileOf = (idx) => (boardData && boardData.tiles[idx]) || { id: idx + 1, name: `${L('spaceWord')} ${idx + 1}`, nameEn: `Space ${idx + 1}` };
 const tileName = (tl) => pickLang(tl.name, tl.nameEn);
+const catOf = (id) => (boardData && boardData.categories && boardData.categories.find((c) => c.id === id)) || { name: '', nameEn: '', color: '#000000' };
+const normStr = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+function tileForQuestion(q) {
+  if (!q || !boardData || !boardData.tiles) return null;
+  const ansText = (Array.isArray(q.options) && q.answer !== undefined) ? q.options[q.answer] : '';
+  const hay = normStr([ansText, q.secret, q.secretEn, q.prompt, q.explain].filter(Boolean).join(' '));
+  if (!hay) return null;
+  let best = null;
+  let bestLen = 0;
+  for (const tl of boardData.tiles) {
+    if (!tl.image) continue;
+    const keys = [tl.name, tl.nameEn, tl.project, tl.projectEn]
+      .map(normStr)
+      .filter((k) => k.length >= 5);
+    for (const k of keys) {
+      if (hay.includes(k) && k.length > bestLen) {
+        best = tl;
+        bestLen = k.length;
+      }
+    }
+  }
+  return best;
+}
+
+function projectPlateHTML(tl) {
+  if (!tl || !tl.image) return '';
+  const cat = catOf(tl.category);
+  const loc = pickLang(tl.location, tl.locationEn);
+  const yr = pickLang(tl.year, tl.yearEn);
+  const catLbl = pickLang(cat.name, cat.nameEn);
+  const meta = [catLbl, yr, loc].filter(Boolean).join(' · ');
+  return `<div class="project-plate">
+    <img src="${esc(tl.image)}" alt="${esc(tileName(tl))}" style="--cat:${cat.color || '#000000'}" loading="lazy">
+    <div class="project-plate-meta">
+      <span class="kicker">${L('spaceWord')} ${String(tl.id).padStart(2, '0')}</span>
+      <b><span style="color:${cat.inkColor || cat.color || '#000000'};font-style:normal">+ </span>${esc(tileName(tl))}</b>
+      ${meta ? `<small>${esc(meta)}</small>` : ''}
+    </div>
+  </div>`;
+}
 const chip = (t, on, act) => `<button class="chip ${on ? 'on' : ''}" style="--c:${t.color}" ${act || ''}><span class="dot" style="--c:${t.color}"></span><i>${esc(teamName(t))}</i></button>`;
 const teamTag = (t) => `<span class="row" style="gap:7px"><span class="dot" style="--c:${t.color}"></span><i>${esc(teamName(t))}</i></span>`;
 
@@ -459,7 +500,7 @@ function boardHTML() {
     const svg = window.TBEBoardSVG.renderBoardSvg(boardData, {
       mode: 'art',
       lang,
-      artHref: '/tablero/city-drawing-tbe.jpg',
+      artHref: '/tablero/ciudad-imaginaria.webp',
       qrUrl: `${location.origin}/?c=${S.code}`,
       roomCode: S.code,
       activeStarTileId: (S.starTile ?? 10) + 1,
@@ -639,6 +680,7 @@ function questionHTML(interactive) {
     return `<div class="section flush">
       <div class="row between"><span class="kicker">${L('mapResults')}</span><span class="muted italic">${esc(placeLbl || '')}</span></div>
       <div class="map-wrap">${MG.renderMapRevealSvg(q.mapScope, q.tx, q.ty, res, lang, placeLbl)}</div>
+      ${projectPlateHTML(tileForQuestion(q))}
       ${qExplain ? `<p class="explain-note">${esc(qExplain)}</p>` : ''}
       ${res.slice(0, 6).map((r, i) => `<div class="rank">
         <div class="pos">${i + 1}</div>
@@ -675,6 +717,7 @@ function questionHTML(interactive) {
       <span class="kicker">${L('scaleResults')}</span>
       <div class="scale-wrap" style="max-width:360px;margin:0 auto">${MG.renderScaleSvg(q.scene, q.target, q.target, res)}</div>
       ${unitLbl ? `<p class="muted center italic">${esc(unitLbl)}</p>` : ''}
+      ${projectPlateHTML(tileForQuestion(q))}
       ${qExplain ? `<p class="explain-note">${esc(qExplain)}</p>` : ''}
       ${res.slice(0, 6).map((r, i) => `<div class="rank">
         <div class="pos">${i + 1}</div>
@@ -747,6 +790,7 @@ function questionHTML(interactive) {
       <div class="row between"><span class="kicker">${L('sketchArtist')} ${esc(artistName)}</span><span class="star-pill">${esc(rightAns)}</span></div>
       <div id="sketch-view-mount"></div>
       ${isDrawer && my ? `<p class="muted center">${L('sketchYouDrew')} ${my.guessedBy || 0} · +${my.pts || 0} pts</p>` : ''}
+      ${projectPlateHTML(tileForQuestion(q))}
       ${qExplain ? `<p class="explain-note">${esc(qExplain)}</p>` : ''}
     </div>`;
   }
@@ -802,6 +846,7 @@ function questionHTML(interactive) {
     <div class="prompt">${esc(qPrompt)}</div>
     ${clues}
     <div class="opts ${(qOptions || []).length === 2 ? 'two' : ''}">${opts}</div>
+    ${reveal ? projectPlateHTML(tileForQuestion(q)) : ''}
     ${reveal && qExplain ? `<p class="explain-note">${esc(qExplain)}</p>` : ''}
   </div>`;
 }
@@ -986,7 +1031,7 @@ function playerView() {
           <div class="move-big ${mv > 0 ? 'up' : mv < 0 ? 'down' : ''}">${mv > 0 ? L('advance') + mv : mv < 0 ? L('retreat') + Math.abs(mv) : L('stay')}</div>
           <p class="muted">${esc(pickLang(mine.text, mine.textEn))}</p>
           ${curTl ? `<span class="star-pill">${L('spaceWord')} ${String(curTl.id).padStart(2, '0')} · ${esc(tileName(curTl))}</span>` : `<span class="kicker">${L('nowAtSpace')} ${mine.to + 1}</span>`}
-        </div>`
+        </div>${curTl ? projectPlateHTML(curTl) : ''}`
       : `<div class="section center"><p class="muted">${L('didNotPlay')}</p></div>`;
     return roundHeader() + timerHTML() + diceAndEventBannerHTML() + big +
       `<div class="section flush"><span class="kicker">${L('roundRanking')}</span>${rankingHTML(me.team)}</div>` +
@@ -1018,7 +1063,7 @@ function homeView() {
       <div class="wordmark">Tatiana<br>Bilbao<br>ESTUDIO</div>
       <span class="kicker" style="text-align:right">${L('edition')}</span>
     </div>
-    <img class="home-art" src="/tablero/city-drawing-tbe.jpg" alt="Tatiana Bilbao Estudio" onerror="this.style.display='none'">
+    <img class="home-art" src="/tablero/ciudad-imaginaria.webp" alt="Tatiana Bilbao Estudio — Ciudad Imaginaria" onerror="this.style.display='none'">
     <p class="muted italic">${L('homeSub')}</p>
     <div class="section flush">
       <span class="kicker">${L('joinTitle')}</span>

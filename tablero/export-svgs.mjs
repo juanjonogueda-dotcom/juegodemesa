@@ -1,6 +1,6 @@
 /**
- * Exporta los 3 archivos SVG de 60x60 cm en español (estilo tatianabilbao.com):
- *  - tablero/tablero-tbe-web-60x60cm.svg   (blanco puro + dibujo a línea + 8 categorías)
+ * Exporta los 3 archivos SVG de 60x60 cm en español (100% proyectos reales de tatianabilbao.com):
+ *  - tablero/tablero-tbe-web-60x60cm.svg   (27 fotos/collages reales + Ciudad Imaginaria oficial embebidos)
  *  - tablero/tablero-tbe-color-60x60cm.svg (vectorial puro minimalista)
  *  - tablero/tablero-tbe-laser-60x60cm.svg (corte láser + 4 módulos 30x30 cm)
  * Uso: node tablero/export-svgs.mjs [url-del-juego-para-el-qr]
@@ -19,10 +19,20 @@ const { renderBoardSvg } = globalThis.TBEBoardSVG;
 const board = JSON.parse(fs.readFileSync(path.join(pubTablero, 'board-data.json'), 'utf8'));
 const qrUrl = process.argv[2] || 'https://tatianabilbao.com';
 
-const artPath = path.join(pubTablero, 'city-drawing-tbe.jpg');
-const artDataUri = 'data:image/jpeg;base64,' + fs.readFileSync(artPath).toString('base64');
+// Embed official Ciudad Imaginaria + all 27 real project images so the 60x60cm SVG is 100% self-contained!
+const artPath = path.join(pubTablero, 'ciudad-imaginaria.webp');
+const artDataUri = 'data:image/webp;base64,' + fs.readFileSync(artPath).toString('base64');
 
-const webStyleSvg = renderBoardSvg(board, { mode: 'art', lang: 'es', artHref: artDataUri, showModules: false, qrUrl });
+const imageMap = {};
+for (const tile of board.tiles) {
+  const num = String(tile.id).padStart(2, '0');
+  const p = path.join(pubTablero, 'proyectos', `${num}.jpg`);
+  if (fs.existsSync(p)) {
+    imageMap[tile.id] = 'data:image/jpeg;base64,' + fs.readFileSync(p).toString('base64');
+  }
+}
+
+const webStyleSvg = renderBoardSvg(board, { mode: 'art', lang: 'es', artHref: artDataUri, imageMap, showModules: false, qrUrl });
 const cleanSvg = renderBoardSvg(board, { mode: 'color', lang: 'es', showModules: false, qrUrl });
 const laserSvg = renderBoardSvg(board, { mode: 'laser', lang: 'es', showModules: true, qrUrl });
 
@@ -31,4 +41,4 @@ fs.writeFileSync(path.join(__dirname, 'tablero-tbe-web-60x60cm.svg'), xmlHead + 
 fs.writeFileSync(path.join(__dirname, 'tablero-tbe-color-60x60cm.svg'), xmlHead + cleanSvg, 'utf8');
 fs.writeFileSync(path.join(__dirname, 'tablero-tbe-laser-60x60cm.svg'), xmlHead + laserSvg, 'utf8');
 
-console.log('Tableros 60x60 cm exportados en español (QR -> ' + qrUrl + ')');
+console.log(`Tableros 60x60 cm exportados en español con ${Object.keys(imageMap).length} proyectos reales de tatianabilbao.com (QR -> ${qrUrl})`);

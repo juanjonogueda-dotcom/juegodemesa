@@ -3,35 +3,180 @@
   "subtitle": "Juego de Mesa · Edición Navidad",
   "subtitleEn": "Board Game · Christmas Edition",
   "studio": "Tatiana Bilbao Estudio",
-  "dimensionsCm": { "width": 60, "height": 60 },
-  "viewBox": { "width": 1200, "height": 1200 },
+  "dimensionsCm": {
+    "width": 60,
+    "height": 60
+  },
+  "viewBox": {
+    "width": 1200,
+    "height": 1200
+  },
   "categories": [
-    { "id": "density", "name": "Densidad", "nameEn": "Density", "color": "#f22100" },
-    { "id": "domesticity", "name": "Domesticidad", "nameEn": "Domesticity", "color": "#00a600" },
-    { "id": "social_landscape", "name": "Paisaje Social", "nameEn": "Social Landscape", "color": "#ffce2f", "inkColor": "#c99a00" },
-    { "id": "education", "name": "Educación", "nameEn": "Education", "color": "#9625a6" },
-    { "id": "hospitality", "name": "Hospitalidad", "nameEn": "Hospitality", "color": "#a96800" },
-    { "id": "religious", "name": "Religioso", "nameEn": "Religious", "color": "#000000" },
-    { "id": "culture", "name": "Cultura", "nameEn": "Culture", "color": "#838383" },
-    { "id": "affordability", "name": "Vivienda Asequible", "nameEn": "Affordability", "color": "#204aff" }
+    {
+      "id": "density",
+      "name": "Densidad",
+      "nameEn": "Density",
+      "color": "#f22100"
+    },
+    {
+      "id": "domesticity",
+      "name": "Domesticidad",
+      "nameEn": "Domesticity",
+      "color": "#00a600"
+    },
+    {
+      "id": "social_landscape",
+      "name": "Paisaje Social",
+      "nameEn": "Social Landscape",
+      "color": "#ffce2f",
+      "inkColor": "#c99a00"
+    },
+    {
+      "id": "education",
+      "name": "Educación",
+      "nameEn": "Education",
+      "color": "#9625a6"
+    },
+    {
+      "id": "hospitality",
+      "name": "Hospitalidad",
+      "nameEn": "Hospitality",
+      "color": "#a96800"
+    },
+    {
+      "id": "religious",
+      "name": "Religioso",
+      "nameEn": "Religious",
+      "color": "#000000"
+    },
+    {
+      "id": "culture",
+      "name": "Cultura",
+      "nameEn": "Culture",
+      "color": "#838383"
+    },
+    {
+      "id": "affordability",
+      "name": "Vivienda Asequible",
+      "nameEn": "Affordability",
+      "color": "#204aff"
+    }
   ],
   "teams": [
-    { "id": "density", "name": "Densidad", "nameEn": "Density", "clayDetail": "Base Roja (#f22100) · Rollo de planos", "color": "#f22100", "emoji": "●" },
-    { "id": "domesticity", "name": "Domesticidad", "nameEn": "Domesticity", "clayDetail": "Base Verde (#00a600) · Plantita", "color": "#00a600", "emoji": "●" },
-    { "id": "social", "name": "Paisaje Social", "nameEn": "Social Landscape", "clayDetail": "Base Amarilla (#e0ad00) · Pez / ola", "color": "#e0ad00", "emoji": "●" },
-    { "id": "education", "name": "Educación", "nameEn": "Education", "clayDetail": "Base Morada (#9625a6) · Ladrillo", "color": "#9625a6", "emoji": "●" },
-    { "id": "affordability", "name": "Vivienda", "nameEn": "Affordability", "clayDetail": "Base Azul (#204aff) · Taza de café", "color": "#204aff", "emoji": "●" },
-    { "id": "hospitality", "name": "Hospitalidad", "nameEn": "Hospitality", "clayDetail": "Base Ocre (#a96800) · Piñata", "color": "#a96800", "emoji": "●" }
+    {
+      "id": "density",
+      "name": "Densidad",
+      "nameEn": "Density",
+      "clayDetail": "Base Roja (#f22100) · Rollo de planos",
+      "color": "#f22100",
+      "emoji": "●"
+    },
+    {
+      "id": "domesticity",
+      "name": "Domesticidad",
+      "nameEn": "Domesticity",
+      "clayDetail": "Base Verde (#00a600) · Plantita",
+      "color": "#00a600",
+      "emoji": "●"
+    },
+    {
+      "id": "social",
+      "name": "Paisaje Social",
+      "nameEn": "Social Landscape",
+      "clayDetail": "Base Amarilla (#e0ad00) · Pez / ola",
+      "color": "#e0ad00",
+      "emoji": "●"
+    },
+    {
+      "id": "education",
+      "name": "Educación",
+      "nameEn": "Education",
+      "clayDetail": "Base Morada (#9625a6) · Ladrillo",
+      "color": "#9625a6",
+      "emoji": "●"
+    },
+    {
+      "id": "affordability",
+      "name": "Vivienda",
+      "nameEn": "Affordability",
+      "clayDetail": "Base Azul (#204aff) · Taza de café",
+      "color": "#204aff",
+      "emoji": "●"
+    },
+    {
+      "id": "hospitality",
+      "name": "Hospitalidad",
+      "nameEn": "Hospitality",
+      "clayDetail": "Base Ocre (#a96800) · Piñata",
+      "color": "#a96800",
+      "emoji": "●"
+    }
   ],
   "tileTypes": {
-    "start": { "label": "Inicio · Estudio", "labelEn": "Start · Studio", "short": "Inicio", "shortEn": "Start", "effect": "Salida · Al completar vuelta recibes bonus.", "effectEn": "Starting space · Complete a lap for a bonus." },
-    "project": { "label": "Proyecto", "labelEn": "Project", "short": "Proyecto", "shortEn": "Project", "effect": "Proyecto TBE · Avanza +1 casilla extra si contestas el reto.", "effectEn": "TBE Project · Advance +1 extra space if you pass the challenge." },
-    "minigame": { "label": "Microjuego", "labelEn": "Minigame", "short": "Microjuego", "shortEn": "Minigame", "effect": "¡Todos al celular! El 1.º avanza +3, el último retrocede −1.", "effectEn": "Everyone on phones! 1st advances +3, last moves back −1." },
-    "collage": { "label": "Collage", "labelEn": "Collage", "short": "Collage", "shortEn": "Collage", "effect": "Reto creativo de Collage Exprés en celular.", "effectEn": "Creative Express Collage challenge on phones." },
-    "hazard": { "label": "Revisión", "labelEn": "Revision", "short": "Revisión", "shortEn": "Revision", "effect": "Cambio de programa · Retrocede 1 o 2 casillas.", "effectEn": "Program change · Move back 1 or 2 spaces." },
-    "event": { "label": "Evento TBE", "labelEn": "TBE Event", "short": "Evento", "shortEn": "Event", "effect": "Gira la ruleta de eventos en la app.", "effectEn": "Spin the TBE chaos event wheel in the app." },
-    "junction": { "label": "Bifurcación", "labelEn": "Branch", "short": "Bifurcación", "shortEn": "Branch", "effect": "Elige entre la ruta principal o el atajo.", "effectEn": "Choose between the main loop or the shortcut." },
-    "star_spot": { "label": "Hito · Obra", "labelEn": "Milestone", "short": "Maqueta de Oro", "shortEn": "Golden Model", "effect": "Posible sede de la Maqueta de Oro (estrella Mario Party).", "effectEn": "Possible Golden Model landmark (Mario Party star)." }
+    "start": {
+      "label": "Inicio · Estudio",
+      "labelEn": "Start · Studio",
+      "short": "Inicio",
+      "shortEn": "Start",
+      "effect": "Salida · Al completar vuelta recibes bonus.",
+      "effectEn": "Starting space · Complete a lap for a bonus."
+    },
+    "project": {
+      "label": "Proyecto",
+      "labelEn": "Project",
+      "short": "Proyecto",
+      "shortEn": "Project",
+      "effect": "Proyecto TBE · Avanza +1 casilla extra si contestas el reto.",
+      "effectEn": "TBE Project · Advance +1 extra space if you pass the challenge."
+    },
+    "minigame": {
+      "label": "Microjuego",
+      "labelEn": "Minigame",
+      "short": "Microjuego",
+      "shortEn": "Minigame",
+      "effect": "¡Todos al celular! El 1.º avanza +3, el último retrocede −1.",
+      "effectEn": "Everyone on phones! 1st advances +3, last moves back −1."
+    },
+    "collage": {
+      "label": "Collage",
+      "labelEn": "Collage",
+      "short": "Collage",
+      "shortEn": "Collage",
+      "effect": "Reto creativo de Collage Exprés en celular.",
+      "effectEn": "Creative Express Collage challenge on phones."
+    },
+    "hazard": {
+      "label": "Revisión",
+      "labelEn": "Revision",
+      "short": "Revisión",
+      "shortEn": "Revision",
+      "effect": "Cambio de programa · Retrocede 1 o 2 casillas.",
+      "effectEn": "Program change · Move back 1 or 2 spaces."
+    },
+    "event": {
+      "label": "Evento TBE",
+      "labelEn": "TBE Event",
+      "short": "Evento",
+      "shortEn": "Event",
+      "effect": "Gira la ruleta de eventos en la app.",
+      "effectEn": "Spin the TBE chaos event wheel in the app."
+    },
+    "junction": {
+      "label": "Bifurcación",
+      "labelEn": "Branch",
+      "short": "Bifurcación",
+      "shortEn": "Branch",
+      "effect": "Elige entre la ruta principal o el atajo.",
+      "effectEn": "Choose between the main loop or the shortcut."
+    },
+    "star_spot": {
+      "label": "Hito · Obra",
+      "labelEn": "Milestone",
+      "short": "Maqueta de Oro",
+      "shortEn": "Golden Model",
+      "effect": "Posible sede de la Maqueta de Oro (estrella Mario Party).",
+      "effectEn": "Possible Golden Model landmark (Mario Party star)."
+    }
   },
   "tiles": [
     {
@@ -48,9 +193,13 @@
       "type": "start",
       "x": 245,
       "y": 935,
-      "next": [2],
+      "next": [
+        2
+      ],
       "labelPos": "bottom",
-      "flavor": "Densidad · Punto de partida del circuito."
+      "flavor": "Densidad · Punto de partida del circuito.",
+      "image": "/tablero/proyectos/01.jpg",
+      "slug": "/projects/campos-eliseos"
     },
     {
       "id": 2,
@@ -66,9 +215,13 @@
       "type": "project",
       "x": 140,
       "y": 830,
-      "next": [3],
+      "next": [
+        3
+      ],
       "labelPos": "right",
-      "flavor": "Densidad · Vivienda urbana en San Miguel Chapultepec."
+      "flavor": "Densidad · Vivienda urbana en San Miguel Chapultepec.",
+      "image": "/tablero/proyectos/02.jpg",
+      "slug": "/projects/tornel-34"
     },
     {
       "id": 3,
@@ -84,9 +237,13 @@
       "type": "minigame",
       "x": 112,
       "y": 700,
-      "next": [4],
+      "next": [
+        4
+      ],
       "labelPos": "right",
-      "flavor": "Densidad · Microjuego grupal en celular."
+      "flavor": "Densidad · Microjuego grupal en celular.",
+      "image": "/tablero/proyectos/03.jpg",
+      "slug": "/projects/porte-de-montreuil"
     },
     {
       "id": 4,
@@ -102,9 +259,13 @@
       "type": "collage",
       "x": 122,
       "y": 565,
-      "next": [5],
+      "next": [
+        5
+      ],
       "labelPos": "right",
-      "flavor": "Densidad · Reto de Collage Exprés."
+      "flavor": "Densidad · Reto de Collage Exprés.",
+      "image": "/tablero/proyectos/04.jpg",
+      "slug": "/projects/olive-west-masterplan"
     },
     {
       "id": 5,
@@ -120,9 +281,14 @@
       "type": "junction",
       "x": 175,
       "y": 435,
-      "next": [6, 22],
+      "next": [
+        6,
+        22
+      ],
       "labelPos": "left",
-      "flavor": "Bifurcación 1: sigue a Domesticidad (06) o toma el Atajo Cultura (22)."
+      "flavor": "Bifurcación 1: sigue a Domesticidad (06) o toma el Atajo Cultura (22).",
+      "image": "/tablero/proyectos/05.jpg",
+      "slug": "/projects/silica-ii"
     },
     {
       "id": 6,
@@ -138,9 +304,13 @@
       "type": "project",
       "x": 205,
       "y": 295,
-      "next": [7],
+      "next": [
+        7
+      ],
       "labelPos": "left",
-      "flavor": "Domesticidad · Muros de tierra compactada frente al Lago de Chapala."
+      "flavor": "Domesticidad · Muros de tierra compactada frente al Lago de Chapala.",
+      "image": "/tablero/proyectos/06.jpg",
+      "slug": "/projects/ajijic-house"
     },
     {
       "id": 7,
@@ -156,9 +326,13 @@
       "type": "star_spot",
       "x": 305,
       "y": 185,
-      "next": [8],
+      "next": [
+        8
+      ],
       "labelPos": "top",
-      "flavor": "Domesticidad · Hito Maqueta de Oro."
+      "flavor": "Domesticidad · Hito Maqueta de Oro.",
+      "image": "/tablero/proyectos/07.jpg",
+      "slug": "/projects/los-terrenos"
     },
     {
       "id": 8,
@@ -174,9 +348,13 @@
       "type": "hazard",
       "x": 445,
       "y": 132,
-      "next": [9],
+      "next": [
+        9
+      ],
       "labelPos": "top",
-      "flavor": "Domesticidad · Cambio de programa: retrocede 1 casilla."
+      "flavor": "Domesticidad · Cambio de programa: retrocede 1 casilla.",
+      "image": "/tablero/proyectos/08.jpg",
+      "slug": "/projects/casa-escondida"
     },
     {
       "id": 9,
@@ -192,9 +370,13 @@
       "type": "minigame",
       "x": 595,
       "y": 120,
-      "next": [10],
+      "next": [
+        10
+      ],
       "labelPos": "top",
-      "flavor": "Domesticidad · ¡Todos al celular para el microjuego!"
+      "flavor": "Domesticidad · ¡Todos al celular para el microjuego!",
+      "image": "/tablero/proyectos/09.jpg",
+      "slug": "/projects/solo-house"
     },
     {
       "id": 10,
@@ -210,9 +392,13 @@
       "type": "project",
       "x": 745,
       "y": 134,
-      "next": [11],
+      "next": [
+        11
+      ],
       "labelPos": "top",
-      "flavor": "Domesticidad · Investigación habitacional en Alemania."
+      "flavor": "Domesticidad · Investigación habitacional en Alemania.",
+      "image": "/tablero/proyectos/10.jpg",
+      "slug": "/projects/ways-of-life"
     },
     {
       "id": 11,
@@ -228,9 +414,13 @@
       "type": "star_spot",
       "x": 885,
       "y": 190,
-      "next": [12],
+      "next": [
+        12
+      ],
       "labelPos": "top",
-      "flavor": "Paisaje Social · Pabellones entre la flora de Culiacán. Hito Maqueta de Oro."
+      "flavor": "Paisaje Social · Pabellones entre la flora de Culiacán. Hito Maqueta de Oro.",
+      "image": "/tablero/proyectos/11.jpg",
+      "slug": "/projects/botanical-garden"
     },
     {
       "id": 12,
@@ -246,9 +436,13 @@
       "type": "star_spot",
       "x": 995,
       "y": 298,
-      "next": [13],
+      "next": [
+        13
+      ],
       "labelPos": "right",
-      "flavor": "Paisaje Social · Ruina viva frente al mar. Hito Maqueta de Oro."
+      "flavor": "Paisaje Social · Ruina viva frente al mar. Hito Maqueta de Oro.",
+      "image": "/tablero/proyectos/12.jpg",
+      "slug": "/projects/mazatlan-aquarium"
     },
     {
       "id": 13,
@@ -264,9 +458,14 @@
       "type": "junction",
       "x": 1055,
       "y": 435,
-      "next": [14, 25],
+      "next": [
+        14,
+        25
+      ],
       "labelPos": "left",
-      "flavor": "Bifurcación 2: sigue a Educación (14) o toma el Atajo Sur (25)."
+      "flavor": "Bifurcación 2: sigue a Educación (14) o toma el Atajo Sur (25).",
+      "image": "/tablero/proyectos/13.jpg",
+      "slug": "/projects/pilgrim-s-route"
     },
     {
       "id": 14,
@@ -282,9 +481,13 @@
       "type": "hazard",
       "x": 1075,
       "y": 575,
-      "next": [15],
+      "next": [
+        15
+      ],
       "labelPos": "left",
-      "flavor": "Paisaje Social · Revisión de sitio: retrocede 1 casilla."
+      "flavor": "Paisaje Social · Revisión de sitio: retrocede 1 casilla.",
+      "image": "/tablero/proyectos/14.jpg",
+      "slug": "/projects/parque-ecologico-la-huasteca"
     },
     {
       "id": 15,
@@ -300,9 +503,13 @@
       "type": "minigame",
       "x": 1060,
       "y": 715,
-      "next": [16],
+      "next": [
+        16
+      ],
       "labelPos": "left",
-      "flavor": "Educación · ¡Microjuego grupal en el celular!"
+      "flavor": "Educación · ¡Microjuego grupal en el celular!",
+      "image": "/tablero/proyectos/15.jpg",
+      "slug": "/projects/estoa-udem"
     },
     {
       "id": 16,
@@ -318,9 +525,13 @@
       "type": "star_spot",
       "x": 1000,
       "y": 845,
-      "next": [17],
+      "next": [
+        17
+      ],
       "labelPos": "right",
-      "flavor": "Educación · Raíces académicas y ramas corporativas. Hito Maqueta de Oro."
+      "flavor": "Educación · Raíces académicas y ramas corporativas. Hito Maqueta de Oro.",
+      "image": "/tablero/proyectos/16.jpg",
+      "slug": "/projects/bioinnova"
     },
     {
       "id": 17,
@@ -336,9 +547,13 @@
       "type": "project",
       "x": 895,
       "y": 945,
-      "next": [18],
+      "next": [
+        18
+      ],
       "labelPos": "bottom",
-      "flavor": "Educación · Centro Cultural Álvaro Carrillo en Oaxaca."
+      "flavor": "Educación · Centro Cultural Álvaro Carrillo en Oaxaca.",
+      "image": "/tablero/proyectos/17.jpg",
+      "slug": "/projects/alvaro-carrillo-cultural-center"
     },
     {
       "id": 18,
@@ -354,9 +569,13 @@
       "type": "event",
       "x": 765,
       "y": 995,
-      "next": [19],
+      "next": [
+        19
+      ],
       "labelPos": "bottom",
-      "flavor": "Hospitalidad · Gira la Ruleta de Eventos TBE."
+      "flavor": "Hospitalidad · Gira la Ruleta de Eventos TBE.",
+      "image": "/tablero/proyectos/18.jpg",
+      "slug": "/projects/hotel-bacalar"
     },
     {
       "id": 19,
@@ -372,9 +591,13 @@
       "type": "star_spot",
       "x": 625,
       "y": 1005,
-      "next": [20],
+      "next": [
+        20
+      ],
       "labelPos": "bottom",
-      "flavor": "Religioso · Monasterio cisterciense en Alemania. Hito Maqueta de Oro."
+      "flavor": "Religioso · Monasterio cisterciense en Alemania. Hito Maqueta de Oro.",
+      "image": "/tablero/proyectos/19.jpg",
+      "slug": "/projects/kloster-maria-friedenshort"
     },
     {
       "id": 20,
@@ -390,9 +613,13 @@
       "type": "minigame",
       "x": 485,
       "y": 998,
-      "next": [21],
+      "next": [
+        21
+      ],
       "labelPos": "bottom",
-      "flavor": "Vivienda Asequible · Vivienda evolutiva modular. ¡Microjuego grupal!"
+      "flavor": "Vivienda Asequible · Vivienda evolutiva modular. ¡Microjuego grupal!",
+      "image": "/tablero/proyectos/20.jpg",
+      "slug": "/projects/housing"
     },
     {
       "id": 21,
@@ -408,9 +635,13 @@
       "type": "collage",
       "x": 365,
       "y": 975,
-      "next": [1],
+      "next": [
+        1
+      ],
       "labelPos": "bottom",
-      "flavor": "Cultura · Exposición en Pittsburgh. Reto Collage Exprés."
+      "flavor": "Cultura · Exposición en Pittsburgh. Reto Collage Exprés.",
+      "image": "/tablero/proyectos/21.jpg",
+      "slug": "/projects/city-of-rooms"
     },
     {
       "id": 22,
@@ -426,10 +657,14 @@
       "type": "event",
       "x": 330,
       "y": 392,
-      "next": [23],
+      "next": [
+        23
+      ],
       "labelPos": "bottom",
       "shortcut": true,
-      "flavor": "Atajo Cultura · Gira la Ruleta de Eventos TBE."
+      "flavor": "Atajo Cultura · Gira la Ruleta de Eventos TBE.",
+      "image": "/tablero/proyectos/22.jpg",
+      "slug": "/projects/architecture-from-outside-in"
     },
     {
       "id": 23,
@@ -445,10 +680,14 @@
       "type": "collage",
       "x": 510,
       "y": 312,
-      "next": [24],
+      "next": [
+        24
+      ],
       "labelPos": "top",
       "shortcut": true,
-      "flavor": "Atajo Cultura · Educación · Reto Collage Exprés."
+      "flavor": "Atajo Cultura · Educación · Reto Collage Exprés.",
+      "image": "/tablero/proyectos/23.jpg",
+      "slug": "/projects/juan-soriano-museum"
     },
     {
       "id": 24,
@@ -464,10 +703,14 @@
       "type": "hazard",
       "x": 705,
       "y": 302,
-      "next": [11],
+      "next": [
+        11
+      ],
       "labelPos": "top",
       "shortcut": true,
-      "flavor": "Atajo Cultura · Revisión de taller: retrocede 1 casilla."
+      "flavor": "Atajo Cultura · Revisión de taller: retrocede 1 casilla.",
+      "image": "/tablero/proyectos/24.jpg",
+      "slug": "/projects/mesa-para-cuantos"
     },
     {
       "id": 25,
@@ -483,10 +726,14 @@
       "type": "event",
       "x": 895,
       "y": 560,
-      "next": [26],
+      "next": [
+        26
+      ],
       "labelPos": "left",
       "shortcut": true,
-      "flavor": "Atajo Sur · Hospitalidad · Ruleta de Eventos TBE."
+      "flavor": "Atajo Sur · Hospitalidad · Ruleta de Eventos TBE.",
+      "image": "/tablero/proyectos/25.jpg",
+      "slug": "/projects/uyiko-beach-house"
     },
     {
       "id": 26,
@@ -502,10 +749,14 @@
       "type": "project",
       "x": 835,
       "y": 735,
-      "next": [27],
+      "next": [
+        27
+      ],
       "labelPos": "left",
       "shortcut": true,
-      "flavor": "Atajo Sur · Vivienda Asequible en Francia."
+      "flavor": "Atajo Sur · Vivienda Asequible en Francia.",
+      "image": "/tablero/proyectos/26.jpg",
+      "slug": "/projects/lyon-la-confluence-ilot-a3"
     },
     {
       "id": 27,
@@ -521,10 +772,14 @@
       "type": "hazard",
       "x": 695,
       "y": 845,
-      "next": [19],
-      "labelPos": "top",
+      "next": [
+        19
+      ],
+      "labelPos": "left",
       "shortcut": true,
-      "flavor": "Atajo Sur · Domesticidad · Cambio de programa: retrocede 1 casilla."
+      "flavor": "Atajo Sur · Domesticidad · Cambio de programa: retrocede 1 casilla.",
+      "image": "/tablero/proyectos/27.jpg",
+      "slug": "/projects/casa-ventura"
     }
   ]
 }

@@ -47,9 +47,12 @@ test('board-data.json tiene 27 proyectos reales y traducciones ES/EN validas', (
   for (const t of board.tiles) {
     assert.ok(catIds.has(t.category), `categoria invalida en #${t.id}: ${t.category}`);
     assert.ok(t.name && t.nameEn, `falta nombre ES/EN en #${t.id}`);
+    assert.ok(t.image && t.image.startsWith('/tablero/proyectos/'), `falta imagen oficial en #${t.id}`);
+    assert.ok(fs.existsSync(new URL(`../public${t.image}`, import.meta.url)), `archivo de imagen faltante para #${t.id}: ${t.image}`);
     assert.ok(Array.isArray(t.next) && t.next.length >= 1, `sin destino en #${t.id}`);
     for (const n of t.next) assert.ok(tileIds.has(n), `destino inexistente ${n} desde #${t.id}`);
   }
+  assert.ok(fs.existsSync(new URL('../public/tablero/ciudad-imaginaria.webp', import.meta.url)), 'falta ciudad-imaginaria.webp');
 });
 
 test('QR y SVG del tablero se generan en espanol (impreso) e ingles (digital) en los 3 modos', () => {

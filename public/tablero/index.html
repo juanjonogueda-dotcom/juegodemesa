@@ -105,7 +105,7 @@
     <div class="group">
       <div class="label">Estilo del Tablero</div>
       <div class="btn-row3">
-        <button id="btn-art" class="active">+ Dibujo</button>
+        <button id="btn-art" class="active">+ Proyectos</button>
         <button id="btn-color">+ Mínimo</button>
         <button id="btn-laser">+ Láser</button>
       </div>
@@ -187,7 +187,7 @@
       const svg = window.TBEBoardSVG.renderBoardSvg(boardData, {
         mode,
         lang: 'es',
-        artHref: './city-drawing-tbe.jpg',
+        artHref: './ciudad-imaginaria.webp',
         showModules,
         qrUrl,
         interactive: true
@@ -223,11 +223,16 @@
       if (!svgEl) return;
       let xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + svgEl.outerHTML;
       if (mode === 'art') {
-        try {
-          const res = await fetch('./city-drawing-tbe.jpg');
+        const inlineUrl = async (url) => {
+          const res = await fetch(url);
           const blob = await res.blob();
-          const dataUrl = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
-          xml = xml.replace('./city-drawing-tbe.jpg', dataUrl);
+          return new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+        };
+        try {
+          xml = xml.replace('./ciudad-imaginaria.webp', await inlineUrl('./ciudad-imaginaria.webp'));
+          for (const tile of boardData.tiles) {
+            if (tile.image) xml = xml.replace(tile.image, await inlineUrl(tile.image));
+          }
         } catch (e) {}
       }
       const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
