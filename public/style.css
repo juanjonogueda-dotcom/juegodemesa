@@ -736,3 +736,32 @@ details.board-drawer[open] > summary { margin-bottom: 12px; }
   height: 36px;
   cursor: pointer;
 }
+
+/* ---------- Movimiento (respeta prefers-reduced-motion) ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(.8); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+#app.enter > * { animation: rise .38s cubic-bezier(.2,.7,.2,1) both; }
+#app.enter > *:nth-child(2) { animation-delay: .04s; }
+#app.enter > *:nth-child(3) { animation-delay: .08s; }
+#app.enter > *:nth-child(4) { animation-delay: .12s; }
+#app.enter > *:nth-child(n+5) { animation-delay: .16s; }
+.opt { transition: transform .12s ease, background .15s ease, border-color .15s ease, color .15s ease, opacity .2s ease; }
+.opt:active:not(:disabled) { transform: scale(.985); }
+.opt.chosen { animation: pop .22s ease both; }
+.opt.right { animation: pop .4s ease both; }
+.opt.wrong.chosen { animation: shake .35s ease both; }
+.verdict { display: inline-block; animation: pop .45s cubic-bezier(.2,.9,.3,1.3) both; }
+.verdict.bad { animation-name: shake; }
+.timer.urgent { animation: pulse .9s ease-in-out infinite; display: inline-block; }
+.move-big { animation: pop .6s cubic-bezier(.2,.9,.3,1.3) .1s both; }
+.move-hero h1 { animation: pop .7s cubic-bezier(.2,.9,.3,1.3) both; }
+.star-pill { animation: pop .5s ease .3s both; }
+.rank-row, .team-row { animation: slide-in .3s ease both; }
+button, .chip { transition: transform .12s ease, background .12s ease, color .12s ease, opacity .12s ease; }
+button:active:not(:disabled) { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
+}

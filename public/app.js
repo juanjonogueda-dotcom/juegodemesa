@@ -1057,7 +1057,21 @@ function qrData(text) {
 }
 
 // ---------- Render & Interactive Minigame Mounting ----------
+let lastSig = null;
+// Firma de lo que realmente cambia la vista de un jugador. Con 40+ jugadores llegan estados cada ~150 ms;
+// re-dibujar entonces borraba el boton justo cuando el dedo lo tocaba (toques perdidos) y reiniciaba animaciones.
+function playerSig() {
+  if (ctx.mode !== 'player' || !S || !S.you || toast) return null;
+  const optionQ = S.phase === 'question' && S.q && Array.isArray(S.q.options) && S.q.type !== 'dibuja';
+  if (!optionQ && S.phase !== 'vote') return null;
+  return [S.code, S.phase, S.round, S.qIndex, S.q && S.q.id, JSON.stringify(S.you.answer), S.you.voted, S.you.team, lang, S.deadline].join('|');
+}
+let lastScreen = '';
+
 function render(force) {
+  const sig = playerSig();
+  if (!force && sig && sig === lastSig) { tick(); return; }
+  lastSig = sig;
   const isInteractiveQ = S && S.q && (
     (ctx.mode === 'player' && S.phase === 'question' && ['collage', 'tapial', 'mapa', 'escala', 'swipe'].includes(S.q.type) && !(S.you && S.you.answer)) ||
     (S.phase === 'question' && S.q.type === 'dibuja' && (ctx.mode === 'host' || (S.you && S.you.isDrawer)))
@@ -1093,6 +1107,11 @@ function render(force) {
   if (!force && typing && $app.contains(ae) && key === lastKey) return;
   lastKey = key;
   $app.innerHTML = html;
+  const screen = [ctx.mode, S && S.phase, S && S.round, S && S.qIndex].join('|');
+  if (screen !== lastScreen) {
+    lastScreen = screen;
+    $app.classList.remove('enter'); void $app.offsetWidth; $app.classList.add('enter');
+  }
 
   activeWidget = { key: '', autoFinish: null };
   if (S && S.q && MG) {
