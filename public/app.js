@@ -134,6 +134,26 @@ const I18N = {
     tapialWait: 'Esperando a que termine el resto del grupo…',
     tapialTop: 'Mejores muros de tapial',
     tapialEmpty: 'Nadie alcanzó a apilar bloques en esta ronda.',
+    mapTag: 'Ubicación · Dónde en el Mundo',
+    mapHost: 'Cada jugador está colocando su pin sobre el mapa.',
+    mapSent: 'Ubicación registrada',
+    mapWait: 'Esperando a que los demás coloquen su pin…',
+    mapResults: 'Precisión en el mapa',
+    sketchTag: 'Dibujo en vivo · Trazo a Mano',
+    sketchSecret: 'Te toca dibujar (sin letras ni números)',
+    sketchArtist: 'Arquitecto en turno:',
+    sketchWait: 'Observa el trazo en vivo y adivina el proyecto:',
+    sketchYouDrew: 'Tu dibujo fue adivinado por',
+    swipeTag: 'Velocidad · Cambio de Programa',
+    swipeHost: 'Todos están aprobando o rechazando criterios de obra en 22 s.',
+    swipeDone: 'Mazo completado',
+    swipeTop: 'Mejores criterios de obra',
+    swipeEmpty: 'Nadie completó tarjetas en esta ronda.',
+    scaleTag: 'Proporción · Ojo de Escala',
+    scaleHost: 'Todos están calibrando la proporción arquitectónica sin cotas.',
+    scaleSent: 'Medida registrada',
+    scaleWait: 'Esperando al resto del taller…',
+    scaleResults: 'Precisión de escala',
   },
   en: {
     edition: 'Christmas Edition · 27 Projects',
@@ -244,6 +264,26 @@ const I18N = {
     tapialWait: 'Waiting for everyone else to finish…',
     tapialTop: 'Tallest rammed-earth walls',
     tapialEmpty: 'Nobody stacked blocks this round.',
+    mapTag: 'Geography · Where in the World',
+    mapHost: 'Everyone is dropping their pin on the map.',
+    mapSent: 'Location locked',
+    mapWait: 'Waiting for everyone else to place their pin…',
+    mapResults: 'Map accuracy',
+    sketchTag: 'Live Drawing · Hand Sketch',
+    sketchSecret: 'Your turn to sketch (no letters or numbers)',
+    sketchArtist: 'Sketching now:',
+    sketchWait: 'Watch the live ink lines and guess the project:',
+    sketchYouDrew: 'Your sketch was guessed by',
+    swipeTag: 'Speed · Brief Swipe',
+    swipeHost: 'Everyone is approving or rejecting project criteria in 22 s.',
+    swipeDone: 'Deck complete',
+    swipeTop: 'Sharpest design judgment',
+    swipeEmpty: 'Nobody swiped cards this round.',
+    scaleTag: 'Proportion · Scale Eye',
+    scaleHost: 'Everyone is judging architectural proportion with no ruler.',
+    scaleSent: 'Proportion locked',
+    scaleWait: 'Waiting for the rest of the studio…',
+    scaleResults: 'Scale precision',
   },
 };
 const L = (k) => (I18N[lang] && I18N[lang][k]) || I18N.es[k] || k;
@@ -268,6 +308,8 @@ function connect(hello) {
   ws.onopen = () => ws.send(JSON.stringify(hello()));
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);
+    if (m.t === 'stroke') { MG && MG.pushLiveStroke(m.stroke); return; }
+    if (m.t === 'strokeClear') { MG && MG.clearLiveSketch(); return; }
     if (m.t === 'joined') { SS.set('jm:pid:' + ctx.code, m.pid); return; }
     if (m.t === 'error') {
       toast = m.message;
@@ -564,6 +606,143 @@ function questionHTML(interactive) {
     </div>`;
   }
 
+  if (q.type === 'mapa') {
+    if (S.phase === 'question') {
+      if (!interactive) {
+        return `<div class="section flush">
+          <span class="kicker">${L('mapTag')}</span>
+          <div class="prompt"><i>${esc(qPrompt)}</i></div>
+          <p class="muted">${L('mapHost')}</p>
+        </div>`;
+      }
+      if (my) {
+        return `<div class="section framed center">
+          <span class="kicker">${L('mapSent')}</span>
+          <p class="muted italic">${L('mapWait')}</p>
+        </div>`;
+      }
+      return `<div class="section flush">
+        <div class="prompt" style="font-size:1.3rem"><i>${esc(qPrompt)}</i></div>
+        <div id="map-mount"></div>
+      </div>`;
+    }
+    const res = S.mapResults || [];
+    const placeLbl = pickLang(q.place, q.placeEn);
+    return `<div class="section flush">
+      <div class="row between"><span class="kicker">${L('mapResults')}</span><span class="muted italic">${esc(placeLbl || '')}</span></div>
+      <div class="map-wrap">${MG.renderMapRevealSvg(q.mapScope, q.tx, q.ty, res, lang, placeLbl)}</div>
+      ${qExplain ? `<p class="explain-note">${esc(qExplain)}</p>` : ''}
+      ${res.slice(0, 6).map((r, i) => `<div class="rank">
+        <div class="pos">${i + 1}</div>
+        <div class="who"><span class="row" style="gap:6px"><span class="dot" style="--c:${r.color}"></span><i>${esc(r.name)}</i></span><small>${esc(teamName(teamOf(r.team)))}</small></div>
+        <div class="move">+${r.pts}</div>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  if (q.type === 'escala') {
+    if (S.phase === 'question') {
+      if (!interactive) {
+        return `<div class="section flush">
+          <span class="kicker">${L('scaleTag')}</span>
+          <div class="prompt"><i>${esc(qPrompt)}</i></div>
+          <div class="scale-wrap" style="max-width:360px;margin:8px auto 0">${MG.renderScaleSvg(q.scene, 50, null, null)}</div>
+          <p class="muted">${L('scaleHost')}</p>
+        </div>`;
+      }
+      if (my) {
+        return `<div class="section framed center">
+          <span class="kicker">${L('scaleSent')}</span>
+          <p class="muted italic">${L('scaleWait')}</p>
+        </div>`;
+      }
+      return `<div class="section flush">
+        <div class="prompt" style="font-size:1.25rem"><i>${esc(qPrompt)}</i></div>
+        <div id="scale-mount"></div>
+      </div>`;
+    }
+    const res = S.scaleResults || [];
+    const unitLbl = pickLang(q.unitLabel, q.unitLabelEn);
+    return `<div class="section flush">
+      <span class="kicker">${L('scaleResults')}</span>
+      <div class="scale-wrap" style="max-width:360px;margin:0 auto">${MG.renderScaleSvg(q.scene, q.target, q.target, res)}</div>
+      ${unitLbl ? `<p class="muted center italic">${esc(unitLbl)}</p>` : ''}
+      ${qExplain ? `<p class="explain-note">${esc(qExplain)}</p>` : ''}
+      ${res.slice(0, 6).map((r, i) => `<div class="rank">
+        <div class="pos">${i + 1}</div>
+        <div class="who"><span class="row" style="gap:6px"><span class="dot" style="--c:${r.color}"></span><i>${esc(r.name)}</i></span><small>${r.val}% (Δ ${r.err}%)</small></div>
+        <div class="move">+${r.pts}</div>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  if (q.type === 'swipe') {
+    if (S.phase === 'question') {
+      if (!interactive) {
+        return `<div class="section flush">
+          <span class="kicker">${L('swipeTag')}</span>
+          <div class="prompt"><i>${esc(qPrompt)}</i></div>
+          <p class="muted">${L('swipeHost')}</p>
+        </div>`;
+      }
+      if (my) {
+        return `<div class="section framed center">
+          <span class="kicker">${L('swipeDone')}</span>
+          <div class="move-big up">${my.right || 0} / ${my.total || 8}</div>
+          <p class="muted">+${my.pts || 0} pts · ${L('tapialWait')}</p>
+        </div>`;
+      }
+      return `<div class="section flush">
+        <div class="prompt" style="font-size:1.2rem"><i>${esc(qPrompt)}</i></div>
+        <div id="swipe-mount"></div>
+      </div>`;
+    }
+    const board = S.skillBoard || [];
+    return `<div class="section flush">
+      <h2><i>${L('swipeTop')}</i></h2>
+      ${board.length ? board.slice(0, 8).map((b, i) => `<div class="rank">
+        <div class="pos">${i + 1}</div>
+        <div class="who"><i>${esc(b.name)}</i><small>${esc(teamName(teamOf(b.team)))} · ${b.right || 0}/${b.total || 8}${b.streak >= 2 ? ` · ×${b.streak}` : ''}</small></div>
+        <div class="move">+${b.pts}</div>
+      </div>`).join('') : `<p class="muted">${L('swipeEmpty')}</p>`}
+    </div>`;
+  }
+
+  if (q.type === 'dibuja') {
+    const isDrawer = interactive && S.you && S.you.isDrawer;
+    const artistName = S.drawer ? S.drawer.name : '—';
+    const secretTxt = pickLang(q.secret, q.secretEn);
+    if (S.phase === 'question') {
+      if (isDrawer) {
+        return `<div class="section flush">
+          <span class="kicker" style="color:var(--density)">${L('sketchSecret')}</span>
+          <div class="prompt" style="font-size:1.4rem"><i>${esc(secretTxt || '')}</i></div>
+          <div id="sketch-pad-mount"></div>
+        </div>`;
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      const opts = interactive ? (qOptions || []).map((o, i) => {
+        let cls = 'opt';
+        if (my && my.choice === i) cls += ' chosen';
+        const attr = !my ? `data-act="answer" data-v="${i}"` : '';
+        return `<button class="${cls}" ${attr} ${my ? 'disabled' : ''}><span class="opt-idx">${letters[i]}.</span><span>${esc(o)}</span></button>`;
+      }).join('') : '';
+      return `<div class="section flush">
+        <div class="row between"><span class="kicker">${L('sketchTag')}</span><span class="muted italic">${L('sketchArtist')} ${esc(artistName)}</span></div>
+        <div id="sketch-view-mount"></div>
+        ${interactive ? `<div class="opts">${opts}</div>` : `<p class="muted center italic">${L('sketchWait')}</p>`}
+      </div>`;
+    }
+    // Reveal for dibuja
+    const rightAns = (qOptions && q.answer !== undefined) ? qOptions[q.answer] : (secretTxt || '');
+    return `<div class="section flush">
+      <div class="row between"><span class="kicker">${L('sketchArtist')} ${esc(artistName)}</span><span class="star-pill">${esc(rightAns)}</span></div>
+      <div id="sketch-view-mount"></div>
+      ${isDrawer && my ? `<p class="muted center">${L('sketchYouDrew')} ${my.guessedBy || 0} · +${my.pts || 0} pts</p>` : ''}
+      ${qExplain ? `<p class="explain-note">${esc(qExplain)}</p>` : ''}
+    </div>`;
+  }
+
   if (q.type === 'tapial') {
     if (S.phase === 'question') {
       if (!interactive) {
@@ -762,13 +941,15 @@ function playerView() {
       </div>` + bar;
   }
   if (p === 'question' || p === 'vote') {
-    const waitNote = p === 'question' && me.answer && !['collage', 'tapial'].includes(S.q.type)
+    const customTypes = ['collage', 'tapial', 'mapa', 'escala', 'swipe', 'dibuja'];
+    const waitNote = p === 'question' && me.answer && !customTypes.includes(S.q.type)
       ? `<p class="muted center italic">${L('answerSent')}</p>` : '';
     return roundHeader() + timerHTML() + questionHTML(true) + waitNote + bar;
   }
   if (p === 'reveal') {
     let banner = '';
-    if (S.q && !['collage', 'tapial'].includes(S.q.type)) {
+    const customReveal = ['collage', 'tapial', 'mapa', 'escala', 'swipe'];
+    if (S.q && !customReveal.includes(S.q.type) && !(S.q.type === 'dibuja' && me.isDrawer)) {
       const a = me.answer, ok = a && a.choice === S.q.answer;
       banner = `<div class="verdict-row">
         <span class="verdict ${ok ? 'good' : 'bad'}">${!a ? L('noAnswer') : ok ? L('correct') : L('wrong')}</span>
@@ -859,8 +1040,12 @@ function qrData(text) {
 
 // ---------- Render & Interactive Minigame Mounting ----------
 function render(force) {
-  const widgetKey = S && ctx.mode === 'player' && S.phase === 'question' && S.q && ['collage', 'tapial'].includes(S.q.type) && !(S.you && S.you.answer)
-    ? `${S.code}|${S.round}|${S.qIndex}|${S.q.id}|${lang}`
+  const isInteractiveQ = S && S.q && (
+    (ctx.mode === 'player' && S.phase === 'question' && ['collage', 'tapial', 'mapa', 'escala', 'swipe'].includes(S.q.type) && !(S.you && S.you.answer)) ||
+    (S.phase === 'question' && S.q.type === 'dibuja' && (ctx.mode === 'host' || (S.you && S.you.isDrawer)))
+  );
+  const widgetKey = isInteractiveQ
+    ? `${ctx.mode}|${S.code}|${S.round}|${S.qIndex}|${S.q.id}|${lang}`
     : '';
 
   if (!force && widgetKey && widgetKey === activeWidget.key) {
@@ -892,40 +1077,73 @@ function render(force) {
   $app.innerHTML = html;
 
   activeWidget = { key: '', autoFinish: null };
-  if (widgetKey && MG) {
-    if (S.q.type === 'collage') {
+  if (S && S.q && MG) {
+    if (widgetKey && S.q.type === 'collage') {
       const mount = document.getElementById('collage-mount');
       if (mount) {
         activeWidget.key = widgetKey;
         const getCollage = MG.mountCollageEditor(mount, {
           initialPalette: S.q.palette,
           lang,
-          onSubmit: (data) => {
-            activeWidget.key = '';
-            send({ t: 'collageSubmit', bg: data.bg, items: data.items });
-          },
+          onSubmit: (data) => { activeWidget.key = ''; send({ t: 'collageSubmit', bg: data.bg, items: data.items }); },
         });
-        activeWidget.autoFinish = () => {
-          const data = getCollage();
-          activeWidget.key = '';
-          send({ t: 'collageSubmit', bg: data.bg, items: data.items });
-        };
+        activeWidget.autoFinish = () => { const data = getCollage(); activeWidget.key = ''; send({ t: 'collageSubmit', bg: data.bg, items: data.items }); };
       }
-    } else if (S.q.type === 'tapial') {
+    } else if (widgetKey && S.q.type === 'tapial') {
       const mount = document.getElementById('tapial-mount');
       if (mount) {
         activeWidget.key = widgetKey;
         activeWidget.autoFinish = MG.mountTapialGame(mount, {
-          theme: S.q.theme,
-          lang,
-          onProgress: ({ pts, layers }) => {
-            send({ t: 'tapialProgress', pts, layers });
-          },
-          onFinish: ({ pts, layers }) => {
-            activeWidget.key = '';
-            send({ t: 'tapialScore', pts, layers });
-          },
+          theme: S.q.theme, lang,
+          onProgress: ({ pts, layers }) => send({ t: 'tapialProgress', pts, layers }),
+          onFinish: ({ pts, layers }) => { activeWidget.key = ''; send({ t: 'tapialScore', pts, layers }); },
         });
+      }
+    } else if (widgetKey && S.q.type === 'mapa') {
+      const mount = document.getElementById('map-mount');
+      if (mount) {
+        activeWidget.key = widgetKey;
+        activeWidget.autoFinish = MG.mountMapGame(mount, {
+          scope: S.q.mapScope, lang,
+          onSubmit: ({ x, y }) => { activeWidget.key = ''; send({ t: 'pinSubmit', x, y }); },
+        });
+      }
+    } else if (widgetKey && S.q.type === 'escala') {
+      const mount = document.getElementById('scale-mount');
+      if (mount) {
+        activeWidget.key = widgetKey;
+        activeWidget.autoFinish = MG.mountScaleGame(mount, {
+          scene: S.q.scene, lang,
+          onSubmit: ({ val }) => { activeWidget.key = ''; send({ t: 'scaleSubmit', val }); },
+        });
+      }
+    } else if (widgetKey && S.q.type === 'swipe') {
+      const mount = document.getElementById('swipe-mount');
+      if (mount) {
+        activeWidget.key = widgetKey;
+        activeWidget.autoFinish = MG.mountSwipeGame(mount, {
+          cards: S.q.cards || [],
+          project: pickLang(S.q.project, S.q.projectEn),
+          lang,
+          onProgress: (st) => send({ t: 'swipeProgress', ...st }),
+          onFinish: (st) => { activeWidget.key = ''; send({ t: 'swipeScore', ...st }); },
+        });
+      }
+    } else if (S.q.type === 'dibuja') {
+      const pad = document.getElementById('sketch-pad-mount');
+      if (pad) {
+        activeWidget.key = widgetKey;
+        MG.mountSketchPad(pad, {
+          lang,
+          initialStrokes: S.strokes || [],
+          onStroke: (st) => send({ t: 'drawStroke', ...st }),
+          onClear: () => send({ t: 'drawClear' }),
+        });
+      }
+      const viewer = document.getElementById('sketch-view-mount');
+      if (viewer) {
+        if (widgetKey) activeWidget.key = widgetKey;
+        MG.mountSketchViewer(viewer, S.strokes || []);
       }
     }
   }

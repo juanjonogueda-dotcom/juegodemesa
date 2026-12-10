@@ -49,7 +49,18 @@ test('stepLoop avanza en circuito cerrado, no retrocede antes de salida y otorga
   assert.equal(back.to, 3);
   assert.equal(back.progress, 3);
 });
-test('prepareQuestion soporta collage y tapial sin opciones', () => {
-  assert.equal(E.prepareQuestion({ id: 'c1', type: 'collage', prompt: 'x' }).type, 'collage');
-  assert.equal(E.prepareQuestion({ id: 't1', type: 'tapial', prompt: 'y' }).type, 'tapial');
+test('prepareQuestion soporta todos los tipos interactivos', () => {
+  for (const t of ['collage', 'tapial', 'mapa', 'escala', 'swipe']) {
+    assert.equal(E.prepareQuestion({ id: 'x', type: t, prompt: 'p' }).type, t);
+  }
+  const d = E.prepareQuestion({ id: 'd1', type: 'dibuja', options: ['a', 'b', 'c', 'd'], optionsEn: ['A', 'B', 'C', 'D'], answer: 0 });
+  assert.equal(d.options[d.answer], 'a');
+  assert.equal(d.optionsEn[d.answer], 'A');
+});
+test('scorePin y scoreScale premian precision exacta y penalizan error grande', () => {
+  assert.equal(E.scorePin(50, 50, 50, 50).pts, 250);
+  assert.equal(E.scorePin(0, 0, 80, 80).pts, 0);
+  assert.equal(E.scoreScale(62, 62).pts, 250);
+  assert.ok(E.scoreScale(60, 62).pts > 220);
+  assert.equal(E.scoreScale(10, 90).pts, 0);
 });

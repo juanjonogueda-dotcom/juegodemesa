@@ -21,14 +21,17 @@ Juego de mesa **híbrido (físico + digital)** inspirado en los proyectos, mater
 
 ---
 
-## 📱 Microjuegos y Mecánicas en Vivo (Bilingüe ES / EN)
+## 📱 8 Microjuegos y Mecánicas en Vivo (Bilingüe ES / EN)
 Cada jugador puede cambiar entre **Español e Inglés (`ES / EN`)** en cualquier momento desde su celular.
-1. **🧠 Trivia TBE:** Preguntas de proyectos, materiales y cultura del estudio (bono por rapidez).
-2. **🏛️ Adivina el Proyecto:** 3 pistas progresivas de materialidad, lugar y concepto.
-3. **✂️ Collage Exprés:** Lienzo táctil en tu celular para armar un collage estilo TBE + votación anónima en vivo.
-4. **🧱 Apila el Tapial:** Juego de reflejos (60 fps) para levantar muros de tierra compactada en 24 s.
-5. **⚖️ El Cliente Cambió el Programa:** Verdadero o Falso relámpago.
-6. **🎲 Dado Digital + 🟪 Ruleta Evento TBE:** Disponibles en la pausa de movimiento para resolver casillas especiales, empates o caos estilo *Mario Party*, además de sincronizar el tablero SVG en pantalla con las **Maquetas de Oro**.
+1. **Trivia TBE:** Preguntas de proyectos, materiales y cultura del estudio (bono por rapidez).
+2. **Adivina el Proyecto:** 3 pistas progresivas de materialidad, lugar y concepto.
+3. **Dónde en el Mundo:** Coloca un pin sobre el mapa arquitectónico (México o América/Europa) para ubicar proyectos reales; al revelar salen todos los pines y distancias al punto exacto.
+4. **Trazo a Mano:** Un arquitecto dibuja en vivo en su celular (trazos en tiempo real vía WebSockets) mientras el resto adivina el proyecto.
+5. **Cambio de Programa:** Mazo táctil tipo *swipe* en 22 s (desliza derecha para aprobar o izquierda para rechazar criterios de obra con rachas multiplicadoras).
+6. **Ojo de Escala:** Calibra proporciones arquitectónicas reales en corte/planta sin escalímetro; al revelar se trazan las cotas exactas y el error de cada jugador.
+7. **Collage Exprés:** Lienzo táctil en tu celular con 12 recortes arquitectónicos/navideños + galería anónima y votación en vivo.
+8. **Apila el Tapial:** Juego Canvas 60 fps con física de cortes cayendo y combos multiplicadores para levantar muros de tierra compactada.
+- **Dado Digital + Ruleta Evento TBE:** Disponibles en la pausa de movimiento para resolver casillas especiales, empates o caos estilo *Mario Party*, además del tablero SVG sincronizado con **Maquetas de Oro**.
 
 ---
 

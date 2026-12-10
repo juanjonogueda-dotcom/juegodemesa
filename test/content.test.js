@@ -7,15 +7,15 @@ import '../public/tablero/board-svg.js';
 const content = JSON.parse(fs.readFileSync(new URL('../content/content.json', import.meta.url), 'utf8'));
 const board = JSON.parse(fs.readFileSync(new URL('../public/tablero/board-data.json', import.meta.url), 'utf8'));
 
-test('content.json tiene los 5 tipos de microjuego y preguntas bilingues ES/EN validas', () => {
-  for (const t of ['trivia', 'adivina', 'collage', 'tapial', 'vf']) {
+test('content.json tiene los 8 tipos de microjuego y preguntas bilingues ES/EN validas', () => {
+  for (const t of ['trivia', 'adivina', 'mapa', 'dibuja', 'swipe', 'escala', 'collage', 'tapial']) {
     assert.ok(content.types[t] && content.types[t].labelEn, `falta tipo o traduccion ${t}`);
     const qs = content.questions.filter((q) => q.type === t);
     assert.ok(qs.length >= 3, `muy pocas preguntas de ${t}: ${qs.length}`);
   }
   for (const q of content.questions) {
     assert.ok(q.id && q.prompt && q.promptEn, `pregunta incompleta o sin traduccion EN: ${q.id}`);
-    if (q.type === 'trivia' || q.type === 'adivina') {
+    if (['trivia', 'adivina', 'dibuja'].includes(q.type)) {
       assert.ok(Array.isArray(q.options) && q.options.length >= 2);
       assert.ok(Array.isArray(q.optionsEn) && q.optionsEn.length === q.options.length, `optionsEn desalineado en ${q.id}`);
       assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length);
@@ -23,8 +23,15 @@ test('content.json tiene los 5 tipos de microjuego y preguntas bilingues ES/EN v
     if (q.type === 'adivina') {
       assert.ok(Array.isArray(q.cluesEn) && q.cluesEn.length === q.clues.length, `cluesEn desalineado en ${q.id}`);
     }
-    if (q.type === 'vf') {
-      assert.ok(q.answer === 0 || q.answer === 1);
+    if (q.type === 'mapa') {
+      assert.ok(Number.isFinite(q.tx) && Number.isFinite(q.ty) && q.place && q.placeEn);
+    }
+    if (q.type === 'escala') {
+      assert.ok(Number.isFinite(q.target) && q.scene);
+    }
+    if (q.type === 'swipe') {
+      assert.ok(Array.isArray(q.cards) && q.cards.length >= 6);
+      for (const c of q.cards) assert.ok(c.t && c.tEn && typeof c.ok === 'boolean');
     }
   }
   assert.ok(Array.isArray(content.events) && content.events.length >= 4);

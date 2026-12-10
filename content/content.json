@@ -1,53 +1,66 @@
 {
-  "_nota": "Contenido oficial bilingüe (ES/EN) para TBE Party (Tatiana Bilbao Estudio). Edita o agrega preguntas y eventos aquí sin tocar código.",
+  "_nota": "Contenido oficial bilingüe (ES/EN) para Tatiana Bilbao ESTUDIO — 8 microjuegos interactivos.",
   "types": {
     "trivia": {
       "label": "Trivia TBE",
       "labelEn": "TBE Trivia",
-      "emoji": "🧠",
-      "intro": "Cultura arquitectónica del estudio, proyectos y vida de taller. Más rápido = más puntos.",
-      "introEn": "Studio architecture culture, projects, and workshop life. Faster = more points."
+      "intro": "Cultura arquitectónica del estudio, proyectos y vida de taller.",
+      "introEn": "Studio architecture culture, projects, and workshop life."
     },
     "adivina": {
       "label": "Adivina el Proyecto",
       "labelEn": "Guess the Project",
-      "emoji": "🏛️",
-      "intro": "Se revelan pistas de materialidad, lugar y concepto. ¡Adivina antes que los demás!",
-      "introEn": "Clues about materiality, location, and concept appear over time. Guess first!"
+      "intro": "Las pistas de materialidad y lugar aparecen poco a poco.",
+      "introEn": "Materiality and location clues appear progressively."
+    },
+    "mapa": {
+      "label": "Dónde en el Mundo",
+      "labelEn": "Where in the World",
+      "intro": "Ubica proyectos reales de tatianabilbao.com colocando un pin en el mapa.",
+      "introEn": "Pin real tatianabilbao.com projects directly on the map."
+    },
+    "dibuja": {
+      "label": "Trazo a Mano",
+      "labelEn": "Live Sketch",
+      "intro": "Un arquitecto dibuja en vivo en su celular mientras el resto adivina el proyecto.",
+      "introEn": "One architect sketches live on their phone while everyone else guesses."
+    },
+    "swipe": {
+      "label": "Cambio de Programa",
+      "labelEn": "Brief Swipe",
+      "intro": "Desliza derecha para aprobar o izquierda para rechazar decisiones de obra en 22 s.",
+      "introEn": "Swipe right to approve or left to reject design decisions in 22 s."
+    },
+    "escala": {
+      "label": "Ojo de Escala",
+      "labelEn": "Scale Eye",
+      "intro": "Mide proporciones arquitectónicas reales sin escalímetro: pura intuición.",
+      "introEn": "Judge real architectural proportions without a ruler: pure spatial intuition."
     },
     "collage": {
       "label": "Collage Exprés",
       "labelEn": "Express Collage",
-      "emoji": "✂️",
-      "intro": "Arma un collage estilo TBE en tu celular y luego voten todos por el mejor.",
-      "introEn": "Build a TBE-style collage on your phone, then everyone votes for the best one."
+      "intro": "Compón un collage estilo TBE en tu celular y luego voten por el mejor.",
+      "introEn": "Compose a TBE-style collage on your phone, then vote for the strongest one."
     },
     "tapial": {
       "label": "Apila el Tapial",
-      "labelEn": "Stack the Rammed Earth",
-      "emoji": "🧱",
-      "intro": "Toca en el momento exacto para apilar muros de tierra compactada sin que se caigan.",
-      "introEn": "Tap at the exact moment to stack rammed-earth layers without toppling."
-    },
-    "vf": {
-      "label": "El Cliente Cambió el Programa",
-      "labelEn": "The Client Changed the Brief",
-      "emoji": "⚖️",
-      "intro": "Verdadero o Falso relámpago sobre obras, materiales y arquitectura de TBE.",
-      "introEn": "Rapid-fire True or False about TBE works, materials, and architecture."
+      "labelEn": "Stack Rammed Earth",
+      "intro": "Apila capas de tierra compactada con precisión y combos sin que se derrumbe.",
+      "introEn": "Stack rammed-earth layers with combo precision before the wall topples."
     }
   },
   "copy": {
     "up": [
-      "¡Avanza {n}! La maqueta quedó de museo.",
-      "Mueve tu monito de barro {n}. Obra en tiempo y presupuesto.",
-      "{n} hacia adelante. ¡Corte fugado aprobado a la primera!",
-      "¡+{n}! Se nota que sí desayunaron café del estudio."
+      "Avanza {n}. La maqueta quedó de museo.",
+      "Mueve tu monito {n}. Obra en tiempo y presupuesto.",
+      "{n} hacia adelante. Corte fugado aprobado a la primera.",
+      "+{n}. Se nota el café del estudio."
     ],
     "down": [
       "Retrocede {n}. El cliente pidió otro sótano a última hora.",
       "Para atrás {n}. Se acabó el papel bond del plotter.",
-      "Regresa {n}. ¡Faltó la escala humana en el collage!",
+      "Regresa {n}. Faltó la escala humana en el collage.",
       "Retrocede {n}. El render se trabó al 99%."
     ],
     "stay": [
@@ -57,15 +70,15 @@
   },
   "copyEn": {
     "up": [
-      "Move forward {n}! Museum-worthy model.",
-      "Move your clay pawn {n}. Built on time and on budget.",
-      "{n} ahead. Perspective section approved on the first crit!",
-      "+{n}! Clearly powered by studio coffee."
+      "Move forward {n}. Museum-worthy model.",
+      "Move your clay pawn {n}. Built on time and budget.",
+      "{n} ahead. Perspective section approved on first crit.",
+      "+{n}. Clearly powered by studio coffee."
     ],
     "down": [
-      "Move back {n}. The client asked for another basement last minute.",
+      "Move back {n}. The client added another basement last minute.",
       "Back {n}. The plotter ran out of bond paper.",
-      "Go back {n}. You forgot the scale figure in the collage!",
+      "Go back {n}. You forgot the scale figure in the collage.",
       "Move back {n}. The render froze at 99%."
     ],
     "stay": [
@@ -96,7 +109,7 @@
     {
       "id": "tbe-t2",
       "type": "trivia",
-      "prompt": "¿Qué material vernacular es el gran protagonista de Casa Ajijic frente al Lago de Chapala?",
+      "prompt": "¿Qué material vernacular es el protagonista de Casa Ajijic frente al Lago de Chapala?",
       "promptEn": "What vernacular material defines Ajijic House on the shores of Lake Chapala?",
       "options": ["Tierra compactada (tapial)", "Acero corten", "Vidrio curvo", "Aluminio anodizado"],
       "optionsEn": ["Rammed earth (tapial)", "Corten steel", "Curved glass", "Anodized aluminum"],
@@ -107,7 +120,7 @@
     {
       "id": "tbe-t3",
       "type": "trivia",
-      "prompt": "¿En qué ciudad se encuentra el Centro de Investigación Mar de Cortés (Gran Acuario) diseñado por TBE?",
+      "prompt": "¿En qué ciudad está el Centro de Investigación Mar de Cortés diseñado por TBE?",
       "promptEn": "In which city is the Sea of Cortez Research Center designed by TBE located?",
       "options": ["Mazatlán, Sinaloa", "La Paz, BCS", "Puerto Vallarta, Jalisco", "Guaymas, Sonora"],
       "optionsEn": ["Mazatlan, Sinaloa", "La Paz, BCS", "Puerto Vallarta, Jalisco", "Guaymas, Sonora"],
@@ -118,7 +131,7 @@
     {
       "id": "tbe-t4",
       "type": "trivia",
-      "prompt": "¿Cuál herramienta analógica es sello distintivo del proceso de diseño de Tatiana Bilbao Estudio?",
+      "prompt": "¿Qué herramienta analógica distingue el proceso de diseño de Tatiana Bilbao Estudio?",
       "promptEn": "Which analog tool is a signature generator of Tatiana Bilbao Estudio's design process?",
       "options": ["Collages, maquetas físicas y dibujo a mano", "Realidad virtual exclusivamente", "Impresión 3D de metal", "Solo renders fotorrealistas"],
       "optionsEn": ["Collages, physical models, and hand drawing", "Virtual reality only", "Metal 3D printing", "Photorealistic renders only"],
@@ -134,13 +147,13 @@
       "options": ["Mueble Arquitectónico II: ¿Mesa para cuántos?", "Torre Reforma Norte", "Museo del Desierto", "Pabellón Nube"],
       "optionsEn": ["Mueble Arquitectónico II: ¿Mesa para cuántos?", "Torre Reforma Norte", "Museo del Desierto", "Cloud Pavilion"],
       "answer": 0,
-      "explain": "Mueble Arquitectónico II: ¿Mesa para cuántos? (2025, Zapopan, Jalisco) está publicado en Cultura.",
-      "explainEn": "Mueble Arquitectónico II: ¿Mesa para cuántos? (2025, Zapopan, Jalisco) is featured in Culture."
+      "explain": "Mueble Arquitectónico II: ¿Mesa para cuántos? (2025, Zapopan) está publicado en Cultura.",
+      "explainEn": "Mueble Arquitectónico II: ¿Mesa para cuántos? (2025, Zapopan) is featured in Culture."
     },
     {
       "id": "tbe-t6",
       "type": "trivia",
-      "prompt": "¿Qué metáfora natural guía el diseño del edificio Bioinnova del Tec de Monterrey en Culiacán?",
+      "prompt": "¿Qué metáfora natural guía el diseño del edificio Bioinnova en Culiacán?",
       "promptEn": "What natural metaphor guides the design of the Bioinnova building in Culiacan?",
       "options": ["Un árbol (raíces académicas y ramas corporativas)", "Una concha marina", "Un volcán escalonado", "Un nido de aves"],
       "optionsEn": ["A tree (academic roots and corporate branches)", "A seashell", "A stepped volcano", "A bird's nest"],
@@ -156,7 +169,7 @@
       "options": ["Monjes cistercienses", "Benedictinos", "Franciscanos", "Jesuitas"],
       "optionsEn": ["Cistercian monks", "Benedictines", "Franciscans", "Jesuits"],
       "answer": 0,
-      "explain": "Es el primer monasterio cisterciense nuevo construido en Brandeburgo desde la Edad Media.",
+      "explain": "Es el primer monasterio cisterciense nuevo en Brandeburgo desde la Edad Media.",
       "explainEn": "It is the first new Cistercian monastery built in Brandenburg since the Middle Ages."
     },
     {
@@ -164,61 +177,16 @@
       "type": "trivia",
       "prompt": "¿Cuántas categorías de colores organizan el índice de proyectos en tatianabilbao.com?",
       "promptEn": "How many color-coded categories organize the project index on tatianabilbao.com?",
-      "options": ["8 (Densidad, Domesticidad, Paisaje Social, Educación, Hospitalidad, Religioso, Cultura y Vivienda Asequible)", "3 solamente", "12 por año", "5 por continente"],
-      "optionsEn": ["8 (Density, Domesticity, Social Landscape, Education, Hospitality, Religious, Culture, Affordability)", "Only 3", "12 by year", "5 by continent"],
+      "options": ["8 categorías (Densidad a Vivienda Asequible)", "3 solamente", "12 por año", "5 por continente"],
+      "optionsEn": ["8 categories (Density through Affordability)", "Only 3", "12 by year", "5 by continent"],
       "answer": 0,
-      "explain": "El sitio tatianabilbao.com usa 8 categorías con su propio color distintivo.",
+      "explain": "tatianabilbao.com usa 8 categorías, cada una con su propio color distintivo.",
       "explainEn": "tatianabilbao.com uses 8 categories, each with its own signature color."
-    },
-    {
-      "id": "tbe-t9",
-      "type": "trivia",
-      "prompt": "¿En qué estado de México se recorre la Ruta del Peregrino de 117 km?",
-      "promptEn": "In which Mexican state does the 117-km Pilgrim's Route take place?",
-      "options": ["Jalisco", "Oaxaca", "Michoacán", "Hidalgo"],
-      "optionsEn": ["Jalisco", "Oaxaca", "Michoacán", "Hidalgo"],
-      "answer": 0,
-      "explain": "Más de dos millones de peregrinos caminan hacia Talpa de Allende en Jalisco.",
-      "explainEn": "Over two million pilgrims walk annually from Ameca to Talpa de Allende in Jalisco."
-    },
-    {
-      "id": "tbe-t10",
-      "type": "trivia",
-      "prompt": "¿Para qué universidad diseñó TBE el edificio multifuncional Estoa en San Pedro Garza García?",
-      "promptEn": "For which university did TBE design the multifunctional Estoa building in Monterrey?",
-      "options": ["Universidad de Monterrey (UDEM)", "UNAM", "ITESO", "Universidad Iberoamericana"],
-      "optionsEn": ["Universidad de Monterrey (UDEM)", "UNAM", "ITESO", "Universidad Iberoamericana"],
-      "answer": 0,
-      "explain": "Estoa UDEM funciona como puerta urbana y extensión del espacio público con terrazas escalonadas.",
-      "explainEn": "Estoa – UDEM acts as an urban gateway and public realm extension with terraced steps."
-    },
-    {
-      "id": "tbe-t11",
-      "type": "trivia",
-      "prompt": "¿En qué ciudad de Francia desarrolla TBE el proyecto urbano Porte de Montreuil?",
-      "promptEn": "In which French city is TBE developing the Porte de Montreuil urban project?",
-      "options": ["París", "Lyon", "Marsella", "Burdeos"],
-      "optionsEn": ["Paris", "Lyon", "Marseille", "Bordeaux"],
-      "answer": 0,
-      "explain": "Porte de Montreuil es un proyecto de densidad y transformación urbana en el borde este de París.",
-      "explainEn": "Porte de Montreuil is an urban density transformation project on the eastern edge of Paris."
-    },
-    {
-      "id": "tbe-t12",
-      "type": "trivia",
-      "prompt": "¿Qué busca principalmente el prototipo Housing + (Vivienda Social) de TBE?",
-      "promptEn": "What is the core idea behind TBE's Housing + social housing prototype?",
-      "options": ["Ser modular, evolutiva y adaptable a cada familia", "Construirse solo en torres de 40 pisos", "Usar únicamente vidrio templado", "Tener exactamente el mismo plano en todo el país"],
-      "optionsEn": ["Modular, expandable, and adaptable to each family", "Built only as 40-story towers", "Using only tempered glass", "Identical rigid plans nationwide"],
-      "answer": 0,
-      "explain": "Los prototipos en Chiapas y Ciudad Acuña permiten crecer con el tiempo usando materiales locales.",
-      "explainEn": "Prototypes in Chiapas and Acuña allow families to expand organically using local materials."
     },
 
     {
       "id": "tbe-a1",
       "type": "adivina",
-      "image": "🌿",
       "prompt": "¿Qué proyecto de Tatiana Bilbao Estudio es?",
       "promptEn": "Which Tatiana Bilbao Estudio project is this?",
       "clues": [
@@ -234,13 +202,12 @@
       "options": ["Jardín Botánico de Culiacán", "Parque Ecológico La Huasteca", "Casa Escondida", "Bioinnova"],
       "optionsEn": ["Botanical Garden (Culiacán)", "Parque Ecologico La Huasteca", "Casa Escondida", "Bioinnova"],
       "answer": 0,
-      "explain": "Los pabellones del Jardín Botánico de Culiacán acompañan el recorrido sin competir con la flora.",
+      "explain": "Los pabellones del Jardín Botánico acompañan el recorrido sin competir con la flora.",
       "explainEn": "The Botanical Garden pavilions accompany the landscape without competing with the plants."
     },
     {
       "id": "tbe-a2",
       "type": "adivina",
-      "image": "🌊",
       "prompt": "¿Qué proyecto de Tatiana Bilbao Estudio es?",
       "promptEn": "Which Tatiana Bilbao Estudio project is this?",
       "clues": [
@@ -256,17 +223,16 @@
       "options": ["Centro de Investigación Mar de Cortés", "Casa Sisal", "Solo House", "Campos Elíseos"],
       "optionsEn": ["Sea of Cortez Research Center", "Casa Sisal", "Solo House", "Campos Eliseos"],
       "answer": 0,
-      "explain": "El Centro de Investigación Mar de Cortés celebra el encuentro entre mar, tierra y arquitectura.",
-      "explainEn": "The Sea of Cortez Research Center celebrates the threshold between sea, land, and architecture."
+      "explain": "Celebra el umbral entre mar, tierra y arquitectura.",
+      "explainEn": "Celebrates the threshold between sea, land, and architecture."
     },
     {
       "id": "tbe-a3",
       "type": "adivina",
-      "image": "⛰️",
       "prompt": "¿Qué proyecto de Tatiana Bilbao Estudio es?",
       "promptEn": "Which Tatiana Bilbao Estudio project is this?",
       "clues": [
-        "Es una casa de fin de semana dividida en varios volúmenes independientes.",
+        "Casa de fin de semana dividida en varios volúmenes independientes.",
         "Combina tierra compactada (tapial) y grandes cristales que reflejan el bosque.",
         "Está en las faldas de la Sierra Madre en Monterrey."
       ],
@@ -278,18 +244,17 @@
       "options": ["Los Terrenos", "Casa Ajijic", "Casa Metepec", "Tornel 34"],
       "optionsEn": ["Los Terrenos", "Ajijic House", "Casa Metepec", "Tornel 34"],
       "answer": 0,
-      "explain": "Los Terrenos fragmenta la domesticidad en volúmenes autónomos inmersos en el bosque.",
+      "explain": "Los Terrenos fragmenta la domesticidad en volúmenes autónomos en el bosque.",
       "explainEn": "Los Terrenos fragments domestic life into autonomous volumes nestled in the forest."
     },
     {
       "id": "tbe-a4",
       "type": "adivina",
-      "image": "✝️",
       "prompt": "¿Qué proyecto de Tatiana Bilbao Estudio es?",
       "promptEn": "Which Tatiana Bilbao Estudio project is this?",
       "clues": [
         "Acompaña un recorrido anual de más de dos millones de caminantes en la montaña.",
-        "Incluye la Capilla Abierta de la Gratitud, con losas de concreto que forman una cruz hacia el cielo.",
+        "Incluye la Capilla Abierta de la Gratitud, con losas que forman una cruz hacia el cielo.",
         "Se extiende por 117 kilómetros en la sierra de Jalisco."
       ],
       "cluesEn": [
@@ -300,79 +265,12 @@
       "options": ["Ruta del Peregrino", "Kloster Maria Friedenshort", "Parque La Huasteca", "Estoa – UDEM"],
       "optionsEn": ["Pilgrim’s Route", "Kloster Maria Friedenshort", "Parque La Huasteca", "Estoa – UDEM"],
       "answer": 0,
-      "explain": "La Ruta del Peregrino dignifica el trayecto hacia Talpa de Allende con miradores y capillas.",
-      "explainEn": "Pilgrim's Route provides shelters, lookouts, and chapels along the journey to Talpa de Allende."
+      "explain": "La Ruta del Peregrino dignifica el trayecto hacia Talpa de Allende.",
+      "explainEn": "Pilgrim's Route provides shelters, lookouts, and chapels along the journey to Talpa."
     },
     {
       "id": "tbe-a5",
       "type": "adivina",
-      "image": "🧱",
-      "prompt": "¿Qué proyecto de Tatiana Bilbao Estudio es?",
-      "promptEn": "Which Tatiana Bilbao Estudio project is this?",
-      "clues": [
-        "Nació de un reto: mucho programa espacial con un presupuesto muy ajustado.",
-        "Sus muros muestran franjas horizontales pigmentadas hechas con tierra del propio terreno.",
-        "Mira hacia las orillas del Lago de Chapala en Jalisco."
-      ],
-      "cluesEn": [
-        "Born from an ambitious spatial brief on a very tight budget.",
-        "Features striated pigmented walls made from site-excavated rammed earth.",
-        "Overlooks the shores of Lake Chapala in Jalisco."
-      ],
-      "options": ["Casa Ajijic", "Casa Ventura", "Casa Escondida", "Ways of Life"],
-      "optionsEn": ["Ajijic House", "Casa Ventura", "Casa Escondida", "Ways of Life"],
-      "answer": 0,
-      "explain": "Casa Ajijic demuestra que la tierra compactada puede ser contemporánea, económica y poética.",
-      "explainEn": "Ajijic House shows rammed earth can be contemporary, economical, and poetic."
-    },
-    {
-      "id": "tbe-a6",
-      "type": "adivina",
-      "image": "🌲",
-      "prompt": "¿Qué proyecto de Tatiana Bilbao Estudio es?",
-      "promptEn": "Which Tatiana Bilbao Estudio project is this?",
-      "clues": [
-        "Se diseñó en diálogo íntimo con una comunidad dedicada al silencio y la vida en común.",
-        "Explora círculos de intimidad entre aislamiento y comunidad en medio de un bosque europeo.",
-        "Está en Brandeburgo, Alemania."
-      ],
-      "cluesEn": [
-        "Designed in close dialogue with a community devoted to silence and shared life.",
-        "Explores concentric rings of intimacy between solitude and community in a forest.",
-        "Located in Brandenburg, Germany."
-      ],
-      "options": ["Kloster Maria Friedenshort", "Ways of Life", "Porte de Montreuil", "Olive West"],
-      "optionsEn": ["Kloster Maria Friedenshort", "Ways of Life", "Porte de Montreuil", "Olive West"],
-      "answer": 0,
-      "explain": "El monasterio cisterciense Kloster Maria Friedenshort también inspiró investigaciones de TBE sobre domesticidad.",
-      "explainEn": "The Cistercian monastery also deeply influenced TBE's research on collective domesticity."
-    },
-    {
-      "id": "tbe-a7",
-      "type": "adivina",
-      "image": "🎓",
-      "prompt": "¿Qué proyecto de Tatiana Bilbao Estudio es?",
-      "promptEn": "Which Tatiana Bilbao Estudio project is this?",
-      "clues": [
-        "Sirve como gran vestíbulo urbano y puerta de bienvenida para un campus universitario.",
-        "Tiene gradas verdes escalonadas y grandes costillas porosas de concreto.",
-        "Se ubica en San Pedro Garza García, Nuevo León."
-      ],
-      "cluesEn": [
-        "Functions as a grand urban gateway welcoming visitors to a university campus.",
-        "Features green terraced steps and porous structural concrete ribs.",
-        "Located in San Pedro Garza García, Nuevo León."
-      ],
-      "options": ["Estoa – UDEM", "Bioinnova", "Campos Elíseos", "Silica II"],
-      "optionsEn": ["Estoa – UDEM", "Bioinnova", "Campos Eliseos", "Silica II"],
-      "answer": 0,
-      "explain": "Estoa en la UDEM conecta el campus con la ciudad mediante espacio público abierto.",
-      "explainEn": "Estoa – UDEM bridges campus and city through open terraced public space."
-    },
-    {
-      "id": "tbe-a8",
-      "type": "adivina",
-      "image": "🏘️",
       "prompt": "¿Qué proyecto de Tatiana Bilbao Estudio es?",
       "promptEn": "Which Tatiana Bilbao Estudio project is this?",
       "clues": [
@@ -388,90 +286,292 @@
       "options": ["Housing + (Vivienda Social)", "Tornel 34", "Casa Matraca", "Olive West"],
       "optionsEn": ["Housing +", "Tornel 34", "Casa Matraca", "Olive West"],
       "answer": 0,
-      "explain": "Housing + replantea la vivienda social en México desde la dignidad, el clima y la flexibilidad.",
-      "explainEn": "Housing + rethinks social housing in Mexico through dignity, climate, and adaptability."
+      "explain": "Housing + replantea la vivienda social en México desde la dignidad y la flexibilidad.",
+      "explainEn": "Housing + rethinks social housing in Mexico through dignity and adaptability."
     },
 
     {
-      "id": "tbe-v1",
-      "type": "vf",
-      "prompt": "En Tatiana Bilbao Estudio, los collages analógicos se utilizan desde el inicio para pensar el proyecto, no solo al final.",
-      "promptEn": "At Tatiana Bilbao Estudio, analog collages are used from the very beginning to generate design, not just as final visuals.",
+      "id": "tbe-m1",
+      "type": "mapa",
+      "mapScope": "mexico",
+      "prompt": "Coloca el pin donde se ubica el Jardín Botánico de Culiacán.",
+      "promptEn": "Drop the pin where the Culiacán Botanical Garden is located.",
+      "tx": 36,
+      "ty": 46,
+      "place": "Culiacán, Sinaloa",
+      "placeEn": "Culiacán, Sinaloa",
+      "explain": "Culiacán se encuentra en la costa noroeste, en el estado de Sinaloa.",
+      "explainEn": "Culiacán sits on Mexico's northwest coast in Sinaloa."
+    },
+    {
+      "id": "tbe-m2",
+      "type": "mapa",
+      "mapScope": "mexico",
+      "prompt": "Ubica exactamente Hotel Bacalar en el mapa de México.",
+      "promptEn": "Pin the exact location of Hotel Bacalar on the map of Mexico.",
+      "tx": 86,
+      "ty": 72,
+      "place": "Bacalar, Quintana Roo",
+      "placeEn": "Bacalar, Quintana Roo",
+      "explain": "Bacalar está en el sur de Quintana Roo, junto a la Laguna de los Siete Colores.",
+      "explainEn": "Bacalar lies in southern Quintana Roo, beside the Lagoon of Seven Colors."
+    },
+    {
+      "id": "tbe-m3",
+      "type": "mapa",
+      "mapScope": "mexico",
+      "prompt": "¿Dónde se construyó Casa Ajijic (tierra compactada)?",
+      "promptEn": "Where was Ajijic House (rammed earth) built?",
+      "tx": 46,
+      "ty": 66,
+      "place": "Lago de Chapala, Jalisco",
+      "placeEn": "Lake Chapala, Jalisco",
+      "explain": "A orillas del Lago de Chapala, al sur de Guadalajara en Jalisco.",
+      "explainEn": "On the shores of Lake Chapala, just south of Guadalajara in Jalisco."
+    },
+    {
+      "id": "tbe-m4",
+      "type": "mapa",
+      "mapScope": "mexico",
+      "prompt": "Coloca el pin en Los Terrenos / Estoa – UDEM.",
+      "promptEn": "Drop the pin on Los Terrenos / Estoa – UDEM.",
+      "tx": 53,
+      "ty": 41,
+      "place": "Monterrey, Nuevo León",
+      "placeEn": "Monterrey, Nuevo Leon",
+      "explain": "Ambos proyectos están en San Pedro Garza García, Monterrey.",
+      "explainEn": "Both projects are located in San Pedro Garza García, Monterrey."
+    },
+    {
+      "id": "tbe-m5",
+      "type": "mapa",
+      "mapScope": "mexico",
+      "prompt": "Ubica Casa Escondida / Uyiko Beach House en la costa del Pacífico.",
+      "promptEn": "Pin Casa Escondida / Uyiko Beach House on the Pacific coast.",
+      "tx": 63,
+      "ty": 83,
+      "place": "Costa de Oaxaca",
+      "placeEn": "Coast of Oaxaca",
+      "explain": "Puerto Escondido y San Agustinillo se ubican en la costa sur de Oaxaca.",
+      "explainEn": "Puerto Escondido and San Agustinillo sit along the southern coast of Oaxaca."
+    },
+    {
+      "id": "tbe-m6",
+      "type": "mapa",
+      "mapScope": "atlantic",
+      "prompt": "Coloca el pin donde está el monasterio Kloster Maria Friedenshort.",
+      "promptEn": "Drop the pin where the Kloster Maria Friedenshort monastery is located.",
+      "tx": 78,
+      "ty": 30,
+      "place": "Brandeburgo, Alemania",
+      "placeEn": "Brandenburg, Germany",
+      "explain": "Treppeln está en el bosque de Brandeburgo, al este de Alemania.",
+      "explainEn": "Treppeln is in the forests of Brandenburg, eastern Germany."
+    },
+    {
+      "id": "tbe-m7",
+      "type": "mapa",
+      "mapScope": "atlantic",
+      "prompt": "¿Dónde se encuentra el proyecto urbano Porte de Montreuil?",
+      "promptEn": "Where is the Porte de Montreuil urban project located?",
+      "tx": 69,
+      "ty": 37,
+      "place": "París, Francia",
+      "placeEn": "Paris, France",
+      "explain": "Porte de Montreuil está en el borde este de París.",
+      "explainEn": "Porte de Montreuil sits on the eastern edge of Paris."
+    },
+    {
+      "id": "tbe-m8",
+      "type": "mapa",
+      "mapScope": "atlantic",
+      "prompt": "Ubica Olive West Masterplan en el mapa.",
+      "promptEn": "Pin Olive West Masterplan on the map.",
+      "tx": 26,
+      "ty": 48,
+      "place": "St. Louis, Misuri, EE. UU.",
+      "placeEn": "St. Louis, Missouri, USA",
+      "explain": "St. Louis está en el corazón del medio oeste de Estados Unidos, junto al río Misisipi.",
+      "explainEn": "St. Louis sits in the US Midwest along the Mississippi River."
+    },
+
+    {
+      "id": "tbe-d1",
+      "type": "dibuja",
+      "prompt": "Dibuja este proyecto sin escribir letras ni números:",
+      "promptEn": "Sketch this project without writing any letters or numbers:",
+      "secret": "Ruta del Peregrino (Capilla Cruz)",
+      "secretEn": "Pilgrim's Route (Cross Chapel)",
+      "options": ["Ruta del Peregrino", "Jardín Botánico", "Campos Elíseos", "Hotel Bacalar"],
+      "optionsEn": ["Pilgrim's Route", "Botanical Garden", "Campos Eliseos", "Hotel Bacalar"],
       "answer": 0,
-      "explain": "Verdadero: el collage es una herramienta central de diseño que integra paisaje, cultura y escala humana.",
-      "explainEn": "True: collage is a core design generator integrating landscape, culture, and human scale."
+      "explain": "La Capilla Abierta de la Gratitud forma una cruz monumental en la montaña.",
+      "explainEn": "The Gratitude Open Chapel forms a monumental cross in the mountains."
     },
     {
-      "id": "tbe-v2",
-      "type": "vf",
-      "prompt": "Los Terrenos en Monterrey es una sola torre vertical de 20 pisos.",
-      "promptEn": "Los Terrenos in Monterrey is a single 20-story vertical tower.",
-      "answer": 1,
-      "explain": "Falso: es un conjunto horizontal de volúmenes fragmentados de tapial y vidrio en el bosque.",
-      "explainEn": "False: it is a cluster of fragmented rammed-earth and glass volumes nestled in the forest."
-    },
-    {
-      "id": "tbe-v3",
-      "type": "vf",
-      "prompt": "Casa Escondida está ubicada en la costa de Puerto Escondido, Oaxaca.",
-      "promptEn": "Casa Escondida is located on the coast of Puerto Escondido, Oaxaca.",
+      "id": "tbe-d2",
+      "type": "dibuja",
+      "prompt": "Dibuja este proyecto sin escribir letras ni números:",
+      "promptEn": "Sketch this project without writing any letters or numbers:",
+      "secret": "Centro de Investigación Mar de Cortés",
+      "secretEn": "Sea of Cortez Research Center",
+      "options": ["Mar de Cortés", "Casa Ajijic", "Kloster Maria", "Estoa – UDEM"],
+      "optionsEn": ["Sea of Cortez", "Ajijic House", "Kloster Maria", "Estoa – UDEM"],
       "answer": 0,
-      "explain": "Verdadero: pertenece a la categoría Domesticidad en la costa oaxaqueña.",
-      "explainEn": "True: it belongs to the Domesticity category on the Oaxacan coast."
+      "explain": "Peces, agua, manglares y una gran ruina porosa de concreto.",
+      "explainEn": "Marine life, water, mangroves, and a porous concrete ruin."
     },
     {
-      "id": "tbe-v4",
-      "type": "vf",
-      "prompt": "Solo House es un proyecto residencial de TBE ubicado en Matarraña, España.",
-      "promptEn": "Solo House is a TBE residential project located in Matarraña, Spain.",
+      "id": "tbe-d3",
+      "type": "dibuja",
+      "prompt": "Dibuja este proyecto sin escribir letras ni números:",
+      "promptEn": "Sketch this project without writing any letters or numbers:",
+      "secret": "Bioinnova (edificio árbol)",
+      "secretEn": "Bioinnova (tree building)",
+      "options": ["Bioinnova", "Solo House", "Tornel 34", "Casa Escondida"],
+      "optionsEn": ["Bioinnova", "Solo House", "Tornel 34", "Casa Escondida"],
       "answer": 0,
-      "explain": "Verdadero: forma parte de la colección Solo Houses en Teruel, España.",
-      "explainEn": "True: it is part of the Solo Houses collection in Teruel, Spain."
+      "explain": "Bioinnova parte de la metáfora de un árbol con raíces académicas y ramas corporativas.",
+      "explainEn": "Bioinnova grows from the metaphor of a tree with academic roots and business branches."
     },
     {
-      "id": "tbe-v5",
-      "type": "vf",
-      "prompt": "El proyecto Olive West Masterplan de TBE se encuentra en St. Louis, Missouri (EE. UU.).",
-      "promptEn": "TBE's Olive West Masterplan project is located in St. Louis, Missouri (USA).",
+      "id": "tbe-d4",
+      "type": "dibuja",
+      "prompt": "Dibuja este proyecto sin escribir letras ni números:",
+      "promptEn": "Sketch this project without writing any letters or numbers:",
+      "secret": "Housing + (casitas modulares a dos aguas)",
+      "secretEn": "Housing + (modular gable homes)",
+      "options": ["Housing +", "Porte de Montreuil", "Parque La Huasteca", "Casa Ventura"],
+      "optionsEn": ["Housing +", "Porte de Montreuil", "Parque La Huasteca", "Casa Ventura"],
       "answer": 0,
-      "explain": "Verdadero: es uno de los planes maestros urbanos de la categoría Densidad.",
-      "explainEn": "True: it is one of TBE's urban masterplans under the Density category."
+      "explain": "Módulos habitacionales a dos aguas que crecen junto con la familia.",
+      "explainEn": "Modular gable-roof homes that expand alongside the family."
     },
     {
-      "id": "tbe-v6",
-      "type": "vf",
-      "prompt": "La técnica de 'tapial' consiste en compactar tierra por capas dentro de una cimbra.",
-      "promptEn": "The rammed-earth ('tapial') technique consists of compacting earth in layers inside formwork.",
+      "id": "tbe-d5",
+      "type": "dibuja",
+      "prompt": "Dibuja este concepto de taller sin letras ni números:",
+      "promptEn": "Sketch this studio concept without letters or numbers:",
+      "secret": "Jardín Botánico de Culiacán",
+      "secretEn": "Culiacán Botanical Garden",
+      "options": ["Jardín Botánico", "Olive West", "Museo Juan Soriano", "Los Terrenos"],
+      "optionsEn": ["Botanical Garden", "Olive West", "Juan Soriano Museum", "Los Terrenos"],
       "answer": 0,
-      "explain": "Verdadero: produce las franjas estratificadas características de Casa Ajijic y Los Terrenos.",
-      "explainEn": "True: it produces the signature horizontal strata seen in Ajijic House and Los Terrenos."
+      "explain": "Pabellones mínimos rodeados de palmeras y flora tropical.",
+      "explainEn": "Minimal pavilions surrounded by palms and tropical greenery."
+    },
+
+    {
+      "id": "tbe-s1",
+      "type": "swipe",
+      "project": "Jardín Botánico de Culiacán",
+      "projectEn": "Culiacán Botanical Garden",
+      "prompt": "Desliza derecha (+ Aprobar) o izquierda (× Rechazar) para el Jardín Botánico:",
+      "promptEn": "Swipe right (+ Approve) or left (× Reject) for the Botanical Garden:",
+      "cards": [
+        { "t": "Pabellones discretos dispersos entre árboles", "tEn": "Discreet pavilions scattered among trees", "ok": true },
+        { "t": "Un solo domo hermético de acero y aire acondicionado", "tEn": "A single sealed steel dome with AC", "ok": false },
+        { "t": "Concreto en diálogo con vegetación tropical", "tEn": "Concrete framing lush tropical flora", "ok": true },
+        { "t": "Estacionamiento de 12 pisos al centro del jardín", "tEn": "A 12-story parking garage in the center", "ok": false },
+        { "t": "Arquitectura que se disuelve en el paisaje", "tEn": "Architecture dissolving into landscape", "ok": true },
+        { "t": "Talar las palmeras para despejar la fachada", "tEn": "Clear-cut palms to expose the facade", "ok": false },
+        { "t": "Recorridos abiertos e integrados a la ciudad", "tEn": "Open public paths integrated with the city", "ok": true },
+        { "t": "Muro ciego de 6 metros aislando el parque", "tEn": "6-meter blank wall isolating the park", "ok": false }
+      ]
     },
     {
-      "id": "tbe-v7",
-      "type": "vf",
-      "prompt": "El Jardín Botánico de Culiacán fue diseñado para encerrar todas las plantas bajo un solo domo hermético de acero.",
-      "promptEn": "The Botanical Garden in Culiacán was designed to enclose all plants inside a single sealed steel dome.",
-      "answer": 1,
-      "explain": "Falso: se compone de pabellones abiertos e integrados al recorrido libre del jardín.",
-      "explainEn": "False: it consists of open pavilions integrated gently throughout the garden paths."
+      "id": "tbe-s2",
+      "type": "swipe",
+      "project": "Casa Ajijic & Los Terrenos",
+      "projectEn": "Ajijic House & Los Terrenos",
+      "prompt": "¿Qué sí va en la arquitectura doméstica de tierra compactada de TBE?",
+      "promptEn": "What belongs in TBE's rammed-earth domestic architecture?",
+      "cards": [
+        { "t": "Tierra excavada del propio terreno (tapial)", "tEn": "Site-excavated rammed earth (tapial)", "ok": true },
+        { "t": "Fachada de aluminio espejo importado", "tEn": "Imported mirror-aluminum curtain wall", "ok": false },
+        { "t": "Volúmenes fragmentados entre el bosque", "tEn": "Fragmented volumes nestled in forest", "ok": true },
+        { "t": "Una sola torre monolítica de 25 pisos", "tEn": "A single 25-story monolithic tower", "ok": false },
+        { "t": "Inercia térmica natural por muros gruesos", "tEn": "Natural thermal mass from thick walls", "ok": true },
+        { "t": "Aire acondicionado industrial en patios abiertos", "tEn": "Industrial AC in open-air patios", "ok": false },
+        { "t": "Franjas estratificadas visibles en el muro", "tEn": "Visible horizontal strata in the walls", "ok": true },
+        { "t": "Pintar todo de blanco brillante sintético", "tEn": "Cover all earth walls in glossy synthetic paint", "ok": false }
+      ]
     },
     {
-      "id": "tbe-v8",
-      "type": "vf",
-      "prompt": "Una maqueta 1:100 siempre debe incluir al menos una escala humana (o un perrito) para pasar la crítica.",
-      "promptEn": "A 1:100 physical model must always include at least one scale figure (or a dog) to survive a crit.",
-      "answer": 0,
-      "explain": "Verdadero (regla no escrita de cualquier taller de arquitectura).",
-      "explainEn": "True (unwritten law of every architecture studio)."
+      "id": "tbe-s3",
+      "type": "swipe",
+      "project": "Housing + (Vivienda Social)",
+      "projectEn": "Housing + (Social Housing)",
+      "prompt": "Aprueba o rechaza criterios para el prototipo Housing +:",
+      "promptEn": "Approve or reject principles for the Housing + prototype:",
+      "cards": [
+        { "t": "Núcleo central rígido que crece por módulos", "tEn": "Rigid central core expandable by modules", "ok": true },
+        { "t": "Plano cerrado imposible de ampliar", "tEn": "Closed rigid plan impossible to expand", "ok": false },
+        { "t": "Diálogo participativo con las familias", "tEn": "Participatory dialogue with families", "ok": true },
+        { "t": "Mismo diseño idéntico para desierto y selva", "tEn": "Identical design for desert and jungle", "ok": false },
+        { "t": "Materiales locales y mano de obra regional", "tEn": "Local materials and regional craft", "ok": true },
+        { "t": "Acabados de mármol italiano obligatorio", "tEn": "Mandatory imported Italian marble", "ok": false },
+        { "t": "Respuesta climática a Chiapas y Coahuila", "tEn": "Climate response for Chiapas & Coahuila", "ok": true },
+        { "t": "Eliminar patios y ventilación cruzada", "tEn": "Remove patios and cross-ventilation", "ok": false }
+      ]
+    },
+
+    {
+      "id": "tbe-e1",
+      "type": "escala",
+      "scene": "chapel",
+      "prompt": "Ojo de escala: ajusta la figura humana (1.75 m) frente a un muro de 7.0 m en la Ruta del Peregrino.",
+      "promptEn": "Scale eye: size the 1.75 m human figure accurately against a 7.0 m wall on Pilgrim's Route.",
+      "target": 25,
+      "unitLabel": "% altura del muro (1.75 m / 7.0 m = 25%)",
+      "unitLabelEn": "% of wall height (1.75 m / 7.0 m = 25%)",
+      "explain": "1.75 m es exactamente un cuarto (25%) de un muro de 7.0 metros.",
+      "explainEn": "1.75 m is exactly one quarter (25%) of a 7.0-meter wall."
+    },
+    {
+      "id": "tbe-e2",
+      "type": "escala",
+      "scene": "aperture",
+      "prompt": "Proporción áurea en corte: coloca la abertura de luz exactamente al 62% del largo del muro.",
+      "promptEn": "Golden-section cut: place the light aperture at exactly 62% along the wall span.",
+      "target": 62,
+      "unitLabel": "% del vano (sección áurea ≈ 62%)",
+      "unitLabelEn": "% along the span (golden ratio ≈ 62%)",
+      "explain": "La proporción áurea (1 / φ ≈ 0.618) divide el muro en 62% y 38%.",
+      "explainEn": "The golden ratio (1 / φ ≈ 0.618) divides the wall into 62% and 38%."
+    },
+    {
+      "id": "tbe-e3",
+      "type": "escala",
+      "scene": "terrace",
+      "prompt": "Estoa – UDEM: ajusta la altura del primer nivel (4.5 m) respecto a un corte total de 12.0 m.",
+      "promptEn": "Estoa – UDEM: set the 4.5 m ground-level height within a 12.0 m total section.",
+      "target": 38,
+      "unitLabel": "% de la altura total (4.5 m / 12 m ≈ 38%)",
+      "unitLabelEn": "% of total height (4.5 m / 12 m ≈ 38%)",
+      "explain": "4.5 metros representan el 37.5% (~38%) de una sección de 12 metros.",
+      "explainEn": "4.5 meters equals 37.5% (~38%) of a 12-meter section."
+    },
+    {
+      "id": "tbe-e4",
+      "type": "escala",
+      "scene": "courtyard",
+      "prompt": "Kloster Maria Friedenshort: deja exactamente el 50% de la planta como patio abierto.",
+      "promptEn": "Kloster Maria Friedenshort: proportion the open courtyard to exactly 50% of the plan width.",
+      "target": 50,
+      "unitLabel": "% de patio central (50%)",
+      "unitLabelEn": "% central courtyard width (50%)",
+      "explain": "Un equilibrio exacto 50 / 50 entre claustro habitable y vacío central.",
+      "explainEn": "An exact 50 / 50 balance between inhabited cloister and central void."
     },
 
     {
       "id": "tbe-c1",
       "type": "collage",
       "prompt": "Diseña un pabellón navideño en el Jardín Botánico de Culiacán para la posada del estudio.",
-      "promptEn": "Design a Christmas pavilion in the Culiacán Botanical Garden for the studio holiday party.",
+      "promptEn": "Design a Christmas pavilion in the Culiacán Botanical Garden for the studio party.",
       "palette": "botanico",
-      "hint": "Combina concreto, vegetación tropical, escalas humanas y un toque navideño.",
+      "hint": "Combina concreto, vegetación tropical, escalas humanas y un toque festivo.",
       "hintEn": "Combine concrete, tropical plants, scale figures, and a festive touch."
     },
     {
@@ -480,14 +580,14 @@
       "prompt": "Casa de fin de semana para Santa Claus hecha en tierra compactada (estilo Casa Ajijic).",
       "promptEn": "A rammed-earth weekend getaway for Santa Claus (Ajijic House style).",
       "palette": "tapial",
-      "hint": "Apila bloques de tapial, lago, montañas y una piñata o estrella.",
-      "hintEn": "Layer rammed earth, water, sky, and a piñata or star."
+      "hint": "Apila bloques de tapial, lago, horizonte y una piñata o estrella.",
+      "hintEn": "Layer rammed earth, water, horizon, and a piñata or star."
     },
     {
       "id": "tbe-c3",
       "type": "collage",
       "prompt": "Ruina viva junto al Mar de Cortés donde conviven peces, vegetación y arquitectos tomando ponche.",
-      "promptEn": "A living ruin by the Sea of Cortez where sea life, foliage, and architects share holiday punch.",
+      "promptEn": "A living ruin by the Sea of Cortez where sea life, foliage, and architects share punch.",
       "palette": "mar",
       "hint": "Usa muros porosos, olas, nubes y escalas humanas.",
       "hintEn": "Use porous concrete walls, waves, clouds, and scale figures."
@@ -508,8 +608,8 @@
       "prompt": "Levanta el muro de tierra compactada de Casa Ajijic lo más alto posible en 24 segundos.",
       "promptEn": "Stack the rammed-earth wall of Ajijic House as high as you can in 24 seconds.",
       "theme": "ajijic",
-      "explain": "Cada capa bien centrada suma más estabilidad y puntos para tu equipo.",
-      "explainEn": "Every centered layer adds stability and bonus points for your team."
+      "explain": "Cada capa centrada activa combo multiplicador.",
+      "explainEn": "Every centered layer builds a combo multiplier."
     },
     {
       "id": "tbe-tap2",
@@ -526,8 +626,8 @@
       "prompt": "Construye las terrazas de Estoa – UDEM bloque por bloque antes de la entrega.",
       "promptEn": "Build the terraces of Estoa – UDEM block by block before the deadline.",
       "theme": "estoa",
-      "explain": "¡Ojo con los voladizos excesivos!",
-      "explainEn": "Watch out for excessive cantilevers!"
+      "explain": "Ojo con los voladizos excesivos.",
+      "explainEn": "Watch out for excessive cantilevers."
     }
   ]
 }

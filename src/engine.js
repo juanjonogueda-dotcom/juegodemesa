@@ -28,11 +28,11 @@ export function defaultConfig() {
   return {
     teams: TEAM_PALETTE.slice(0, 6).map((t, i) => ({ id: 't' + (i + 1), ...t })),
     rounds: 6, // rondas = microjuegos por partida
-    perRound: 3, // preguntas por microjuego (en collage/tapial siempre es 1 reto por ronda)
-    seconds: 15, // segundos por pregunta
+    perRound: 3, // preguntas por microjuego en trivia/adivina
+    seconds: 15, // segundos por pregunta en trivia/adivina
     board: 27, // 27 = tablero oficial TBE Mario Party (circuito con bifurcaciones y Maquetas de Oro)
     moveSeconds: 90, // pausa tras cada ronda para mover las fichas fisicas de barro
-    types: ['trivia', 'adivina', 'collage', 'tapial', 'vf'],
+    types: ['trivia', 'adivina', 'mapa', 'dibuja', 'swipe', 'escala', 'collage', 'tapial'],
     moves: null, // null = tabla automatica; o arreglo [+3,+2,...] por posicion de ranking
   };
 }
@@ -93,10 +93,10 @@ export function pickQuestions(questions, type, n, used, rnd = Math.random) {
   return { picked, used: [...usedSet] };
 }
 
-// Prepara una pregunta para jugarla: vf lleva opciones fijas; collage/tapial no llevan opciones; el resto se baraja manteniendo ES/EN sincronizado.
+// Prepara una pregunta para jugarla: vf lleva opciones fijas; los microjuegos interactivos sin opciones pasan directo; el resto baraja manteniendo ES/EN sincronizado.
 export function prepareQuestion(q, rnd = Math.random) {
   if (q.type === 'vf') return { ...q, options: ['Verdadero', 'Falso'], optionsEn: ['True', 'False'] };
-  if (q.type === 'collage' || q.type === 'tapial' || !Array.isArray(q.options)) return { ...q };
+  if (['collage', 'tapial', 'mapa', 'escala', 'swipe'].includes(q.type) || !Array.isArray(q.options)) return { ...q };
   const idx = shuffle(q.options.map((_, i) => i), rnd);
   return {
     ...q,
@@ -115,6 +115,20 @@ export function scoreAnswer(correct, remainingMs, totalMs) {
   if (!correct) return 0;
   const frac = Math.max(0, Math.min(1, remainingMs / totalMs));
   return 100 + Math.floor(100 * frac);
+}
+
+// Puntaje de precision en el mapa (coordenadas 0..100). Distancia 0 = 250 pts, >= 32 = 0 pts.
+export function scorePin(x, y, tx, ty) {
+  const dist = Math.hypot((Number(x) || 0) - tx, (Number(y) || 0) - ty);
+  const pts = Math.max(0, Math.round(250 - dist * 8));
+  return { dist: Math.round(dist * 10) / 10, pts };
+}
+
+// Puntaje de ojo de escala (valor 0..100). Error 0 = 250 pts, >= 35 = 0 pts.
+export function scoreScale(val, target) {
+  const err = Math.abs((Number(val) || 0) - target);
+  const pts = Math.max(0, Math.round(250 - err * 7.5));
+  return { err: Math.round(err * 10) / 10, pts };
 }
 
 // Movimiento segun posicion en el ranking (0 = primero). Tabla automatica lineal de +3 a -2.

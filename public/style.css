@@ -656,3 +656,83 @@ details.board-drawer[open] > summary { margin-bottom: 12px; }
   height: 2px;
   width: 100%;
 }
+
+/* Minigames: Map Pin-Drop, Live Sketch, Brief Swipe, Scale Eye */
+.map-wrap, .sketch-wrap, .swipe-wrap, .scale-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.map-svg {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1;
+  border: 1px solid var(--ink);
+  background: #ffffff;
+  display: block;
+}
+.map-svg.interactive { cursor: crosshair; touch-action: none; }
+
+.sketch-canvas {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 320 / 260;
+  border: 1px solid var(--ink);
+  background: #ffffff;
+  display: block;
+}
+.sketch-canvas.interactive { cursor: crosshair; touch-action: none; }
+.swatch.pen-on { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #000; }
+
+.swipe-deck {
+  width: 100%;
+  max-width: 340px;
+  min-height: 215px;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+}
+.swipe-card {
+  width: 100%;
+  border: 1px solid var(--ink);
+  background: #ffffff;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.swipe-text { font-size: 1.38rem; line-height: 1.28; }
+.swipe-stamp {
+  position: absolute;
+  top: 14px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.swipe-stamp.yes { left: 14px; color: var(--domesticity); }
+.swipe-stamp.no { right: 14px; color: var(--density); }
+
+.scale-svg {
+  width: 100%;
+  border: 1px solid var(--ink);
+  background: #ffffff;
+  display: block;
+}
+.scale-slider {
+  width: 100%;
+  accent-color: #000000;
+  height: 36px;
+  cursor: pointer;
+}

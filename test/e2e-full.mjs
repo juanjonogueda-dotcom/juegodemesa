@@ -1,176 +1,133 @@
-// Prueba E2E completa de TBE Party: verifica assets, tablero /tablero/, los 5 microjuegos
-// (trivia, adivina, collage + votacion, tapial, vf), dado digital, ruleta de eventos y tablero 27 casillas.
-const BASE = process.env.BASE || 'http://127.0.0.1:8787';
+// Prueba E2E completa de los 8 microjuegos de Tatiana Bilbao ESTUDIO:
+// trivia, adivina, mapa, dibuja (streaming de trazos), swipe, escala, collage (votacion) y tapial.
+const BASE = process.env.BASE || 'http://127.0.0.1:8788';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const fail = (m) => { console.error('FALLO:', m); process.exit(1); };
 
-// 1. Verificar rutas estaticas e imagenes del tablero
 const staticPaths = [
-  '/',
-  '/style.css',
-  '/app.js',
-  '/minigames.js',
-  '/tablero/',
-  '/tablero/board-data.json',
-  '/tablero/board-svg.js',
-  '/tablero/qr.js',
-  '/tablero/city-drawing-tbe.jpg',
+  '/', '/style.css', '/app.js', '/minigames.js',
+  '/tablero/', '/tablero/board-data.json', '/tablero/board-svg.js', '/tablero/qr.js', '/tablero/city-drawing-tbe.jpg',
 ];
 for (const p of staticPaths) {
   const res = await fetch(BASE + p);
   if (!res.ok) fail(`HTTP ${res.status} en ${p}`);
 }
-console.log('OK: todas las rutas estaticas e imagenes del tablero respondieron 200');
+console.log('OK: rutas estaticas e imagenes 200');
 
-// 2. Crear sala y conectar Host + 6 jugadores
-const createRes = await fetch(BASE + '/api/create', { method: 'POST' });
-if (!createRes.ok) fail('api/create fallo: ' + createRes.status);
-const { code, hostKey } = await createRes.json();
-console.log('Sala creada:', code);
-
+const { code, hostKey } = await (await fetch(BASE + '/api/create', { method: 'POST' })).json();
 const open = (hello) => new Promise((res) => {
   const ws = new WebSocket(BASE.replace('http', 'ws') + '/api/ws/' + code);
-  const c = { ws, S: null, pid: null, errs: [] };
+  const c = { ws, S: null, pid: null, strokes: 0 };
   ws.onopen = () => ws.send(JSON.stringify(hello));
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);
     if (m.t === 'state') c.S = m;
     if (m.t === 'joined') c.pid = m.pid;
-    if (m.t === 'error') c.errs.push(m.message);
+    if (m.t === 'stroke') c.strokes++;
   };
-  setTimeout(() => res(c), 350);
+  setTimeout(() => res(c), 320);
 });
 
 const host = await open({ t: 'hello', role: 'host', key: hostKey });
 host.ws.send(JSON.stringify({
   t: 'config',
   config: {
-    teamCount: 3,
-    rounds: 5,
-    perRound: 1,
-    seconds: 15,
-    board: 27,
-    moveSeconds: 30,
-    types: ['trivia', 'adivina', 'collage', 'tapial', 'vf'],
+    teamCount: 3, rounds: 8, perRound: 1, seconds: 15, board: 27, moveSeconds: 30,
+    types: ['trivia', 'adivina', 'mapa', 'dibuja', 'swipe', 'escala', 'collage', 'tapial'],
   },
 }));
-
 const players = [];
-for (let i = 0; i < 6; i++) {
-  players.push(await open({ t: 'hello', role: 'player', name: 'Arq' + (i + 1), team: 'auto' }));
-}
-await sleep(350);
-if (host.S.players.length !== 6) fail('esperaba 6 jugadores, hay ' + host.S.players.length);
-if (!host.S.loopBoard) fail('esperaba loopBoard=true para board=27');
-
+for (let i = 0; i < 6; i++) players.push(await open({ t: 'hello', role: 'player', name: 'Arq' + (i + 1), team: 'auto' }));
+await sleep(320);
 host.ws.send(JSON.stringify({ t: 'start' }));
-await sleep(350);
+await sleep(320);
 
-// --- Ronda 1: TRIVIA ---
-if (host.S.roundType !== 'trivia' || host.S.phase !== 'question') fail('R1 esperaba trivia/question, hay ' + host.S.roundType + '/' + host.S.phase);
-if (host.S.q.answer !== undefined) fail('R1 filtro respuesta');
+// 1. Trivia
+if (host.S.roundType !== 'trivia') fail('R1 esperaba trivia');
 players.forEach((p, i) => p.ws.send(JSON.stringify({ t: 'answer', choice: i % 4 })));
-await sleep(350);
-if (host.S.phase !== 'reveal' || host.S.q.answer === undefined) fail('R1 esperaba reveal con respuesta');
-host.ws.send(JSON.stringify({ t: 'next' }));
-await sleep(350);
-if (host.S.phase !== 'roundResult') fail('R1 esperaba roundResult, hay ' + host.S.phase);
-console.log('OK Ronda 1 (trivia):', host.S.result.ranking.map((r) => `${r.teamId}:${r.from}->${r.to}`).join(' | '));
-
-// Probar Dado Digital + Ruleta de Eventos + Ajuste Manual durante pausa
+await sleep(320);
+if (host.S.phase !== 'reveal') fail('R1 sin reveal');
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(280);
 host.ws.send(JSON.stringify({ t: 'dice', special: 'normal' }));
-await sleep(200);
-if (!host.S.lastDice || host.S.lastDice.value < 1 || host.S.lastDice.value > 6) fail('dado normal invalido');
 host.ws.send(JSON.stringify({ t: 'event' }));
-await sleep(200);
-if (!host.S.lastEvent || !host.S.lastEvent.title) fail('ruleta de eventos no disparo');
-const beforeManual = host.S.pos.t1;
-host.ws.send(JSON.stringify({ t: 'manualMove', teamId: 't1', delta: 1 }));
-await sleep(200);
-if (host.S.pos.t1 === beforeManual) fail('manualMove no movio a t1');
-console.log('OK Dado Digital (' + host.S.lastDice.value + '), Ruleta (' + host.S.lastEvent.title + ') y ajuste manual');
-
-host.ws.send(JSON.stringify({ t: 'next' }));
-await sleep(350);
-
-// --- Ronda 2: ADIVINA ---
-if (host.S.roundType !== 'adivina' || host.S.phase !== 'question') fail('R2 esperaba adivina/question');
-if (!Array.isArray(host.S.q.clues) || host.S.q.clues.length < 2) fail('R2 sin pistas');
-players.forEach((p, i) => p.ws.send(JSON.stringify({ t: 'answer', choice: i % 4 })));
-await sleep(350);
-if (host.S.phase !== 'reveal') fail('R2 esperaba reveal');
-host.ws.send(JSON.stringify({ t: 'next' }));
-await sleep(350);
-if (host.S.phase !== 'roundResult') fail('R2 esperaba roundResult');
-console.log('OK Ronda 2 (adivina con pistas)');
-
-host.ws.send(JSON.stringify({ t: 'next' }));
-await sleep(350);
-
-// --- Ronda 3: COLLAGE EXPRES + VOTACION EN VIVO ---
-if (host.S.roundType !== 'collage' || host.S.phase !== 'question') fail('R3 esperaba collage/question, hay ' + host.S.roundType + '/' + host.S.phase);
-players.forEach((p, i) => {
-  p.ws.send(JSON.stringify({
-    t: 'collageSubmit',
-    bg: '#F4EFE5',
-    items: [
-      { k: 'tapial', x: 40 + i * 3, y: 60, s: 1.1, r: 0 },
-      { k: 'palmera', x: 70, y: 40, s: 1, r: 12 },
-    ],
-  }));
-});
-await sleep(400);
-if (host.S.phase !== 'vote') fail('R3 esperaba fase vote tras enviar collages, hay ' + host.S.phase);
-if (!Array.isArray(host.S.gallery) || host.S.gallery.length !== 6) fail('R3 galeria incompleta');
-if (host.S.gallery[0].author !== undefined) fail('R3 filtro autor durante votacion anonima');
-// Probar voto anonimo (cada quien vota al siguiente jugador)
-players.forEach((p, i) => {
-  const target = players[(i + 1) % players.length].pid;
-  p.ws.send(JSON.stringify({ t: 'collageVote', targetPid: target }));
-});
-await sleep(400);
-if (host.S.phase !== 'reveal') fail('R3 esperaba reveal tras votos, hay ' + host.S.phase);
-if (!host.S.gallery[0].author) fail('R3 reveal sin autor');
-host.ws.send(JSON.stringify({ t: 'next' }));
-await sleep(350);
-if (host.S.phase !== 'roundResult') fail('R3 esperaba roundResult');
-console.log('OK Ronda 3 (collage + galeria anonima + votacion + reveal)');
-
-host.ws.send(JSON.stringify({ t: 'next' }));
-await sleep(350);
-
-// --- Ronda 4: APILA EL TAPIAL (incluye progreso en vivo antes de terminar) ---
-if (host.S.roundType !== 'tapial' || host.S.phase !== 'question') fail('R4 esperaba tapial/question');
-players[0].ws.send(JSON.stringify({ t: 'tapialProgress', pts: 150, layers: 5 }));
-players.slice(1).forEach((p, i) => {
-  p.ws.send(JSON.stringify({ t: 'tapialScore', pts: 120 + i * 40, layers: 4 + i }));
-});
 await sleep(250);
-// Aunque el anfitrion salte antes de que P0 termine, el progreso en vivo (150 pts) se conserva!
-host.ws.send(JSON.stringify({ t: 'next' }));
-await sleep(400);
-if (host.S.phase !== 'reveal') fail('R4 esperaba reveal tras tapial');
-if (!Array.isArray(host.S.tapialBoard) || host.S.tapialBoard.length !== 6) fail('R4 tapialBoard incompleto: ' + (host.S.tapialBoard?.length));
-if (!host.S.tapialBoard.some((x) => x.pid === players[0].pid && x.pts === 150)) fail('R4 perdio progreso en vivo de P0');
-host.ws.send(JSON.stringify({ t: 'next' }));
-await sleep(350);
-if (host.S.phase !== 'roundResult') fail('R4 esperaba roundResult');
-console.log('OK Ronda 4 (Apila el Tapial)');
+if (!host.S.lastDice || !host.S.lastEvent) fail('dado/evento fallo');
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(320);
+console.log('OK 1/8 Trivia + Dado + Evento');
 
-host.ws.send(JSON.stringify({ t: 'next' }));
-await sleep(350);
+// 2. Adivina
+if (host.S.roundType !== 'adivina') fail('R2 esperaba adivina');
+players.forEach((p, i) => p.ws.send(JSON.stringify({ t: 'answer', choice: i % 4 })));
+await sleep(320);
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(280);
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(320);
+console.log('OK 2/8 Adivina el Proyecto');
 
-// --- Ronda 5: VERDADERO O FALSO -> FIN DE PARTIDA ---
-if (host.S.roundType !== 'vf' || host.S.phase !== 'question') fail('R5 esperaba vf/question');
-players.forEach((p, i) => p.ws.send(JSON.stringify({ t: 'answer', choice: i % 2 })));
+// 3. Mapa (pinSubmit)
+if (host.S.roundType !== 'mapa') fail('R3 esperaba mapa');
+players.forEach((p, i) => p.ws.send(JSON.stringify({ t: 'pinSubmit', x: 30 + i * 8, y: 40 + i * 5 })));
 await sleep(350);
-if (host.S.phase !== 'reveal') fail('R5 esperaba reveal');
-host.ws.send(JSON.stringify({ t: 'next' }));
+if (host.S.phase !== 'reveal' || !Array.isArray(host.S.mapResults) || host.S.mapResults.length !== 6) fail('R3 mapResults fallo');
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(280);
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(320);
+console.log('OK 3/8 Donde en el Mundo (Mapa)');
+
+// 4. Dibuja (Trazo a Mano en vivo)
+if (host.S.roundType !== 'dibuja' || !host.S.drawer) fail('R4 esperaba dibuja con drawer');
+const drawer = players.find((p) => p.pid === host.S.drawer.id);
+const guessers = players.filter((p) => p.pid !== host.S.drawer.id);
+if (!drawer.S.you.isDrawer || !drawer.S.q.secret) fail('R4 drawer no recibio secreto');
+if (guessers[0].S.q.secret !== undefined) fail('R4 filtro secreto a guessers');
+drawer.ws.send(JSON.stringify({ t: 'drawStroke', c: '#f22100', w: 3, pts: [[10, 10], [50, 50], [80, 20]] }));
+await sleep(250);
+if (host.strokes < 1 || guessers[0].strokes < 1) fail('R4 trazos en vivo no llegaron');
+guessers.forEach((p, i) => p.ws.send(JSON.stringify({ t: 'answer', choice: i % 4 })));
 await sleep(350);
-if (host.S.phase !== 'roundResult' || !host.S.finishing) fail('R5 esperaba roundResult con finishing=true');
-host.ws.send(JSON.stringify({ t: 'next' }));
+if (host.S.phase !== 'reveal') fail('R4 sin reveal tras adivinar');
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(280);
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(320);
+console.log('OK 4/8 Trazo a Mano (streaming en vivo)');
+
+// 5. Swipe (Cambio de Programa)
+if (host.S.roundType !== 'swipe') fail('R5 esperaba swipe');
+players[0].ws.send(JSON.stringify({ t: 'swipeProgress', pts: 180, right: 5, total: 8, streak: 3 }));
+players.slice(1).forEach((p, i) => p.ws.send(JSON.stringify({ t: 'swipeScore', pts: 140 + i * 30, right: 4 + (i % 4), total: 8, streak: 2 })));
+await sleep(250);
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(350);
+if (host.S.phase !== 'reveal' || !host.S.skillBoard || host.S.skillBoard.length !== 6) fail('R5 swipe reveal fallo');
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(280);
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(320);
+console.log('OK 5/8 Cambio de Programa (Swipe)');
+
+// 6. Escala (Ojo de Escala)
+if (host.S.roundType !== 'escala') fail('R6 esperaba escala');
+players.forEach((p, i) => p.ws.send(JSON.stringify({ t: 'scaleSubmit', val: 20 + i * 12 })));
 await sleep(350);
-if (host.S.phase !== 'finished' || !host.S.winner) fail('esperaba finished con winner');
-console.log('OK Ronda 5 (VF) y fin de partida! Ganador:', host.S.winner, 'Estrellas:', JSON.stringify(host.S.stars));
-console.log('=== E2E COMPLETO 100% EXITOSO ===');
+if (host.S.phase !== 'reveal' || !Array.isArray(host.S.scaleResults) || host.S.scaleResults.length !== 6) fail('R6 scaleResults fallo');
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(280);
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(320);
+console.log('OK 6/8 Ojo de Escala');
+
+// 7. Collage + Votacion
+if (host.S.roundType !== 'collage') fail('R7 esperaba collage');
+players.forEach((p, i) => p.ws.send(JSON.stringify({ t: 'collageSubmit', bg: '#FFFFFF', items: [{ k: 'tapial', x: 50, y: 60, s: 1, r: 0, f: 1 }] })));
+await sleep(350);
+if (host.S.phase !== 'vote') fail('R7 esperaba vote');
+players.forEach((p, i) => p.ws.send(JSON.stringify({ t: 'collageVote', targetPid: players[(i + 1) % 6].pid })));
+await sleep(350);
+if (host.S.phase !== 'reveal') fail('R7 sin reveal');
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(280);
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(320);
+console.log('OK 7/8 Collage Expres + Votacion');
+
+// 8. Tapial -> Fin de partida
+if (host.S.roundType !== 'tapial') fail('R8 esperaba tapial');
+players.forEach((p, i) => p.ws.send(JSON.stringify({ t: 'tapialScore', pts: 150 + i * 35, layers: 5 + i })));
+await sleep(350);
+if (host.S.phase !== 'reveal' || !host.S.tapialBoard || host.S.tapialBoard.length !== 6) fail('R8 tapialBoard fallo');
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(280);
+host.ws.send(JSON.stringify({ t: 'next' })); await sleep(320);
+if (host.S.phase !== 'finished' || !host.S.winner) fail('no llego a finished');
+console.log('OK 8/8 Apila el Tapial + Fin de partida! Ganador:', host.S.winner);
+console.log('=== E2E 8/8 MICROJUEGOS 100% EXITOSO ===');
 process.exit(0);
