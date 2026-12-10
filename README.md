@@ -44,8 +44,10 @@ Todo vive en [`content/content.json`](content/content.json): preguntas (`trivia`
 ```bash
 npm install
 npm run dev        # Abre http://localhost:8787 (y http://localhost:8787/tablero/)
-npm test           # Pruebas del motor (9 tests)
+npm test           # Pruebas del motor (14 tests)
 npm run e2e        # Prueba E2E con 6 jugadores (con npm run dev activo)
+BASE=http://localhost:8787 npm run e2e:full   # Los 8 microjuegos
+N=48 npm run load  # Partida completa con 48 jugadores simulados (BASE=https://tu-url para probar el despliegue)
 ```
 Para desplegar en internet gratis y que todos entren con sus datos/Wi-Fi escaneando el QR:
 ```bash

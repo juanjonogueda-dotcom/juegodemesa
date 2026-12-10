@@ -191,3 +191,19 @@ export function genCode(rnd = Math.random) {
   for (let i = 0; i < 4; i++) s += A[Math.floor(rnd() * A.length)];
   return s;
 }
+
+// Premios humoristicos del final de la partida. Cada premio: { key, pid, name, team, pts }.
+// Solo cuentan jugadores que participaron; con menos de 3 jugadores se omiten los premios "malos".
+export function computeAwards(players) {
+  const played = players.filter((p) => p.played || p.total > 0);
+  if (!played.length) return [];
+  const byTotal = [...played].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+  const mk = (key, p) => ({ key, pid: p.id, name: p.name, team: p.team, pts: p.total });
+  const out = [mk('mvp', byTotal[0])];
+  if (played.length >= 3) {
+    out.push(mk('humo', byTotal[byTotal.length - 1]));
+    const mid = byTotal[Math.floor(byTotal.length / 2)];
+    if (mid.id !== byTotal[0].id && mid.id !== byTotal[byTotal.length - 1].id) out.push(mk('medio', mid));
+  }
+  return out;
+}

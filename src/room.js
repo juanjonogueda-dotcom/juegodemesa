@@ -65,7 +65,7 @@ export class Room extends DurableObject {
         cleanupAt: Date.now() + IDLE_MS,
       };
       this.resetPositions();
-      await this.save();
+      await this.persist();
       return json({ code, hostKey });
     }
     if (!this.s) return json({ error: 'No existe esa sala.' }, 404);
@@ -112,7 +112,7 @@ export class Room extends DurableObject {
         ws.serializeAttachment({ role: 'player', pid: p.id });
         ws.send(JSON.stringify({ t: 'joined', pid: p.id }));
       }
-      await this.commit();
+      this.commitSoon();
       return;
     }
 
@@ -215,7 +215,7 @@ export class Room extends DurableObject {
         p.played = true;
         const connected = Object.values(s.players).filter((x) => x.connected && !(q.type === 'dibuja' && x.id === s.drawerPid));
         if (connected.length > 0 && connected.every((x) => s.answers[x.id])) this.advance();
-        return this.commit();
+        return this.commitSoon();
       }
 
       // Pin-Drop Map (Dónde en el Mundo)
@@ -227,7 +227,7 @@ export class Room extends DurableObject {
         p.played = true;
         const connected = Object.values(s.players).filter((x) => x.connected);
         if (connected.every((x) => s.answers[x.id])) this.advance();
-        return this.commit();
+        return this.commitSoon();
       }
 
       // Scale Eye (Ojo de Escala)
@@ -238,7 +238,7 @@ export class Room extends DurableObject {
         p.played = true;
         const connected = Object.values(s.players).filter((x) => x.connected);
         if (connected.every((x) => s.answers[x.id])) this.advance();
-        return this.commit();
+        return this.commitSoon();
       }
 
       // Live skill progress & score (tapial + swipe)
@@ -260,7 +260,7 @@ export class Room extends DurableObject {
         p.played = true;
         const connected = Object.values(s.players).filter((x) => x.connected);
         if (connected.every((x) => s.answers[x.id] && s.answers[x.id].done)) this.advance();
-        return this.commit();
+        return this.commitSoon();
       }
       if (m.t === 'swipeProgress' && s.phase === 'question' && q && q.type === 'swipe') {
         const pts = Math.max(0, Math.min(600, Math.round(Number(m.pts) || 0)));
@@ -284,7 +284,7 @@ export class Room extends DurableObject {
         p.played = true;
         const connected = Object.values(s.players).filter((x) => x.connected);
         if (connected.every((x) => s.answers[x.id] && s.answers[x.id].done)) this.advance();
-        return this.commit();
+        return this.commitSoon();
       }
 
       // Collage Exprés
@@ -304,7 +304,7 @@ export class Room extends DurableObject {
         p.played = true;
         const connected = Object.values(s.players).filter((x) => x.connected);
         if (connected.every((x) => s.collages[x.id])) this.advance();
-        return this.commit();
+        return this.commitSoon();
       }
       if (m.t === 'collageVote' && s.phase === 'vote' && !s.votes[p.id]) {
         const targetPid = String(m.targetPid || '');
@@ -315,7 +315,7 @@ export class Room extends DurableObject {
         s.collages[targetPid].votes = (s.collages[targetPid].votes || 0) + 1;
         const connected = Object.values(s.players).filter((x) => x.connected);
         if (connected.every((x) => s.votes[x.id])) this.advance();
-        return this.commit();
+        return this.commitSoon();
       }
     }
   }
@@ -613,6 +613,7 @@ export class Room extends DurableObject {
       return (s.pos[b] - s.pos[a]) || ((score[b] || 0) - (score[a] || 0));
     });
     s.winner = order[0];
+    s.awards = E.computeAwards(Object.values(s.players));
     s.phase = 'finished';
     s.deadline = 0;
   }
@@ -623,13 +624,39 @@ export class Room extends DurableObject {
     if (fatal) ws.close(4002, message);
   }
 
-  async save() { await this.ctx.storage.put('s', this.s); }
+  // Persistencia inmediata (cambios de fase, acciones del anfitrion).
+  async persist() {
+    this.dirty = false;
+    await this.ctx.storage.put('s', this.s);
+  }
+
+  // Persistencia agrupada: con 40+ jugadores mandando progreso, escribir cada mensaje saturaria el almacenamiento.
+  async save() {
+    this.dirty = true;
+    if (!this.saveTimer) {
+      this.saveTimer = setTimeout(() => {
+        this.saveTimer = null;
+        if (this.dirty && this.s) this.persist().catch(() => {});
+      }, 500);
+    }
+  }
 
   async commit() {
-    await this.save();
+    if (this.flushTimer) { clearTimeout(this.flushTimer); this.flushTimer = null; }
+    await this.persist();
     const next = this.s.deadline || this.s.cleanupAt;
     await this.ctx.storage.setAlarm(Math.min(next, this.s.cleanupAt));
     this.broadcast();
+  }
+
+  // Respuestas de jugadores: agrupa en una sola difusion cada ~150 ms (con 48 jugadores evita 48x48 mensajes por pregunta).
+  commitSoon() {
+    this.dirty = true;
+    if (this.flushTimer) return;
+    this.flushTimer = setTimeout(() => {
+      this.flushTimer = null;
+      if (this.s) this.commit().catch(() => {});
+    }, 150);
   }
 
   baseView() {
@@ -763,6 +790,7 @@ export class Room extends DurableObject {
       doubleNext: s.doubleNext,
       result: s.result,
       winner: s.winner,
+      awards: s.phase === 'finished' ? (s.awards || []) : null,
       finishing: s.finishing,
     };
   }
@@ -770,21 +798,25 @@ export class Room extends DurableObject {
   broadcast() {
     if (!this.s) return;
     const base = this.baseView();
+    const baseJson = JSON.stringify(base);
+    const hostStr = baseJson.slice(0, -1) + ',"role":"host"}';
     const curQ = this.s.qs[this.s.qIndex];
     for (const ws of this.ctx.getWebSockets()) {
       const att = ws.deserializeAttachment();
       if (!att) continue;
-      const view = { ...base };
-      if (att.role === 'host') view.role = 'host';
-      else {
+      if (att.role === 'host') {
+        try { ws.send(hostStr); } catch {}
+        continue;
+      }
+      const view = {};
         const p = this.s.players[att.pid];
         if (!p) continue;
         const a = this.s.answers[p.id];
-        view.role = 'player';
         const isLiveSkill = curQ && ['tapial', 'swipe'].includes(curQ.type);
         // Only reveal the secret word to the assigned drawer during live sketch!
-        if (curQ && curQ.type === 'dibuja' && this.s.phase === 'question' && p.id === this.s.drawerPid && view.q) {
-          view.q = { ...view.q, secret: curQ.secret, secretEn: curQ.secretEn };
+        // JSON.stringify conserva la ultima clave repetida al parsear, asi que basta con anexar "q" y "you".
+        if (curQ && curQ.type === 'dibuja' && this.s.phase === 'question' && p.id === this.s.drawerPid && base.q) {
+          view.q = { ...base.q, secret: curQ.secret, secretEn: curQ.secretEn };
         }
         view.you = {
           id: p.id,
@@ -798,8 +830,9 @@ export class Room extends DurableObject {
             : null,
           voted: this.s.votes[p.id] || null,
         };
-      }
-      try { ws.send(JSON.stringify(view)); } catch {}
+      let tail = ',"role":"player","you":' + JSON.stringify(view.you);
+      if (view.q) tail += ',"q":' + JSON.stringify(view.q);
+      try { ws.send(baseJson.slice(0, -1) + tail + '}'); } catch {}
     }
   }
 }

@@ -90,6 +90,10 @@ const I18N = {
     nextRound: '+ Siguiente ronda',
     winnerEyebrow: 'Gran Inauguración · Equipo Ganador',
     winnerDesc: 'Campeones de la partida',
+    awardsTitle: 'Premios de la oficina',
+    award_mvp: 'Arquitecto/a estrella',
+    award_humo: 'Premio Humo (el render que nunca cargó)',
+    award_medio: 'Premio Medianía Estructural (ni fu ni fa)',
     goldenModels: 'Maquetas de Oro',
     playAgain: '+ Jugar otra partida',
     youAreIn: 'Estás dentro',
@@ -220,6 +224,10 @@ const I18N = {
     nextRound: '+ Next round',
     winnerEyebrow: 'Grand Opening · Winning Team',
     winnerDesc: 'Match champions',
+    awardsTitle: 'Office awards',
+    award_mvp: 'Starchitect',
+    award_humo: 'Smoke Prize (the render that never loaded)',
+    award_medio: 'Structural Mediocrity Prize (so-so)',
     goldenModels: 'Golden Models',
     playAgain: '+ Play another match',
     youAreIn: 'You are in',
@@ -903,6 +911,7 @@ function hostView() {
       <p class="muted">${L('winnerDesc')} · ${(S.stars && S.stars[w.id]) || 0} ${L('goldenModels')}</p>
       <button class="primary" style="margin-top:8px" data-act="reset">${L('playAgain')}</button>
     </div>
+    ${awardsHTML()}
     ${standingsHTML(false, false)}`;
   }
 
@@ -914,6 +923,15 @@ function hostView() {
 }
 
 // ---------- Player Views (Mobile-First) ----------
+function awardsHTML() {
+  const a = S.awards;
+  if (!a || !a.length) return '';
+  return `<div class="section flush"><span class="kicker">${L('awardsTitle')}</span>${a.map((x) => {
+    const t = teamOf(x.team);
+    return `<div class="row between" style="padding:10px 0;border-bottom:1px solid var(--line,#ddd)"><span><span class="dot" style="--c:${t.color}"></span> <i>${esc(x.name)}</i><br><span class="muted" style="font-size:0.86rem">${L('award_' + x.key)}</span></span><b>${x.pts} pts</b></div>`;
+  }).join('')}</div>`;
+}
+
 function playerView() {
   const me = S.you, t = teamOf(me.team), p = S.phase;
   const idx = S.pos[t.id] || 0;
@@ -982,7 +1000,7 @@ function playerView() {
         <span class="kicker">${L('winnerEyebrow')}</span>
         <h1><span class="dot" style="--c:${w.color};width:15px;height:15px;margin-right:8px"></span><i>${esc(teamName(w))}</i></h1>
         <p class="muted">${w.id === t.id ? L('yourTeamWon') : L('otherTeamWon')}</p>
-      </div>` + standingsHTML(false, true) + bar;
+      </div>` + awardsHTML() + standingsHTML(false, true) + bar;
   }
   return bar;
 }
@@ -1039,7 +1057,21 @@ function qrData(text) {
 }
 
 // ---------- Render & Interactive Minigame Mounting ----------
+let lastSig = null;
+// Firma de lo que realmente cambia la vista de un jugador. Con 40+ jugadores llegan estados cada ~150 ms;
+// re-dibujar entonces borraba el boton justo cuando el dedo lo tocaba (toques perdidos) y reiniciaba animaciones.
+function playerSig() {
+  if (ctx.mode !== 'player' || !S || !S.you || toast) return null;
+  const optionQ = S.phase === 'question' && S.q && Array.isArray(S.q.options) && S.q.type !== 'dibuja';
+  if (!optionQ && S.phase !== 'vote') return null;
+  return [S.code, S.phase, S.round, S.qIndex, S.q && S.q.id, JSON.stringify(S.you.answer), S.you.voted, S.you.team, lang, S.deadline].join('|');
+}
+let lastScreen = '';
+
 function render(force) {
+  const sig = playerSig();
+  if (!force && sig && sig === lastSig) { tick(); return; }
+  lastSig = sig;
   const isInteractiveQ = S && S.q && (
     (ctx.mode === 'player' && S.phase === 'question' && ['collage', 'tapial', 'mapa', 'escala', 'swipe'].includes(S.q.type) && !(S.you && S.you.answer)) ||
     (S.phase === 'question' && S.q.type === 'dibuja' && (ctx.mode === 'host' || (S.you && S.you.isDrawer)))
@@ -1075,6 +1107,11 @@ function render(force) {
   if (!force && typing && $app.contains(ae) && key === lastKey) return;
   lastKey = key;
   $app.innerHTML = html;
+  const screen = [ctx.mode, S && S.phase, S && S.round, S && S.qIndex].join('|');
+  if (screen !== lastScreen) {
+    lastScreen = screen;
+    $app.classList.remove('enter'); void $app.offsetWidth; $app.classList.add('enter');
+  }
 
   activeWidget = { key: '', autoFinish: null };
   if (S && S.q && MG) {
