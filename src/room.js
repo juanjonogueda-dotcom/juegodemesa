@@ -4,6 +4,9 @@ import * as E from './engine.js';
 
 const IDLE_MS = 8 * 3600 * 1000; // la sala se borra tras 8 h sin actividad
 const REVEAL_MS = 5000;
+const COLLAGE_BUILD_MS = 45000;
+const COLLAGE_VOTE_MS = 25000;
+const TAPIAL_MS = 24000;
 const MAX_PLAYERS = 120;
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json' } });
@@ -26,7 +29,32 @@ export class Room extends DurableObject {
       const { code, hostKey } = await request.json();
       const config = E.defaultConfig();
       config.types = config.types.filter((t) => TYPES.includes(t));
-      this.s = { code, hostKey, config, phase: 'lobby', players: {}, pos: {}, round: -1, qIndex: 0, qs: [], used: [], answers: {}, deadline: 0, result: null, finishing: false, winner: null, cleanupAt: Date.now() + IDLE_MS };
+      this.s = {
+        code,
+        hostKey,
+        config,
+        phase: 'lobby',
+        players: {},
+        pos: {},
+        stars: {},
+        starTile: E.TBE_STAR_SPOTS[1], // #07 Jardin Botanico
+        round: -1,
+        qIndex: 0,
+        qs: [],
+        used: [],
+        answers: {},
+        collages: {},
+        votes: {},
+        lastDice: null,
+        lastEvent: null,
+        doubleNext: false,
+        deadline: 0,
+        qStart: 0,
+        result: null,
+        finishing: false,
+        winner: null,
+        cleanupAt: Date.now() + IDLE_MS,
+      };
       this.resetPositions();
       await this.save();
       return json({ code, hostKey });
@@ -92,7 +120,7 @@ export class Room extends DurableObject {
           else return;
           break;
         case 'next':
-          if (['question', 'reveal', 'roundResult'].includes(s.phase)) this.advance();
+          if (['question', 'vote', 'reveal', 'roundResult'].includes(s.phase)) this.advance();
           else return;
           break;
         case 'reset':
@@ -102,6 +130,28 @@ export class Room extends DurableObject {
           delete s.players[m.pid];
           for (const w of this.ctx.getWebSockets()) if ((w.deserializeAttachment() || {}).pid === m.pid) w.close(4000, 'kicked');
           break;
+        case 'dice': {
+          const sides = m.special === 'tapial' ? [1, 2, 2, 3, 3, 3] : m.special === 'obra' ? [4, 5, 5, 6, 7, 8] : [1, 2, 3, 4, 5, 6];
+          const value = sides[Math.floor(Math.random() * sides.length)];
+          s.lastDice = { value, special: m.special || 'normal', at: Date.now() };
+          break;
+        }
+        case 'event': {
+          const list = content.events || [];
+          if (!list.length) return;
+          const ev = list[Math.floor(Math.random() * list.length)];
+          s.lastEvent = { ...ev, at: Date.now() };
+          if (ev.id === 'ev6') s.doubleNext = true;
+          this.applyBoardEvent(ev);
+          break;
+        }
+        case 'manualMove': {
+          const tid = m.teamId;
+          const delta = Math.max(-5, Math.min(5, Math.round(Number(m.delta) || 0)));
+          if (!(tid in s.pos) || !delta) return;
+          this.moveTeam(tid, delta);
+          break;
+        }
         default:
           return;
       }
@@ -117,12 +167,55 @@ export class Room extends DurableObject {
       }
       if (m.t === 'answer' && s.phase === 'question' && !s.answers[p.id]) {
         const q = s.qs[s.qIndex];
+        if (!q || !Array.isArray(q.options)) return;
         const choice = Number(m.choice);
         if (!Number.isInteger(choice) || choice < 0 || choice >= q.options.length) return;
         s.answers[p.id] = { choice, remaining: Math.max(0, s.deadline - Date.now()) };
         p.played = true;
         const connected = Object.values(s.players).filter((x) => x.connected);
-        if (connected.every((x) => s.answers[x.id])) this.advance(); // todos contestaron: no esperar
+        if (connected.every((x) => s.answers[x.id])) this.advance();
+        return this.commit();
+      }
+      if (m.t === 'tapialScore' && s.phase === 'question' && !s.answers[p.id]) {
+        const q = s.qs[s.qIndex];
+        if (!q || q.type !== 'tapial') return;
+        const pts = Math.max(0, Math.min(600, Math.round(Number(m.pts) || 0)));
+        const layers = Math.max(0, Math.min(40, Math.round(Number(m.layers) || 0)));
+        s.answers[p.id] = { pts, layers };
+        p.played = true;
+        const connected = Object.values(s.players).filter((x) => x.connected);
+        if (connected.every((x) => s.answers[x.id])) this.advance();
+        return this.commit();
+      }
+      if (m.t === 'collageSubmit' && s.phase === 'question' && !s.collages[p.id]) {
+        const q = s.qs[s.qIndex];
+        if (!q || q.type !== 'collage') return;
+        const rawItems = Array.isArray(m.items) ? m.items.slice(0, 24) : [];
+        const items = rawItems.map((it) => ({
+          k: String(it.k || 'tapial').slice(0, 20),
+          x: Math.max(0, Math.min(100, Number(it.x) || 50)),
+          y: Math.max(0, Math.min(100, Number(it.y) || 50)),
+          s: Math.max(0.4, Math.min(2.6, Number(it.s) || 1)),
+          r: Math.max(-180, Math.min(180, Math.round(Number(it.r) || 0))),
+        }));
+        const bg = /^#[0-9a-fA-F]{6}$/.test(m.bg) ? m.bg : '#F4EFE5';
+        s.collages[p.id] = { pid: p.id, team: p.team, author: p.name, bg, items, votes: 0 };
+        s.answers[p.id] = { submitted: true };
+        p.played = true;
+        const connected = Object.values(s.players).filter((x) => x.connected);
+        if (connected.every((x) => s.collages[x.id])) this.advance();
+        return this.commit();
+      }
+      if (m.t === 'collageVote' && s.phase === 'vote' && !s.votes[p.id]) {
+        const targetPid = String(m.targetPid || '');
+        if (!s.collages[targetPid]) return;
+        // Avoid self-voting when there are other collages
+        const others = Object.keys(s.collages).filter((id) => id !== p.id);
+        if (targetPid === p.id && others.length > 0) return;
+        s.votes[p.id] = targetPid;
+        s.collages[targetPid].votes = (s.collages[targetPid].votes || 0) + 1;
+        const connected = Object.values(s.players).filter((x) => x.connected);
+        if (connected.every((x) => s.votes[x.id])) this.advance();
         return this.commit();
       }
     }
@@ -159,6 +252,10 @@ export class Room extends DurableObject {
   }
 
   // ---------- Juego ----------
+  isLoopBoard() {
+    return this.s.config.board === 27;
+  }
+
   resolveTeam(pref) {
     const { teams } = this.s.config;
     if (pref && teams.some((t) => t.id === pref)) return pref;
@@ -169,6 +266,42 @@ export class Room extends DurableObject {
 
   resetPositions() {
     this.s.pos = Object.fromEntries(this.s.config.teams.map((t) => [t.id, 0]));
+    this.s.stars = Object.fromEntries(this.s.config.teams.map((t) => [t.id, 0]));
+    this.s.starTile = E.TBE_STAR_SPOTS[1];
+  }
+
+  moveTeam(teamId, delta) {
+    const s = this.s;
+    const from = s.pos[teamId] || 0;
+    if (this.isLoopBoard()) {
+      const step = E.stepLoop(from, delta, s.starTile);
+      s.pos[teamId] = step.to;
+      let earnedStar = false;
+      if (step.earnedStar) {
+        s.stars[teamId] = (s.stars[teamId] || 0) + 1;
+        s.starTile = E.nextStarSpot(s.starTile);
+        earnedStar = true;
+      }
+      return { from, to: step.to, earnedStar };
+    }
+    const last = s.config.board - 1;
+    const to = Math.max(0, Math.min(last, from + delta));
+    s.pos[teamId] = to;
+    return { from, to, earnedStar: false };
+  }
+
+  applyBoardEvent(ev) {
+    const s = this.s;
+    if (!ev || !ev.delta) return;
+    if (ev.all) {
+      for (const t of s.config.teams) this.moveTeam(t.id, ev.delta);
+    } else if (ev.target === 'last' || ev.target === 'first') {
+      const sorted = s.config.teams.slice().sort((a, b) =>
+        ((s.stars[b.id] || 0) - (s.stars[a.id] || 0)) || ((s.pos[b.id] || 0) - (s.pos[a.id] || 0))
+      );
+      const picked = ev.target === 'first' ? sorted[0] : sorted[sorted.length - 1];
+      if (picked) this.moveTeam(picked.id, ev.delta);
+    }
   }
 
   resetGame() {
@@ -178,6 +311,11 @@ export class Room extends DurableObject {
     s.qIndex = 0;
     s.qs = [];
     s.answers = {};
+    s.collages = {};
+    s.votes = {};
+    s.lastDice = null;
+    s.lastEvent = null;
+    s.doubleNext = false;
     s.deadline = 0;
     s.result = null;
     s.finishing = false;
@@ -200,7 +338,9 @@ export class Room extends DurableObject {
     s.round = r;
     s.qIndex = 0;
     const type = E.pickType(s.config, r);
-    const { picked, used } = E.pickQuestions(content.questions, type, s.config.perRound, s.used);
+    // Collage & Tapial are 1 full interactive challenge per round!
+    const count = (type === 'collage' || type === 'tapial') ? 1 : s.config.perRound;
+    const { picked, used } = E.pickQuestions(content.questions, type, count, s.used);
     s.used = used;
     s.qs = picked.map((q) => E.prepareQuestion(q));
     s.roundType = type;
@@ -208,21 +348,39 @@ export class Room extends DurableObject {
       p.roundPts = 0;
       p.played = false;
     }
-    if (!s.qs.length) return this.startRound(r + 1 < s.config.rounds ? r + 1 : 0); // tipo sin preguntas: salta
+    if (!s.qs.length) return this.startRound(r + 1 < s.config.rounds ? r + 1 : 0);
     this.startQuestion();
   }
 
   startQuestion() {
     const s = this.s;
+    const q = s.qs[s.qIndex];
     s.phase = 'question';
     s.answers = {};
-    s.deadline = Date.now() + s.config.seconds * 1000;
+    s.collages = {};
+    s.votes = {};
+    const durMs = q.type === 'collage' ? COLLAGE_BUILD_MS : q.type === 'tapial' ? TAPIAL_MS : s.config.seconds * 1000;
     s.qStart = Date.now();
+    s.deadline = s.qStart + durMs;
   }
 
   advance() {
     const s = this.s;
-    if (s.phase === 'question') return this.reveal();
+    const q = s.qs[s.qIndex];
+    if (s.phase === 'question') {
+      if (q && q.type === 'collage') {
+        const submittedCount = Object.keys(s.collages).length;
+        if (submittedCount >= 2) {
+          s.phase = 'vote';
+          s.votes = {};
+          s.qStart = Date.now();
+          s.deadline = s.qStart + COLLAGE_VOTE_MS;
+          return;
+        }
+      }
+      return this.reveal();
+    }
+    if (s.phase === 'vote') return this.reveal();
     if (s.phase === 'reveal') {
       if (s.qIndex + 1 < s.qs.length) {
         s.qIndex++;
@@ -239,16 +397,34 @@ export class Room extends DurableObject {
   reveal() {
     const s = this.s;
     const q = s.qs[s.qIndex];
-    const total = s.config.seconds * 1000;
-    for (const [pid, a] of Object.entries(s.answers)) {
-      const p = s.players[pid];
-      if (!p) continue;
-      a.pts = E.scoreAnswer(a.choice === q.answer, a.remaining, total);
-      p.roundPts += a.pts;
-      p.total += a.pts;
+    if (q.type === 'tapial') {
+      for (const [pid, a] of Object.entries(s.answers)) {
+        const p = s.players[pid];
+        if (!p) continue;
+        p.roundPts += a.pts || 0;
+        p.total += a.pts || 0;
+      }
+    } else if (q.type === 'collage') {
+      for (const c of Object.values(s.collages)) {
+        const p = s.players[c.pid];
+        if (!p) continue;
+        const pts = 80 + (c.votes || 0) * 120; // 80 pts por entregar + 120 por voto
+        c.pts = pts;
+        p.roundPts += pts;
+        p.total += pts;
+      }
+    } else {
+      const total = s.config.seconds * 1000;
+      for (const [pid, a] of Object.entries(s.answers)) {
+        const p = s.players[pid];
+        if (!p) continue;
+        a.pts = E.scoreAnswer(a.choice === q.answer, a.remaining, total);
+        p.roundPts += a.pts;
+        p.total += a.pts;
+      }
     }
     s.phase = 'reveal';
-    s.deadline = Date.now() + REVEAL_MS;
+    s.deadline = Date.now() + (q.type === 'collage' ? 8000 : REVEAL_MS);
   }
 
   roundResult() {
@@ -261,15 +437,25 @@ export class Room extends DurableObject {
       entries.push({ teamId: t.id, score, members: members.length });
     }
     const ranked = E.rankTeams(entries, s.config.moves);
-    const last = s.config.board - 1;
+    const doubleActive = s.doubleNext;
+    s.doubleNext = false;
+
     for (const r of ranked) {
-      r.from = s.pos[r.teamId];
-      r.to = Math.max(0, Math.min(last, r.from + r.move));
-      r.text = E.moveText(content.copy, r.to - r.from);
-      s.pos[r.teamId] = r.to;
+      let mv = r.move;
+      if (doubleActive && r.rank === 0 && mv > 0) mv *= 2;
+      const moved = this.moveTeam(r.teamId, mv);
+      r.from = moved.from;
+      r.to = moved.to;
+      r.delta = mv;
+      r.earnedStar = moved.earnedStar;
+      r.text = moved.earnedStar
+        ? '🏆 ¡Conseguiste una MAQUETA DE ORO en esta vuelta!'
+        : E.moveText(content.copy, this.isLoopBoard() ? mv : r.to - r.from);
     }
-    s.result = { round: s.round, type: s.roundType, ranking: ranked };
-    s.finishing = s.round + 1 >= s.config.rounds || Object.values(s.pos).some((p) => p >= last);
+
+    s.result = { round: s.round, type: s.roundType, ranking: ranked, doubleActive };
+    const last = s.config.board - 1;
+    s.finishing = s.round + 1 >= s.config.rounds || (!this.isLoopBoard() && Object.values(s.pos).some((p) => p >= last));
     s.phase = 'roundResult';
     s.deadline = Date.now() + s.config.moveSeconds * 1000;
   }
@@ -278,7 +464,12 @@ export class Room extends DurableObject {
     const s = this.s;
     const score = {};
     for (const p of Object.values(s.players)) score[p.team] = (score[p.team] || 0) + p.total;
-    const order = s.config.teams.map((t) => t.id).sort((a, b) => s.pos[b] - s.pos[a] || (score[b] || 0) - (score[a] || 0));
+    const order = s.config.teams.map((t) => t.id).sort((a, b) => {
+      if (this.isLoopBoard()) {
+        return ((s.stars[b] || 0) - (s.stars[a] || 0)) || ((s.pos[b] || 0) - (s.pos[a] || 0)) || ((score[b] || 0) - (score[a] || 0));
+      }
+      return (s.pos[b] - s.pos[a]) || ((score[b] || 0) - (score[a] || 0));
+    });
     s.winner = order[0];
     s.phase = 'finished';
     s.deadline = 0;
@@ -305,7 +496,40 @@ export class Room extends DurableObject {
     const s = this.s;
     const q = s.qs[s.qIndex];
     const showAnswer = s.phase === 'reveal';
-    const players = Object.values(s.players).map((p) => ({ id: p.id, name: p.name, team: p.team, connected: p.connected, total: p.total }));
+    const players = Object.values(s.players).map((p) => ({
+      id: p.id,
+      name: p.name,
+      team: p.team,
+      connected: p.connected,
+      total: p.total,
+      roundPts: p.roundPts,
+    }));
+
+    // Collages gallery (anonymous during vote, revealed with authors & votes during reveal)
+    let gallery = null;
+    if (q && q.type === 'collage' && ['vote', 'reveal'].includes(s.phase)) {
+      gallery = Object.values(s.collages).map((c) => ({
+        pid: c.pid,
+        bg: c.bg,
+        items: c.items,
+        ...(showAnswer ? { author: c.author, team: c.team, votes: c.votes || 0, pts: c.pts || 0 } : {}),
+      }));
+    }
+
+    // Tapial leaderboard during reveal
+    let tapialBoard = null;
+    if (q && q.type === 'tapial' && showAnswer) {
+      tapialBoard = Object.entries(s.answers)
+        .map(([pid, a]) => ({
+          pid,
+          name: s.players[pid]?.name || '?',
+          team: s.players[pid]?.team || '',
+          pts: a.pts || 0,
+          layers: a.layers || 0,
+        }))
+        .sort((a, b) => b.pts - a.pts);
+    }
+
     return {
       t: 'state',
       now: Date.now(),
@@ -314,6 +538,9 @@ export class Room extends DurableObject {
       config: s.config,
       players,
       pos: s.pos,
+      stars: s.stars,
+      starTile: s.starTile,
+      loopBoard: this.isLoopBoard(),
       round: s.round,
       roundType: s.roundType || null,
       types: content.types,
@@ -321,8 +548,26 @@ export class Room extends DurableObject {
       qCount: s.qs.length,
       qStart: s.qStart || 0,
       deadline: s.deadline,
-      answered: Object.keys(s.answers).length,
-      q: q && ['question', 'reveal'].includes(s.phase) ? { id: q.id, type: q.type, prompt: q.prompt, options: q.options, image: q.image || null, clues: q.clues || null, ...(showAnswer ? { answer: q.answer, explain: q.explain || null } : {}) } : null,
+      answered: s.phase === 'vote' ? Object.keys(s.votes).length : Object.keys(s.answers).length,
+      q: q && ['question', 'vote', 'reveal'].includes(s.phase)
+        ? {
+            id: q.id,
+            type: q.type,
+            prompt: q.prompt,
+            options: q.options || null,
+            image: q.image || null,
+            clues: q.clues || null,
+            hint: q.hint || null,
+            theme: q.theme || null,
+            palette: q.palette || null,
+            ...(showAnswer ? { answer: q.answer, explain: q.explain || null } : {}),
+          }
+        : null,
+      gallery,
+      tapialBoard,
+      lastDice: s.lastDice,
+      lastEvent: s.lastEvent,
+      doubleNext: s.doubleNext,
       result: s.result,
       winner: s.winner,
       finishing: s.finishing,
@@ -342,7 +587,15 @@ export class Room extends DurableObject {
         if (!p) continue;
         const a = this.s.answers[p.id];
         view.role = 'player';
-        view.you = { id: p.id, name: p.name, team: p.team, total: p.total, roundPts: p.roundPts, answer: a ? { choice: a.choice, pts: a.pts ?? null } : null };
+        view.you = {
+          id: p.id,
+          name: p.name,
+          team: p.team,
+          total: p.total,
+          roundPts: p.roundPts,
+          answer: a ? { choice: a.choice ?? null, pts: a.pts ?? null, layers: a.layers ?? null, submitted: !!a.submitted } : null,
+          voted: this.s.votes[p.id] || null,
+        };
       }
       try {
         ws.send(JSON.stringify(view));

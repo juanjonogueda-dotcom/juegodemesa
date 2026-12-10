@@ -1,15 +1,20 @@
 // Logica pura del juego (sin dependencias de Cloudflare) para poder probarla con `npm test`.
 
 export const TEAM_PALETTE = [
-  { name: 'Terracota', color: '#c8553d' },
-  { name: 'Ocre', color: '#e0a030' },
-  { name: 'Musgo', color: '#6b8f3a' },
-  { name: 'Anil', color: '#3b5b92' },
-  { name: 'Rosa', color: '#d6537a' },
-  { name: 'Grafito', color: '#4a4a4a' },
-  { name: 'Turquesa', color: '#2f9aa0' },
-  { name: 'Violeta', color: '#7a4fa3' },
+  { name: 'Density', color: '#f22100', emoji: '●' },
+  { name: 'Domesticity', color: '#00a600', emoji: '●' },
+  { name: 'Social Landscape', color: '#e0ad00', emoji: '●' },
+  { name: 'Education', color: '#9625a6', emoji: '●' },
+  { name: 'Affordability', color: '#204aff', emoji: '●' },
+  { name: 'Hospitality', color: '#a96800', emoji: '●' },
+  { name: 'Culture', color: '#838383', emoji: '●' },
+  { name: 'Religious', color: '#000000', emoji: '●' },
 ];
+
+// 0-indexed positions on the 27-tile TBE board corresponding to iconic Star Landmarks:
+// #07 Los Terrenos, #11 Botanical Garden, #12 Sea of Cortez, #16 Bioinnova, #19 Kloster Maria Friedenshort
+export const TBE_STAR_SPOTS = [6, 10, 11, 15, 18];
+export const TBE_MAIN_LOOP_LEN = 21; // Outer loop tiles #01..#21 (indices 0..20)
 
 export const LIMITS = { teams: [2, 8], rounds: [1, 20], perRound: [1, 6], seconds: [5, 60], board: [10, 100], moveSeconds: [10, 300] };
 
@@ -23,11 +28,11 @@ export function defaultConfig() {
   return {
     teams: TEAM_PALETTE.slice(0, 6).map((t, i) => ({ id: 't' + (i + 1), ...t })),
     rounds: 6, // rondas = microjuegos por partida
-    perRound: 3, // preguntas por microjuego (~2-3 min con 15 s c/u + revelaciones)
+    perRound: 3, // preguntas por microjuego (en collage/tapial siempre es 1 reto por ronda)
     seconds: 15, // segundos por pregunta
-    board: 40, // casillas del tablero fisico
-    moveSeconds: 90, // pausa tras cada ronda para mover las fichas fisicas
-    types: ['trivia', 'adivina', 'vf'],
+    board: 27, // 27 = tablero oficial TBE Mario Party (circuito con bifurcaciones y Maquetas de Oro)
+    moveSeconds: 90, // pausa tras cada ronda para mover las fichas fisicas de barro
+    types: ['trivia', 'adivina', 'collage', 'tapial', 'vf'],
     moves: null, // null = tabla automatica; o arreglo [+3,+2,...] por posicion de ranking
   };
 }
@@ -42,7 +47,8 @@ export function clampConfig(input, prev, validTypes) {
     const pal = TEAM_PALETTE[i % TEAM_PALETTE.length];
     const name = String((given && given.name) || (old && old.name) || pal.name).trim().slice(0, 20) || pal.name;
     const color = /^#[0-9a-fA-F]{6}$/.test(given && given.color) ? given.color : (old && old.color) || pal.color;
-    teams.push({ id: 't' + (i + 1), name, color });
+    const emoji = (given && given.emoji) || (old && old.emoji) || pal.emoji || '●';
+    teams.push({ id: 't' + (i + 1), name, color, emoji });
   }
   c.teams = teams;
   c.rounds = clamp(input.rounds ?? prev.rounds, LIMITS.rounds, prev.rounds);
@@ -84,9 +90,10 @@ export function pickQuestions(questions, type, n, used, rnd = Math.random) {
   return { picked, used: [...usedSet] };
 }
 
-// Prepara una pregunta para jugarla: vf lleva opciones fijas; el resto se baraja (y se remapea la respuesta).
+// Prepara una pregunta para jugarla: vf lleva opciones fijas; collage/tapial no llevan opciones; el resto se baraja.
 export function prepareQuestion(q, rnd = Math.random) {
   if (q.type === 'vf') return { ...q, options: ['Verdadero', 'Falso'] };
+  if (q.type === 'collage' || q.type === 'tapial' || !Array.isArray(q.options)) return { ...q };
   const idx = shuffle(q.options.map((_, i) => i), rnd);
   return { ...q, options: idx.map((i) => q.options[i]), answer: idx.indexOf(q.answer) };
 }
@@ -107,6 +114,26 @@ export function moveFor(rank, n, moves) {
   if (moves && moves.length) return moves[Math.min(rank, moves.length - 1)];
   if (n <= 1) return 0;
   return Math.round(3 - (5 * rank) / (n - 1));
+}
+
+// Avanza en circuito cerrado de 21 casillas exteriores (tablero TBE oficial) y detecta si pasa por la Maqueta de Oro.
+export function stepLoop(from, move, starTile, loopLen = TBE_MAIN_LOOP_LEN) {
+  let cur = ((from % loopLen) + loopLen) % loopLen;
+  let earnedStar = false;
+  if (move > 0) {
+    for (let i = 0; i < move; i++) {
+      cur = (cur + 1) % loopLen;
+      if (cur === starTile) earnedStar = true;
+    }
+  } else if (move < 0) {
+    cur = (((cur + move) % loopLen) + loopLen) % loopLen;
+  }
+  return { to: cur, earnedStar };
+}
+
+export function nextStarSpot(current, rnd = Math.random) {
+  const others = TBE_STAR_SPOTS.filter((s) => s !== current);
+  return others[Math.floor(rnd() * others.length)] ?? TBE_STAR_SPOTS[0];
 }
 
 // entries: [{teamId, score}] -> [{teamId, score, rank, move}] ordenado; empates comparten rango; todos iguales = nadie se mueve.

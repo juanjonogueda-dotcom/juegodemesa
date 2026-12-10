@@ -1,43 +1,52 @@
-# Juego de mesa híbrido
+# 🎲 TBE Party — De la Maqueta al Territorio (Edición Navidad)
 
-Tablero físico (fichas de barro) + app web en los celulares. Sin dado: el ranking de cada microjuego decide cuántas casillas avanza o retrocede cada equipo, y la app lo dice (“Mueve +3”).
+Juego de mesa **híbrido (físico + digital)** inspirado en los proyectos, materialidad y procesos de **Tatiana Bilbao Estudio (`tatianabilbao.com`)**:
+- **Tablero físico `60 × 60 cm`** con 27 casillas, 2 bifurcaciones (*Atajo Norte* y *Atajo Sur*), 4 territorios (*Domesticity*, *Social Landscape*, *Density*, *Housing+ & Research*), 5 hitos rotativos de **Maqueta de Oro** y un **QR central**.
+- **6 monitos de barro** moldeados a mano (1 por equipo: *Ajijic*, *Culiacán*, *Mazatlán*, *Monterrey*, *Chapultepec*, *Oaxaca*).
+- **App web multijugador en vivo** (Cloudflare Workers + Durable Objects + WebSockets): todos entran desde su celular escaneando el QR, juegan microjuegos simultáneos y mueven los monitos de barro en la mesa.
 
-**Stack (todo gratis):** Cloudflare Workers + Durable Objects (SQLite) + Workers Static Assets. Una sala = un Durable Object con WebSockets. Sin cuentas ni base de datos externa. Sin paso de build.
+---
 
-## Cómo se juega
-1. El anfitrión abre la app → **Crear sala** (pantalla grande/laptop/TV). Aparece un código de 4 letras y un QR.
-2. Cada jugador escanea el QR (o escribe el código), pone su nombre y elige equipo (o “Automático”). Cada equipo = una ficha del tablero físico.
-3. El anfitrión ajusta equipos, rondas, preguntas por ronda, segundos, casillas y tipos de microjuego, y pulsa **Empezar**.
-4. Cada ronda es un microjuego (trivia / adivina el proyecto / verdadero o falso) de varias preguntas. Puntos: 100 por acertar + hasta 100 por rapidez. Puntaje de equipo = promedio de sus miembros (justo con equipos desiguales).
-5. Al terminar la ronda se muestra el ranking y el movimiento (por defecto +3 al primero hasta −2 al último; empates comparten lugar; si todos empatan nadie se mueve). Se hace una pausa para mover las fichas físicas y el anfitrión pulsa **Siguiente ronda**.
-6. Termina al completar las rondas o cuando una ficha llegue a la última casilla.
+## 🗺️ Archivos del Tablero Físico (`tablero/`)
+- [`tablero/tablero-tbe-web-60x60cm.svg`](tablero/tablero-tbe-web-60x60cm.svg): **Listo para imprimir en plotter a 60×60 cm** (estilo visual exacto de `tatianabilbao.com`: blanco puro, dibujo a línea, 27 proyectos reales y los 8 colores de categoría).
+- [`tablero/preview-tablero-tatianabilbao.png`](tablero/preview-tablero-tatianabilbao.png): Vista previa en PNG del tablero terminado.
+- [`tablero/tablero-tbe-color-60x60cm.svg`](tablero/tablero-tbe-color-60x60cm.svg): Versión **vectorial pura a color** editable en Illustrator/Rhino.
+- [`tablero/tablero-tbe-laser-60x60cm.svg`](tablero/tablero-tbe-laser-60x60cm.svg): Versión **corte láser** (negro grabado, rojo corte + guías de 4 módulos encajables de 30×30 cm).
+- [`tablero/guia-monitos-barro.jpg`](tablero/guia-monitos-barro.jpg): Referencia visual para esculpir los 6 monitos de barro.
+- [`tablero/mockup-mesa-tbe.jpg`](tablero/mockup-mesa-tbe.jpg): Mockup del juego en mesa de taller.
+- **Estudio interactivo del tablero:** al correr la app, abre `/tablero/` para cambiar el **QR central** por tu URL definitiva antes de exportar SVG o imprimir PDF.
+- **Regenerar SVGs por terminal con tu URL real:**
+  ```bash
+  node tablero/export-svgs.mjs https://juego-de-mesa.<tu-subdominio>.workers.dev
+  ```
 
-## Cambiar el contenido
-Todo vive en [`content/content.json`](content/content.json): preguntas (`trivia`, `adivina`, `vf`), textos de humor de movimiento (`copy`) y nombres/emojis de microjuegos (`types`). Lo que hay ahora es **relleno** (`demo-*`). Reemplázalo y haz deploy; no hay que tocar código. Se puede agregar un tipo nuevo de pregunta con opciones sin tocar el motor (solo agrégalo en `types` y úsalo en `questions`).
+---
 
-## Reestilizar
-`public/style.css`: las variables de `:root` (colores, radio, fuentes) controlan todo.
+## 📱 Microjuegos y Mecánicas en Vivo
+1. **🧠 Trivia TBE:** Preguntas de proyectos, materiales y cultura del estudio (bono por rapidez).
+2. **🏛️ Adivina el Proyecto:** 3 pistas progresivas de materialidad, lugar y concepto.
+3. **✂️ Collage Exprés:** Lienzo táctil en tu celular para armar un collage estilo TBE + votación anónima en vivo.
+4. **🧱 Apila el Tapial:** Juego de reflejos (60 fps) para levantar muros de tierra compactada en 24 s.
+5. **⚖️ El Cliente Cambió el Programa:** Verdadero o Falso relámpago.
+6. **🎲 Dado Digital + 🟪 Ruleta Evento TBE:** Disponibles en la pausa de movimiento para resolver casillas especiales, empates o caos estilo *Mario Party*, además de sincronizar el tablero SVG en pantalla con las **Maquetas de Oro**.
 
-## Desarrollo local
-```
+---
+
+## ✏️ Personalizar Preguntas y Chistes de la Oficina
+Todo vive en [`content/content.json`](content/content.json): preguntas (`trivia`, `adivina`, `vf`, `collage`, `tapial`), eventos de la ruleta (`events`) y frases de movimiento (`copy`).
+
+---
+
+## 🚀 Correr en Local y Desplegar Gratis (Cloudflare)
+```bash
 npm install
-npm run dev        # http://localhost:8787
-npm test           # pruebas del motor
-npm run e2e        # simulación de 6 jugadores (con `npm run dev` activo)
+npm run dev        # Abre http://localhost:8787 (y http://localhost:8787/tablero/)
+npm test           # Pruebas del motor (9 tests)
+npm run e2e        # Prueba E2E con 6 jugadores (con npm run dev activo)
 ```
-
-## Desplegar (gratis)
-```
+Para desplegar en internet gratis y que todos entren con sus datos/Wi-Fi escaneando el QR:
+```bash
 npx wrangler login
 npm run deploy
 ```
-Te da una URL `https://juego-de-mesa.<tu-subdominio>.workers.dev`. Alternativa: conectar este repo en Cloudflare (Workers & Pages → Create → Import a repository) con comando de deploy `npx wrangler deploy`.
-
-## Límites del plan gratis (para ~40 jugadores)
-- Los mensajes WebSocket entrantes cuentan 20:1 contra las 100,000 peticiones/día de Workers y de Durable Objects; una partida de 40 jugadores usa unos cientos de peticiones. Los mensajes salientes no cuentan.
-- Las salas se borran solas tras 8 h sin actividad.
-- Límite de 120 jugadores por sala (configurable en `src/room.js`).
-
-## Pendiente / siguientes pasos
-- Contenido real (otro hilo), estilo visual definitivo, sonidos/animaciones.
-- Moderación fina de reconexión y pantalla de “mi ficha” con foto/emoji de la ficha física.
+*(Nota en Windows PowerShell si aparece bloqueo de scripts: usa `npm.cmd install`, `npm.cmd run dev`, `npx.cmd wrangler deploy`.)*
