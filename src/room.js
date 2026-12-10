@@ -469,6 +469,9 @@ export class Room extends DurableObject {
       r.text = moved.earnedStar
         ? '🏆 ¡Conseguiste una MAQUETA DE ORO en esta vuelta!'
         : E.moveText(content.copy, moved.actualDelta);
+      r.textEn = moved.earnedStar
+        ? '🏆 You earned a GOLDEN MODEL on this lap!'
+        : E.moveText(content.copyEn || content.copy, moved.actualDelta, Math.random, 'space', 'spaces');
     }
 
     s.result = { round: s.round, type: s.roundType, ranking: ranked, doubleActive };
@@ -578,13 +581,17 @@ export class Room extends DurableObject {
             id: q.id,
             type: q.type,
             prompt: q.prompt,
+            promptEn: q.promptEn || null,
             options: q.options || null,
+            optionsEn: q.optionsEn || null,
             image: q.image || null,
             clues: q.clues || null,
+            cluesEn: q.cluesEn || null,
             hint: q.hint || null,
+            hintEn: q.hintEn || null,
             theme: q.theme || null,
             palette: q.palette || null,
-            ...(showAnswer ? { answer: q.answer, explain: q.explain || null } : {}),
+            ...(showAnswer ? { answer: q.answer, explain: q.explain || null, explainEn: q.explainEn || null } : {}),
           }
         : null,
       gallery,

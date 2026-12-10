@@ -21,9 +21,9 @@ const qrUrl = process.argv[2] || 'https://tatianabilbao.com';
 const artPath = path.join(__dirname, 'city-drawing-tbe.jpg');
 const artDataUri = 'data:image/jpeg;base64,' + fs.readFileSync(artPath).toString('base64');
 
-const webStyleSvg = renderBoardSvg(board, { mode: 'art', artHref: artDataUri, showModules: false, qrUrl });
-const cleanSvg = renderBoardSvg(board, { mode: 'color', showModules: false, qrUrl });
-const laserSvg = renderBoardSvg(board, { mode: 'laser', showModules: true, qrUrl });
+const webStyleSvg = renderBoardSvg(board, { mode: 'art', lang: 'es', artHref: artDataUri, showModules: false, qrUrl });
+const cleanSvg = renderBoardSvg(board, { mode: 'color', lang: 'es', showModules: false, qrUrl });
+const laserSvg = renderBoardSvg(board, { mode: 'laser', lang: 'es', showModules: true, qrUrl });
 
 const xmlHead = '<?xml version="1.0" encoding="UTF-8"?>\n';
 fs.writeFileSync(path.join(__dirname, 'tablero-tbe-web-60x60cm.svg'), xmlHead + webStyleSvg, 'utf8');

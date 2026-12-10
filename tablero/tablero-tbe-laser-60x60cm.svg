@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="600mm" height="600mm" data-mode="laser">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="600mm" height="600mm" data-mode="laser" data-lang="es">
 <defs>
       <style>
         .tbe-serif { font-family: 'EB Garamond', 'Cormorant Garamond', 'Fournier', 'Garamond', 'Georgia', serif; }
@@ -20,8 +20,8 @@
       <text x="48" y="90" class="tbe-serif" font-size="25" font-weight="400" fill="#000000">Bilbao</text>
       <text x="48" y="116" class="tbe-serif" font-size="25" font-weight="400" letter-spacing="0.8" fill="#000000">ESTUDIO</text>
 
-      <text x="1152" y="62" text-anchor="end" class="tbe-serif" font-size="12.5" letter-spacing="1.6" fill="#000000">CATEGORY   ·   YEAR   ·   PROJECT   ·   LOCATION</text>
-      <text x="1152" y="82" text-anchor="end" class="tbe-italic" font-size="14" fill="#000000">Board Game · 27 Projects · Christmas Edition</text>
+      <text x="1152" y="62" text-anchor="end" class="tbe-serif" font-size="12.5" letter-spacing="1.5" fill="#000000">CATEGORÍA   ·   AÑO   ·   PROYECTO   ·   UBICACIÓN</text>
+      <text x="1152" y="82" text-anchor="end" class="tbe-italic" font-size="14" fill="#000000">Juego de Mesa · 27 Proyectos · Edición Navidad</text>
       <text x="1152" y="100" text-anchor="end" class="tbe-serif" font-size="11" letter-spacing="1.2" fill="#000000">60 × 60 CM</text>
     </g>
 <g id="editorial-axes" stroke="#000000" stroke-width="0.7" fill="none">
@@ -58,14 +58,14 @@
 <path d="M883.6,593.1 Q854.5,641.2 848.0,697.2" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="4 4" marker-end="url(#arrowShort)"/>
 <path d="M807.5,756.6 Q759.6,779.0 726.5,820.3" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="4 4" marker-end="url(#arrowShort)"/>
 <path d="M681.0,877.1 Q650.0,917.9 641.0,968.4" fill="none" stroke="#000000" stroke-width="1.15" stroke-dasharray="4 4" marker-end="url(#arrowShort)"/>
-<text x="368" y="330" class="tbe-italic" font-size="12" fill="#000000">+ Shortcut: Culture</text>
-<text x="790" y="655" class="tbe-italic" font-size="12" fill="#000000" transform="rotate(-68 790 655)">+ Shortcut: South</text>
+<text x="368" y="330" class="tbe-italic" font-size="12" fill="#000000">+ Atajo: Cultura</text>
+<text x="790" y="655" class="tbe-italic" font-size="12" fill="#000000" transform="rotate(-68 790 655)">+ Atajo: Sur</text>
 </g>
 <g id="center-plaza">
       <rect x="478" y="428" width="244" height="268" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
-      <text x="600" y="456" text-anchor="middle" class="tbe-serif" font-size="12" letter-spacing="2" fill="#000000">+ DIGITAL COMPANION</text>
+      <text x="600" y="456" text-anchor="middle" class="tbe-serif" font-size="12" letter-spacing="2" fill="#000000">+ JUEGO DIGITAL</text>
       <rect x="518" y="476" width="164" height="164" fill="#FFFFFF" rx="4"/><path d="M529.31,487.31h5.71v5.71h-5.71zM534.97,487.31h5.71v5.71h-5.71zM540.62,487.31h5.71v5.71h-5.71zM546.28,487.31h5.71v5.71h-5.71zM551.93,487.31h5.71v5.71h-5.71zM557.59,487.31h5.71v5.71h-5.71zM563.24,487.31h5.71v5.71h-5.71zM597.17,487.31h5.71v5.71h-5.71zM602.83,487.31h5.71v5.71h-5.71zM619.79,487.31h5.71v5.71h-5.71zM631.10,487.31h5.71v5.71h-5.71zM636.76,487.31h5.71v5.71h-5.71zM642.41,487.31h5.71v5.71h-5.71zM648.07,487.31h5.71v5.71h-5.71zM653.72,487.31h5.71v5.71h-5.71zM659.38,487.31h5.71v5.71h-5.71zM665.03,487.31h5.71v5.71h-5.71zM529.31,492.97h5.71v5.71h-5.71zM563.24,492.97h5.71v5.71h-5.71zM608.48,492.97h5.71v5.71h-5.71zM614.14,492.97h5.71v5.71h-5.71zM619.79,492.97h5.71v5.71h-5.71zM631.10,492.97h5.71v5.71h-5.71zM665.03,492.97h5.71v5.71h-5.71zM529.31,498.62h5.71v5.71h-5.71zM540.62,498.62h5.71v5.71h-5.71zM546.28,498.62h5.71v5.71h-5.71zM551.93,498.62h5.71v5.71h-5.71zM563.24,498.62h5.71v5.71h-5.71zM574.55,498.62h5.71v5.71h-5.71zM585.86,498.62h5.71v5.71h-5.71zM614.14,498.62h5.71v5.71h-5.71zM631.10,498.62h5.71v5.71h-5.71zM642.41,498.62h5.71v5.71h-5.71zM648.07,498.62h5.71v5.71h-5.71zM653.72,498.62h5.71v5.71h-5.71zM665.03,498.62h5.71v5.71h-5.71zM529.31,504.28h5.71v5.71h-5.71zM540.62,504.28h5.71v5.71h-5.71zM546.28,504.28h5.71v5.71h-5.71zM551.93,504.28h5.71v5.71h-5.71zM563.24,504.28h5.71v5.71h-5.71zM574.55,504.28h5.71v5.71h-5.71zM591.52,504.28h5.71v5.71h-5.71zM602.83,504.28h5.71v5.71h-5.71zM608.48,504.28h5.71v5.71h-5.71zM631.10,504.28h5.71v5.71h-5.71zM642.41,504.28h5.71v5.71h-5.71zM648.07,504.28h5.71v5.71h-5.71zM653.72,504.28h5.71v5.71h-5.71zM665.03,504.28h5.71v5.71h-5.71zM529.31,509.93h5.71v5.71h-5.71zM540.62,509.93h5.71v5.71h-5.71zM546.28,509.93h5.71v5.71h-5.71zM551.93,509.93h5.71v5.71h-5.71zM563.24,509.93h5.71v5.71h-5.71zM574.55,509.93h5.71v5.71h-5.71zM597.17,509.93h5.71v5.71h-5.71zM619.79,509.93h5.71v5.71h-5.71zM631.10,509.93h5.71v5.71h-5.71zM642.41,509.93h5.71v5.71h-5.71zM648.07,509.93h5.71v5.71h-5.71zM653.72,509.93h5.71v5.71h-5.71zM665.03,509.93h5.71v5.71h-5.71zM529.31,515.59h5.71v5.71h-5.71zM563.24,515.59h5.71v5.71h-5.71zM574.55,515.59h5.71v5.71h-5.71zM580.21,515.59h5.71v5.71h-5.71zM585.86,515.59h5.71v5.71h-5.71zM597.17,515.59h5.71v5.71h-5.71zM602.83,515.59h5.71v5.71h-5.71zM614.14,515.59h5.71v5.71h-5.71zM631.10,515.59h5.71v5.71h-5.71zM665.03,515.59h5.71v5.71h-5.71zM529.31,521.24h5.71v5.71h-5.71zM534.97,521.24h5.71v5.71h-5.71zM540.62,521.24h5.71v5.71h-5.71zM546.28,521.24h5.71v5.71h-5.71zM551.93,521.24h5.71v5.71h-5.71zM557.59,521.24h5.71v5.71h-5.71zM563.24,521.24h5.71v5.71h-5.71zM574.55,521.24h5.71v5.71h-5.71zM585.86,521.24h5.71v5.71h-5.71zM597.17,521.24h5.71v5.71h-5.71zM608.48,521.24h5.71v5.71h-5.71zM619.79,521.24h5.71v5.71h-5.71zM631.10,521.24h5.71v5.71h-5.71zM636.76,521.24h5.71v5.71h-5.71zM642.41,521.24h5.71v5.71h-5.71zM648.07,521.24h5.71v5.71h-5.71zM653.72,521.24h5.71v5.71h-5.71zM659.38,521.24h5.71v5.71h-5.71zM665.03,521.24h5.71v5.71h-5.71zM574.55,526.90h5.71v5.71h-5.71zM585.86,526.90h5.71v5.71h-5.71zM529.31,532.55h5.71v5.71h-5.71zM540.62,532.55h5.71v5.71h-5.71zM546.28,532.55h5.71v5.71h-5.71zM551.93,532.55h5.71v5.71h-5.71zM557.59,532.55h5.71v5.71h-5.71zM563.24,532.55h5.71v5.71h-5.71zM580.21,532.55h5.71v5.71h-5.71zM602.83,532.55h5.71v5.71h-5.71zM608.48,532.55h5.71v5.71h-5.71zM614.14,532.55h5.71v5.71h-5.71zM631.10,532.55h5.71v5.71h-5.71zM636.76,532.55h5.71v5.71h-5.71zM642.41,532.55h5.71v5.71h-5.71zM648.07,532.55h5.71v5.71h-5.71zM653.72,532.55h5.71v5.71h-5.71zM529.31,538.21h5.71v5.71h-5.71zM551.93,538.21h5.71v5.71h-5.71zM557.59,538.21h5.71v5.71h-5.71zM580.21,538.21h5.71v5.71h-5.71zM585.86,538.21h5.71v5.71h-5.71zM591.52,538.21h5.71v5.71h-5.71zM597.17,538.21h5.71v5.71h-5.71zM619.79,538.21h5.71v5.71h-5.71zM636.76,538.21h5.71v5.71h-5.71zM659.38,538.21h5.71v5.71h-5.71zM529.31,543.86h5.71v5.71h-5.71zM534.97,543.86h5.71v5.71h-5.71zM540.62,543.86h5.71v5.71h-5.71zM551.93,543.86h5.71v5.71h-5.71zM563.24,543.86h5.71v5.71h-5.71zM568.90,543.86h5.71v5.71h-5.71zM580.21,543.86h5.71v5.71h-5.71zM585.86,543.86h5.71v5.71h-5.71zM591.52,543.86h5.71v5.71h-5.71zM614.14,543.86h5.71v5.71h-5.71zM619.79,543.86h5.71v5.71h-5.71zM631.10,543.86h5.71v5.71h-5.71zM648.07,543.86h5.71v5.71h-5.71zM659.38,543.86h5.71v5.71h-5.71zM665.03,543.86h5.71v5.71h-5.71zM540.62,549.52h5.71v5.71h-5.71zM574.55,549.52h5.71v5.71h-5.71zM608.48,549.52h5.71v5.71h-5.71zM614.14,549.52h5.71v5.71h-5.71zM625.45,549.52h5.71v5.71h-5.71zM631.10,549.52h5.71v5.71h-5.71zM636.76,549.52h5.71v5.71h-5.71zM665.03,549.52h5.71v5.71h-5.71zM534.97,555.17h5.71v5.71h-5.71zM540.62,555.17h5.71v5.71h-5.71zM546.28,555.17h5.71v5.71h-5.71zM557.59,555.17h5.71v5.71h-5.71zM563.24,555.17h5.71v5.71h-5.71zM585.86,555.17h5.71v5.71h-5.71zM591.52,555.17h5.71v5.71h-5.71zM597.17,555.17h5.71v5.71h-5.71zM602.83,555.17h5.71v5.71h-5.71zM608.48,555.17h5.71v5.71h-5.71zM614.14,555.17h5.71v5.71h-5.71zM625.45,555.17h5.71v5.71h-5.71zM631.10,555.17h5.71v5.71h-5.71zM636.76,555.17h5.71v5.71h-5.71zM642.41,555.17h5.71v5.71h-5.71zM653.72,555.17h5.71v5.71h-5.71zM659.38,555.17h5.71v5.71h-5.71zM665.03,555.17h5.71v5.71h-5.71zM529.31,560.83h5.71v5.71h-5.71zM534.97,560.83h5.71v5.71h-5.71zM551.93,560.83h5.71v5.71h-5.71zM580.21,560.83h5.71v5.71h-5.71zM602.83,560.83h5.71v5.71h-5.71zM619.79,560.83h5.71v5.71h-5.71zM625.45,560.83h5.71v5.71h-5.71zM636.76,560.83h5.71v5.71h-5.71zM648.07,560.83h5.71v5.71h-5.71zM659.38,560.83h5.71v5.71h-5.71zM529.31,566.48h5.71v5.71h-5.71zM540.62,566.48h5.71v5.71h-5.71zM546.28,566.48h5.71v5.71h-5.71zM551.93,566.48h5.71v5.71h-5.71zM563.24,566.48h5.71v5.71h-5.71zM574.55,566.48h5.71v5.71h-5.71zM580.21,566.48h5.71v5.71h-5.71zM585.86,566.48h5.71v5.71h-5.71zM591.52,566.48h5.71v5.71h-5.71zM597.17,566.48h5.71v5.71h-5.71zM602.83,566.48h5.71v5.71h-5.71zM608.48,566.48h5.71v5.71h-5.71zM614.14,566.48h5.71v5.71h-5.71zM625.45,566.48h5.71v5.71h-5.71zM631.10,566.48h5.71v5.71h-5.71zM636.76,566.48h5.71v5.71h-5.71zM642.41,566.48h5.71v5.71h-5.71zM648.07,566.48h5.71v5.71h-5.71zM659.38,566.48h5.71v5.71h-5.71zM665.03,566.48h5.71v5.71h-5.71zM529.31,572.14h5.71v5.71h-5.71zM546.28,572.14h5.71v5.71h-5.71zM551.93,572.14h5.71v5.71h-5.71zM557.59,572.14h5.71v5.71h-5.71zM568.90,572.14h5.71v5.71h-5.71zM585.86,572.14h5.71v5.71h-5.71zM591.52,572.14h5.71v5.71h-5.71zM608.48,572.14h5.71v5.71h-5.71zM619.79,572.14h5.71v5.71h-5.71zM631.10,572.14h5.71v5.71h-5.71zM636.76,572.14h5.71v5.71h-5.71zM642.41,572.14h5.71v5.71h-5.71zM665.03,572.14h5.71v5.71h-5.71zM529.31,577.79h5.71v5.71h-5.71zM557.59,577.79h5.71v5.71h-5.71zM563.24,577.79h5.71v5.71h-5.71zM568.90,577.79h5.71v5.71h-5.71zM574.55,577.79h5.71v5.71h-5.71zM585.86,577.79h5.71v5.71h-5.71zM591.52,577.79h5.71v5.71h-5.71zM597.17,577.79h5.71v5.71h-5.71zM602.83,577.79h5.71v5.71h-5.71zM619.79,577.79h5.71v5.71h-5.71zM625.45,577.79h5.71v5.71h-5.71zM631.10,577.79h5.71v5.71h-5.71zM636.76,577.79h5.71v5.71h-5.71zM642.41,577.79h5.71v5.71h-5.71zM653.72,577.79h5.71v5.71h-5.71zM574.55,583.45h5.71v5.71h-5.71zM597.17,583.45h5.71v5.71h-5.71zM602.83,583.45h5.71v5.71h-5.71zM614.14,583.45h5.71v5.71h-5.71zM619.79,583.45h5.71v5.71h-5.71zM642.41,583.45h5.71v5.71h-5.71zM648.07,583.45h5.71v5.71h-5.71zM529.31,589.10h5.71v5.71h-5.71zM534.97,589.10h5.71v5.71h-5.71zM540.62,589.10h5.71v5.71h-5.71zM546.28,589.10h5.71v5.71h-5.71zM551.93,589.10h5.71v5.71h-5.71zM557.59,589.10h5.71v5.71h-5.71zM563.24,589.10h5.71v5.71h-5.71zM580.21,589.10h5.71v5.71h-5.71zM602.83,589.10h5.71v5.71h-5.71zM608.48,589.10h5.71v5.71h-5.71zM619.79,589.10h5.71v5.71h-5.71zM631.10,589.10h5.71v5.71h-5.71zM642.41,589.10h5.71v5.71h-5.71zM653.72,589.10h5.71v5.71h-5.71zM659.38,589.10h5.71v5.71h-5.71zM665.03,589.10h5.71v5.71h-5.71zM529.31,594.76h5.71v5.71h-5.71zM563.24,594.76h5.71v5.71h-5.71zM574.55,594.76h5.71v5.71h-5.71zM585.86,594.76h5.71v5.71h-5.71zM619.79,594.76h5.71v5.71h-5.71zM642.41,594.76h5.71v5.71h-5.71zM648.07,594.76h5.71v5.71h-5.71zM659.38,594.76h5.71v5.71h-5.71zM665.03,594.76h5.71v5.71h-5.71zM529.31,600.41h5.71v5.71h-5.71zM540.62,600.41h5.71v5.71h-5.71zM546.28,600.41h5.71v5.71h-5.71zM551.93,600.41h5.71v5.71h-5.71zM563.24,600.41h5.71v5.71h-5.71zM574.55,600.41h5.71v5.71h-5.71zM591.52,600.41h5.71v5.71h-5.71zM597.17,600.41h5.71v5.71h-5.71zM602.83,600.41h5.71v5.71h-5.71zM608.48,600.41h5.71v5.71h-5.71zM614.14,600.41h5.71v5.71h-5.71zM619.79,600.41h5.71v5.71h-5.71zM625.45,600.41h5.71v5.71h-5.71zM631.10,600.41h5.71v5.71h-5.71zM636.76,600.41h5.71v5.71h-5.71zM642.41,600.41h5.71v5.71h-5.71zM653.72,600.41h5.71v5.71h-5.71zM529.31,606.07h5.71v5.71h-5.71zM540.62,606.07h5.71v5.71h-5.71zM546.28,606.07h5.71v5.71h-5.71zM551.93,606.07h5.71v5.71h-5.71zM563.24,606.07h5.71v5.71h-5.71zM574.55,606.07h5.71v5.71h-5.71zM585.86,606.07h5.71v5.71h-5.71zM591.52,606.07h5.71v5.71h-5.71zM625.45,606.07h5.71v5.71h-5.71zM631.10,606.07h5.71v5.71h-5.71zM642.41,606.07h5.71v5.71h-5.71zM648.07,606.07h5.71v5.71h-5.71zM653.72,606.07h5.71v5.71h-5.71zM659.38,606.07h5.71v5.71h-5.71zM665.03,606.07h5.71v5.71h-5.71zM529.31,611.72h5.71v5.71h-5.71zM540.62,611.72h5.71v5.71h-5.71zM546.28,611.72h5.71v5.71h-5.71zM551.93,611.72h5.71v5.71h-5.71zM563.24,611.72h5.71v5.71h-5.71zM574.55,611.72h5.71v5.71h-5.71zM585.86,611.72h5.71v5.71h-5.71zM602.83,611.72h5.71v5.71h-5.71zM614.14,611.72h5.71v5.71h-5.71zM648.07,611.72h5.71v5.71h-5.71zM653.72,611.72h5.71v5.71h-5.71zM665.03,611.72h5.71v5.71h-5.71zM529.31,617.38h5.71v5.71h-5.71zM563.24,617.38h5.71v5.71h-5.71zM580.21,617.38h5.71v5.71h-5.71zM585.86,617.38h5.71v5.71h-5.71zM591.52,617.38h5.71v5.71h-5.71zM608.48,617.38h5.71v5.71h-5.71zM614.14,617.38h5.71v5.71h-5.71zM619.79,617.38h5.71v5.71h-5.71zM636.76,617.38h5.71v5.71h-5.71zM642.41,617.38h5.71v5.71h-5.71zM648.07,617.38h5.71v5.71h-5.71zM665.03,617.38h5.71v5.71h-5.71zM529.31,623.03h5.71v5.71h-5.71zM534.97,623.03h5.71v5.71h-5.71zM540.62,623.03h5.71v5.71h-5.71zM546.28,623.03h5.71v5.71h-5.71zM551.93,623.03h5.71v5.71h-5.71zM557.59,623.03h5.71v5.71h-5.71zM563.24,623.03h5.71v5.71h-5.71zM574.55,623.03h5.71v5.71h-5.71zM585.86,623.03h5.71v5.71h-5.71zM591.52,623.03h5.71v5.71h-5.71zM597.17,623.03h5.71v5.71h-5.71zM602.83,623.03h5.71v5.71h-5.71zM608.48,623.03h5.71v5.71h-5.71zM625.45,623.03h5.71v5.71h-5.71zM631.10,623.03h5.71v5.71h-5.71zM636.76,623.03h5.71v5.71h-5.71zM642.41,623.03h5.71v5.71h-5.71zM648.07,623.03h5.71v5.71h-5.71zM653.72,623.03h5.71v5.71h-5.71zM659.38,623.03h5.71v5.71h-5.71zM665.03,623.03h5.71v5.71h-5.71z" fill="#000000"/>
-      <text x="600" y="666" text-anchor="middle" class="tbe-italic" font-size="15" fill="#000000">+ Scan to Play</text>
+      <text x="600" y="666" text-anchor="middle" class="tbe-italic" font-size="15" fill="#000000">+ Escanea para jugar</text>
       <text x="600" y="684" text-anchor="middle" class="tbe-serif" font-size="11" letter-spacing="0.8" fill="#000000">tatianabilbao.com</text>
     </g>
 <g id="tiles">
@@ -74,8 +74,8 @@
 <g><rect x="-7" y="-7" width="14" height="14" fill="#000000"/></g>
 <rect x="20" y="-36" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="30" y="-24.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">01</text>
-<text x="0" y="50" text-anchor="middle" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Campos Eliseos</text>
-<text x="0" y="62" text-anchor="middle" class="tbe-serif" font-size="10.2" fill="#000000">In process</text>
+<text x="0" y="50" text-anchor="middle" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Campos Elíseos</text>
+<text x="0" y="62" text-anchor="middle" class="tbe-serif" font-size="10.2" fill="#000000">En proceso</text>
 </g>
 <g class="tile-group" data-tile-id="2" transform="translate(140, 830)">
 <circle cx="0" cy="0" r="29" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
@@ -83,7 +83,7 @@
 <rect x="17" y="-33" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="27" y="-21.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">02</text>
 <text x="40" y="-1" text-anchor="start" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Tornel 34</text>
-<text x="40" y="11" text-anchor="start" class="tbe-serif" font-size="10.2" fill="#000000">In process</text>
+<text x="40" y="11" text-anchor="start" class="tbe-serif" font-size="10.2" fill="#000000">En proceso</text>
 </g>
 <g class="tile-group" data-tile-id="3" transform="translate(112, 700)">
 <circle cx="0" cy="0" r="29" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
@@ -91,15 +91,15 @@
 <rect x="17" y="-33" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="27" y="-21.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">03</text>
 <text x="40" y="-1" text-anchor="start" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Porte de Montreuil</text>
-<text x="40" y="11" text-anchor="start" class="tbe-serif" font-size="10.2" fill="#000000">In process</text>
+<text x="40" y="11" text-anchor="start" class="tbe-serif" font-size="10.2" fill="#000000">En proceso</text>
 </g>
 <g class="tile-group" data-tile-id="4" transform="translate(122, 565)">
 <circle cx="0" cy="0" r="29" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
 <g><rect x="-9" y="-8" width="11" height="11" fill="none" stroke="#000000" stroke-width="1.5"/><rect x="-2" y="-2" width="11" height="11" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/></g>
 <rect x="17" y="-33" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="27" y="-21.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">04</text>
-<text x="40" y="-1" text-anchor="start" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Olive West Masterplan</text>
-<text x="40" y="11" text-anchor="start" class="tbe-serif" font-size="10.2" fill="#000000">In process</text>
+<text x="40" y="-1" text-anchor="start" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Olive West</text>
+<text x="40" y="11" text-anchor="start" class="tbe-serif" font-size="10.2" fill="#000000">En proceso</text>
 </g>
 <g class="tile-group" data-tile-id="5" transform="translate(175, 435)">
 <circle cx="0" cy="0" r="29" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
@@ -107,14 +107,14 @@
 <rect x="17" y="-33" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="27" y="-21.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">05</text>
 <text x="-40" y="-1" text-anchor="end" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Silica II</text>
-<text x="-40" y="11" text-anchor="end" class="tbe-serif" font-size="10.2" fill="#000000">In process</text>
+<text x="-40" y="11" text-anchor="end" class="tbe-serif" font-size="10.2" fill="#000000">En proceso</text>
 </g>
 <g class="tile-group" data-tile-id="6" transform="translate(205, 295)">
 <circle cx="0" cy="0" r="29" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
 <g><line x1="0" y1="-8.5" x2="0" y2="8.5" stroke="#000000" stroke-width="1.6"/><line x1="-8.5" y1="0" x2="8.5" y2="0" stroke="#000000" stroke-width="1.6"/></g>
 <rect x="17" y="-33" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="27" y="-21.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">06</text>
-<text x="-40" y="-1" text-anchor="end" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Ajijic House</text>
+<text x="-40" y="-1" text-anchor="end" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Casa Ajijic</text>
 <text x="-40" y="11" text-anchor="end" class="tbe-serif" font-size="10.2" fill="#000000">2010 – 2011</text>
 </g>
 <g class="tile-group" data-tile-id="7" transform="translate(305, 185)">
@@ -132,7 +132,7 @@
 <rect x="17" y="-33" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="27" y="-21.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">08</text>
 <text x="0" y="-51" text-anchor="middle" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Casa Escondida</text>
-<text x="0" y="-39" text-anchor="middle" class="tbe-serif" font-size="10.2" fill="#000000">In process</text>
+<text x="0" y="-39" text-anchor="middle" class="tbe-serif" font-size="10.2" fill="#000000">En proceso</text>
 </g>
 <g class="tile-group" data-tile-id="9" transform="translate(595, 120)">
 <circle cx="0" cy="0" r="29" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
@@ -148,7 +148,7 @@
 <rect x="17" y="-33" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="27" y="-21.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">10</text>
 <text x="0" y="-51" text-anchor="middle" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Ways of Life</text>
-<text x="0" y="-39" text-anchor="middle" class="tbe-serif" font-size="10.2" fill="#000000">In process</text>
+<text x="0" y="-39" text-anchor="middle" class="tbe-serif" font-size="10.2" fill="#000000">En proceso</text>
 </g>
 <g class="tile-group" data-tile-id="11" transform="translate(885, 190)">
 <circle cx="0" cy="0" r="32" fill="#FFFFFF" stroke="#000000" stroke-width="2.6"/>
@@ -156,8 +156,8 @@
 <g><polygon points="0,-11 2.9,-3.4 11,-3 4.6,2.1 6.6,10 0,5.5 -6.6,10 -4.6,2.1 -11,-3 -2.9,-3.4" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter"/><circle cx="0" cy="0" r="2.2" fill="#000000"/></g>
 <rect x="20" y="-36" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="30" y="-24.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">11</text>
-<text x="0" y="-54" text-anchor="middle" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Botanical Garden</text>
-<text x="0" y="-42" text-anchor="middle" class="tbe-serif" font-size="10.2" fill="#000000">In process</text>
+<text x="0" y="-54" text-anchor="middle" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Jardín Botánico</text>
+<text x="0" y="-42" text-anchor="middle" class="tbe-serif" font-size="10.2" fill="#000000">En proceso</text>
 </g>
 <g class="tile-group" data-tile-id="12" transform="translate(995, 298)">
 <circle cx="0" cy="0" r="32" fill="#FFFFFF" stroke="#000000" stroke-width="2.6"/>
@@ -165,7 +165,7 @@
 <g><polygon points="0,-11 2.9,-3.4 11,-3 4.6,2.1 6.6,10 0,5.5 -6.6,10 -4.6,2.1 -11,-3 -2.9,-3.4" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter"/><circle cx="0" cy="0" r="2.2" fill="#000000"/></g>
 <rect x="20" y="-36" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="30" y="-24.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">12</text>
-<text x="43" y="-1" text-anchor="start" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Sea of Cortez</text>
+<text x="43" y="-1" text-anchor="start" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Mar de Cortés</text>
 <text x="43" y="11" text-anchor="start" class="tbe-serif" font-size="10.2" fill="#000000">2017 – 2023</text>
 </g>
 <g class="tile-group" data-tile-id="13" transform="translate(1055, 435)">
@@ -173,7 +173,7 @@
 <g><path d="M0,9 V-1 M0,-1 L-8,-8 M0,-1 L8,-8" fill="none" stroke="#000000" stroke-width="1.6"/><polyline points="-8,-3 -8,-8 -3,-8" fill="none" stroke="#000000" stroke-width="1.5"/><polyline points="3,-8 8,-8 8,-3" fill="none" stroke="#000000" stroke-width="1.5"/></g>
 <rect x="17" y="-33" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="27" y="-21.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">13</text>
-<text x="-40" y="-1" text-anchor="end" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Pilgrim’s Route</text>
+<text x="-40" y="-1" text-anchor="end" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Ruta del Peregrino</text>
 <text x="-40" y="11" text-anchor="end" class="tbe-serif" font-size="10.2" fill="#000000">2008 – 2010</text>
 </g>
 <g class="tile-group" data-tile-id="14" transform="translate(1075, 575)">
@@ -206,7 +206,7 @@
 <g><line x1="0" y1="-8.5" x2="0" y2="8.5" stroke="#000000" stroke-width="1.6"/><line x1="-8.5" y1="0" x2="8.5" y2="0" stroke="#000000" stroke-width="1.6"/></g>
 <rect x="17" y="-33" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="27" y="-21.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">17</text>
-<text x="0" y="47" text-anchor="middle" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Alvaro Carrillo</text>
+<text x="0" y="47" text-anchor="middle" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Álvaro Carrillo</text>
 <text x="0" y="59" text-anchor="middle" class="tbe-serif" font-size="10.2" fill="#000000">2019 – 2022</text>
 </g>
 <g class="tile-group" data-tile-id="18" transform="translate(765, 995)">
@@ -224,14 +224,14 @@
 <rect x="20" y="-36" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="30" y="-24.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">19</text>
 <text x="0" y="50" text-anchor="middle" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Kloster Maria</text>
-<text x="0" y="62" text-anchor="middle" class="tbe-serif" font-size="10.2" fill="#000000">In process</text>
+<text x="0" y="62" text-anchor="middle" class="tbe-serif" font-size="10.2" fill="#000000">En proceso</text>
 </g>
 <g class="tile-group" data-tile-id="20" transform="translate(485, 998)">
 <circle cx="0" cy="0" r="29" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
 <g><circle cx="0" cy="0" r="9.5" fill="none" stroke="#000000" stroke-width="1.5"/><circle cx="0" cy="0" r="3.5" fill="#000000"/></g>
 <rect x="17" y="-33" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="27" y="-21.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">20</text>
-<text x="0" y="47" text-anchor="middle" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Housing +</text>
+<text x="0" y="47" text-anchor="middle" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Vivienda +</text>
 <text x="0" y="59" text-anchor="middle" class="tbe-serif" font-size="10.2" fill="#000000">2013 – 2015</text>
 </g>
 <g class="tile-group" data-tile-id="21" transform="translate(365, 975)">
@@ -255,7 +255,7 @@
 <g><rect x="-9" y="-8" width="11" height="11" fill="none" stroke="#000000" stroke-width="1.5"/><rect x="-2" y="-2" width="11" height="11" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/></g>
 <rect x="17" y="-33" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="27" y="-21.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">23</text>
-<text x="0" y="-51" text-anchor="middle" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Juan Soriano</text>
+<text x="0" y="-51" text-anchor="middle" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Museo Juan Soriano</text>
 <text x="0" y="-39" text-anchor="middle" class="tbe-serif" font-size="10.2" fill="#000000">2014</text>
 </g>
 <g class="tile-group" data-tile-id="24" transform="translate(705, 302)">
@@ -263,7 +263,7 @@
 <g><line x1="-9" y1="0" x2="9" y2="0" stroke="#000000" stroke-width="2"/></g>
 <rect x="17" y="-33" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="27" y="-21.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">24</text>
-<text x="0" y="-51" text-anchor="middle" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Mesa para cuántos</text>
+<text x="0" y="-51" text-anchor="middle" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>¿Mesa para cuántos?</text>
 <text x="0" y="-39" text-anchor="middle" class="tbe-serif" font-size="10.2" fill="#000000">2025</text>
 </g>
 <g class="tile-group" data-tile-id="25" transform="translate(895, 560)">
@@ -271,7 +271,7 @@
 <g><path d="M0,-10 V10 M-10,0 H10 M-6,-6 L6,6 M6,-6 L-6,6" stroke="#000000" stroke-width="1.4"/></g>
 <rect x="17" y="-33" width="20" height="15" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
 <text x="27" y="-21.5" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="600" fill="#000000">25</text>
-<text x="-40" y="-1" text-anchor="end" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Uyiko Beach House</text>
+<text x="-40" y="-1" text-anchor="end" class="tbe-italic" font-size="14.5" fill="#000000"><tspan class="tbe-serif" font-style="normal" fill="#000000">+ </tspan>Casa Uyiko</text>
 <text x="-40" y="11" text-anchor="end" class="tbe-serif" font-size="10.2" fill="#000000">2017 – 2020</text>
 </g>
 <g class="tile-group" data-tile-id="26" transform="translate(835, 735)">
@@ -294,29 +294,29 @@
 <g id="tbe-bottom-bar">
       <rect x="24" y="1092" width="1152" height="84" fill="#FFFFFF"/>
       <line x1="24" y1="1092" x2="1176" y2="1092" stroke="#000000" stroke-width="1"/>
-<text x="50.0" y="1123" class="tbe-serif" font-size="14" fill="#000000">+ <tspan class="tbe-italic">Density</tspan></text>
-<text x="188.0" y="1123" class="tbe-serif" font-size="14" fill="#000000">+ <tspan class="tbe-italic">Domesticity</tspan></text>
-<text x="326.0" y="1123" class="tbe-serif" font-size="14" fill="#000000">+ <tspan class="tbe-italic">Social Landscape</tspan></text>
-<text x="464.0" y="1123" class="tbe-serif" font-size="14" fill="#000000">+ <tspan class="tbe-italic">Education</tspan></text>
-<text x="602.0" y="1123" class="tbe-serif" font-size="14" fill="#000000">+ <tspan class="tbe-italic">Hospitality</tspan></text>
-<text x="740.0" y="1123" class="tbe-serif" font-size="14" fill="#000000">+ <tspan class="tbe-italic">Religious</tspan></text>
-<text x="878.0" y="1123" class="tbe-serif" font-size="14" fill="#000000">+ <tspan class="tbe-italic">Culture</tspan></text>
-<text x="1016.0" y="1123" class="tbe-serif" font-size="14" fill="#000000">+ <tspan class="tbe-italic">Affordability</tspan></text>
+<text x="48.0" y="1123" class="tbe-serif" font-size="13.2" fill="#000000">+ <tspan class="tbe-italic">Densidad</tspan></text>
+<text x="184.3" y="1123" class="tbe-serif" font-size="13.2" fill="#000000">+ <tspan class="tbe-italic">Domesticidad</tspan></text>
+<text x="320.5" y="1123" class="tbe-serif" font-size="13.2" fill="#000000">+ <tspan class="tbe-italic">Paisaje Social</tspan></text>
+<text x="456.8" y="1123" class="tbe-serif" font-size="13.2" fill="#000000">+ <tspan class="tbe-italic">Educación</tspan></text>
+<text x="593.0" y="1123" class="tbe-serif" font-size="13.2" fill="#000000">+ <tspan class="tbe-italic">Hospitalidad</tspan></text>
+<text x="729.3" y="1123" class="tbe-serif" font-size="13.2" fill="#000000">+ <tspan class="tbe-italic">Religioso</tspan></text>
+<text x="865.5" y="1123" class="tbe-serif" font-size="13.2" fill="#000000">+ <tspan class="tbe-italic">Cultura</tspan></text>
+<text x="1001.8" y="1123" class="tbe-serif" font-size="13.2" fill="#000000">+ <tspan class="tbe-italic">Vivienda Asequible</tspan></text>
 <line x1="48" y1="1138" x2="1152" y2="1138" stroke="#000000" stroke-width="0.9"/>
 <g transform="translate(56, 1154) scale(0.55)"><rect x="-7" y="-7" width="14" height="14" fill="#000000"/></g>
-<text x="67" y="1157" class="tbe-serif" font-size="12" fill="#000000">Start</text>
+<text x="67" y="1157" class="tbe-serif" font-size="12" fill="#000000">Inicio</text>
 <g transform="translate(164, 1154) scale(0.55)"><line x1="0" y1="-8.5" x2="0" y2="8.5" stroke="#000000" stroke-width="1.6"/><line x1="-8.5" y1="0" x2="8.5" y2="0" stroke="#000000" stroke-width="1.6"/></g>
-<text x="175" y="1157" class="tbe-serif" font-size="12" fill="#000000">Project</text>
+<text x="175" y="1157" class="tbe-serif" font-size="12" fill="#000000">Proyecto</text>
 <g transform="translate(272, 1154) scale(0.55)"><circle cx="0" cy="0" r="9.5" fill="none" stroke="#000000" stroke-width="1.5"/><circle cx="0" cy="0" r="3.5" fill="#000000"/></g>
-<text x="283" y="1157" class="tbe-serif" font-size="12" fill="#000000">Minigame</text>
+<text x="283" y="1157" class="tbe-serif" font-size="12" fill="#000000">Microjuego</text>
 <g transform="translate(380, 1154) scale(0.55)"><rect x="-9" y="-8" width="11" height="11" fill="none" stroke="#000000" stroke-width="1.5"/><rect x="-2" y="-2" width="11" height="11" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/></g>
 <text x="391" y="1157" class="tbe-serif" font-size="12" fill="#000000">Collage</text>
 <g transform="translate(488, 1154) scale(0.55)"><line x1="-9" y1="0" x2="9" y2="0" stroke="#000000" stroke-width="2"/></g>
-<text x="499" y="1157" class="tbe-serif" font-size="12" fill="#000000">Revision</text>
+<text x="499" y="1157" class="tbe-serif" font-size="12" fill="#000000">Revisión</text>
 <g transform="translate(596, 1154) scale(0.55)"><path d="M0,-10 V10 M-10,0 H10 M-6,-6 L6,6 M6,-6 L-6,6" stroke="#000000" stroke-width="1.4"/></g>
-<text x="607" y="1157" class="tbe-serif" font-size="12" fill="#000000">Event</text>
+<text x="607" y="1157" class="tbe-serif" font-size="12" fill="#000000">Evento</text>
 <g transform="translate(704, 1154) scale(0.55)"><path d="M0,9 V-1 M0,-1 L-8,-8 M0,-1 L8,-8" fill="none" stroke="#000000" stroke-width="1.6"/><polyline points="-8,-3 -8,-8 -3,-8" fill="none" stroke="#000000" stroke-width="1.5"/><polyline points="3,-8 8,-8 8,-3" fill="none" stroke="#000000" stroke-width="1.5"/></g>
-<text x="715" y="1157" class="tbe-serif" font-size="12" fill="#000000">Branch</text>
+<text x="715" y="1157" class="tbe-serif" font-size="12" fill="#000000">Bifurcación</text>
 <g transform="translate(812, 1154) scale(0.55)"><polygon points="0,-11 2.9,-3.4 11,-3 4.6,2.1 6.6,10 0,5.5 -6.6,10 -4.6,2.1 -11,-3 -2.9,-3.4" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter"/><circle cx="0" cy="0" r="2.2" fill="#000000"/></g>
 <text x="823" y="1157" class="tbe-serif" font-size="12" fill="#000000">Maqueta de Oro</text>
 <text x="1152" y="1157" text-anchor="end" class="tbe-italic" font-size="12" fill="#000000">6 Monitos de Barro · tatianabilbao.com</text>
@@ -324,6 +324,6 @@
 <g id="module-cut-guides" stroke="#E60000" stroke-width="1.2" stroke-dasharray="10 6" fill="none">
         <line x1="600" y1="20" x2="600" y2="1180"/>
         <line x1="20" y1="600" x2="1180" y2="600"/>
-        <text x="608" y="42" class="tbe-serif" font-size="11" fill="#E60000" stroke="none">30 × 30 CM MODULE CUT</text>
+        <text x="608" y="42" class="tbe-serif" font-size="11" fill="#E60000" stroke="none">CORTE MÓDULOS 30 × 30 CM</text>
       </g>
 </svg>

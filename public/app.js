@@ -1,5 +1,5 @@
 'use strict';
-// TBE Party — Cliente multijugador en vivo (Cloudflare Workers + Durable Objects)
+// Tatiana Bilbao ESTUDIO — Cliente multijugador bilingüe (ES / EN)
 const $app = document.getElementById('app');
 const qs = new URLSearchParams(location.search);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -16,12 +16,228 @@ const SS = {
 const MG = window.TBEMinigames;
 
 let ws = null, S = null, offset = 0, toast = '', closed = false;
-let ctx = { mode: 'home', code: '', info: null }; // mode: home | join | host | player
+let ctx = { mode: 'home', code: '', info: null };
 let lastKey = '';
 let boardData = null;
 let draftName = LS.get('jm:name') || '';
+let lang = LS.get('jm:lang') === 'en' ? 'en' : 'es';
 let activeWidget = { key: '', autoFinish: null };
 let prevDiceAt = 0, prevEventAt = 0, prevPhase = '';
+
+const I18N = {
+  es: {
+    edition: 'Edición Navidad',
+    boardGame: 'Juego de Mesa',
+    homeSub: 'Juego de Mesa — 27 proyectos de tatianabilbao.com · Monitos de barro + celulares',
+    joinTitle: '+ Unirme a una sala',
+    codePh: 'CÓDIGO',
+    enterPhone: '+ Entrar con mi celular',
+    hostTitle: '+ Anfitrión y Tablero Físico',
+    createRoom: '+ Crear sala nueva',
+    openBoard: '+ Abrir Tablero 60 × 60 cm en Español (Imprimir / Láser)',
+    joinRoom: 'Unirse a partida',
+    room: 'Sala',
+    yourName: 'Tu nombre',
+    pickTeam: 'Elige tu equipo (monito de barro)',
+    auto: 'Automático',
+    enterGame: '+ Entrar al juego',
+    changeRoom: 'Cambiar de sala',
+    connecting: 'Conectando a la sala…',
+    writeName: 'Escribe tu nombre.',
+    kicked: 'El anfitrión te sacó de la sala.',
+    expired: 'La sala expiró.',
+    confirmReset: '¿Reiniciar la partida?',
+    reset: '+ Reiniciar',
+    scanSub: 'Escanea con tu celular o entra a',
+    openBoardSmall: '+ Tablero 60 × 60 cm (Imprimir / Láser)',
+    teamsHeading: 'Equipos de Barro',
+    playersWord: 'jugadores',
+    startBtn: '▶ Empezar Juego',
+    settings: 'Ajustes de la Partida',
+    cfgTeams: 'Equipos (monitos)',
+    cfgRounds: 'Rondas',
+    cfgPerRound: 'Preguntas / ronda',
+    cfgSeconds: 'Segundos (trivia)',
+    cfgBoard: 'Casillas (27 = TBE)',
+    cfgPause: 'Pausa tablero (s)',
+    cfgTeamPrefix: 'Equipo',
+    activeMinigames: 'Microjuegos activos',
+    round: 'Ronda',
+    time: 'Tiempo',
+    voting: 'Votación',
+    nextIn: 'Siguiente en',
+    movePause: 'Pausa para mover monitos',
+    voted: 'Votaron',
+    ready: 'Listos',
+    results: 'Resultados',
+    nextNow: 'Siguiente ya ▸',
+    skipStep: 'Saltar paso ▸',
+    moveHeading: '🧱 ¡A mover los monitos de barro!',
+    moveDesc: 'Avancen o retrocedan en el tablero físico. Si alguien cayó en Evento TBE o necesita dado, úsalos abajo.',
+    roundRanking: 'Ranking de la Ronda',
+    diceNormal: '🎲 Dado (1–6)',
+    diceTapial: '🧱 Dado Tapial (1–3)',
+    diceObra: '🚀 Dado Obra (4–8)',
+    diceLblNormal: 'Dado TBE (1–6)',
+    diceLblTapial: 'Dado Tapial (1–3)',
+    diceLblObra: 'Dado Obra (4–8)',
+    eventBtn: '✦ Ruleta Evento TBE',
+    seeWinner: '🏆 Ver ganador final',
+    nextRound: 'Siguiente ronda ▸',
+    winnerEyebrow: '🏆 GRAN INAUGURACIÓN · EQUIPO GANADOR',
+    winnerDesc: '¡El equipo campeón del estudio!',
+    goldenModels: 'Maquetas de Oro',
+    playAgain: '+ Jugar otra partida',
+    youAreIn: '¡Estás dentro!',
+    waitingHost: 'Esperando a que el anfitrión inicie la partida…',
+    switchTeam: 'Elige tu equipo (monito de barro)',
+    playersTitle: 'Jugadores',
+    answerSent: 'Respuesta enviada. Esperando al resto…',
+    noAnswer: 'Sin respuesta',
+    correct: '¡Correcto!',
+    wrong: 'Nop · +0',
+    yourTeam: 'Tu equipo:',
+    advance: 'Avanza +',
+    retreat: 'Retrocede ',
+    stay: 'Quieto',
+    spaceWord: 'Casilla',
+    nowAtSpace: 'Ahora en la casilla',
+    didNotPlay: 'Tu equipo no jugó esta ronda.',
+    moveOnTable: 'Muevan su monito de barro en la mesa.',
+    yourTeamWon: '¡Ganó tu equipo!',
+    otherTeamWon: 'Ganó otro equipo. ¡Revancha navideña!',
+    boardTitle: 'Tablero TBE',
+    circuit27: '(Circuito 27)',
+    activeStar: '★ Hito activo:',
+    starEarned: '🏆 +1 MAQUETA DE ORO',
+    collageTag: '✂️ MICROJUEGO CREATIVO · COLLAGE EXPRÉS',
+    collageWaitHost: 'Cada jugador está armando su collage arquitectónico en su celular.',
+    collageSent: '✂️ ¡Collage enviado!',
+    collageWaitVote: 'Esperando a que los demás terminen su obra para votar…',
+    voteTitle: '🗳️ ¡Voten por el mejor Collage TBE!',
+    voteDone: '¡Voto registrado! Esperando al resto…',
+    votePrompt: 'Toca el collage más creativo (no puedes votar por el tuyo).',
+    voteHost: 'Cada jugador está votando desde su celular.',
+    workNum: 'Obra #',
+    yours: ' (Tuya)',
+    voteBtn: 'Votar',
+    galleryResults: '🏆 Galería del Taller — Resultados',
+    tapialTag: '🧱 MICROJUEGO DE HABILIDAD · APILA EL TAPIAL',
+    tapialHost: 'Todos están levantando su muro de tierra compactada en tiempo real desde su celular.',
+    tapialDone: '🧱 ¡Muro completado!',
+    layersWord: 'pisos',
+    tapialWait: 'Esperando a que los demás terminen su obra…',
+    tapialTop: '🧱 Mejores Muros de Tapial',
+    tapialEmpty: 'Nadie alcanzó a apilar bloques en esta ronda.',
+  },
+  en: {
+    edition: 'Christmas Edition',
+    boardGame: 'Board Game',
+    homeSub: 'Board Game — 27 projects from tatianabilbao.com · Clay pawns + phones',
+    joinTitle: '+ Join a room',
+    codePh: 'CODE',
+    enterPhone: '+ Join on my phone',
+    hostTitle: '+ Host & Physical Board',
+    createRoom: '+ Create new room',
+    openBoard: '+ Open 60 × 60 cm Spanish Board (Print / Laser)',
+    joinRoom: 'Join match',
+    room: 'Room',
+    yourName: 'Your name',
+    pickTeam: 'Choose your team (clay pawn)',
+    auto: 'Automatic',
+    enterGame: '+ Enter game',
+    changeRoom: 'Change room',
+    connecting: 'Connecting to room…',
+    writeName: 'Enter your name.',
+    kicked: 'The host removed you from the room.',
+    expired: 'This room has expired.',
+    confirmReset: 'Reset the match?',
+    reset: '+ Reset',
+    scanSub: 'Scan with your phone or visit',
+    openBoardSmall: '+ 60 × 60 cm Board (Print / Laser)',
+    teamsHeading: 'Clay Pawn Teams',
+    playersWord: 'players',
+    startBtn: '▶ Start Game',
+    settings: 'Match Settings',
+    cfgTeams: 'Teams (pawns)',
+    cfgRounds: 'Rounds',
+    cfgPerRound: 'Questions / round',
+    cfgSeconds: 'Seconds (trivia)',
+    cfgBoard: 'Spaces (27 = TBE)',
+    cfgPause: 'Board pause (s)',
+    cfgTeamPrefix: 'Team',
+    activeMinigames: 'Active minigames',
+    round: 'Round',
+    time: 'Time',
+    voting: 'Voting',
+    nextIn: 'Next in',
+    movePause: 'Pause to move clay pawns',
+    voted: 'Voted',
+    ready: 'Ready',
+    results: 'Results',
+    nextNow: 'Next now ▸',
+    skipStep: 'Skip step ▸',
+    moveHeading: '🧱 Move your clay pawns!',
+    moveDesc: 'Advance or step back on the physical board. Use the digital dice or TBE event wheel below when needed.',
+    roundRanking: 'Round Ranking',
+    diceNormal: '🎲 Die (1–6)',
+    diceTapial: '🧱 Earth Die (1–3)',
+    diceObra: '🚀 Studio Die (4–8)',
+    diceLblNormal: 'TBE Die (1–6)',
+    diceLblTapial: 'Rammed-Earth Die (1–3)',
+    diceLblObra: 'Studio Die (4–8)',
+    eventBtn: '✦ TBE Event Wheel',
+    seeWinner: '🏆 See final winner',
+    nextRound: 'Next round ▸',
+    winnerEyebrow: '🏆 GRAND OPENING · WINNING TEAM',
+    winnerDesc: 'Studio champions!',
+    goldenModels: 'Golden Models',
+    playAgain: '+ Play another match',
+    youAreIn: 'You are in!',
+    waitingHost: 'Waiting for the host to start the match…',
+    switchTeam: 'Choose your team (clay pawn)',
+    playersTitle: 'Players',
+    answerSent: 'Answer sent. Waiting for everyone else…',
+    noAnswer: 'No answer',
+    correct: 'Correct!',
+    wrong: 'Nope · +0',
+    yourTeam: 'Your team:',
+    advance: 'Advance +',
+    retreat: 'Move back ',
+    stay: 'Stay put',
+    spaceWord: 'Space',
+    nowAtSpace: 'Now on space',
+    didNotPlay: 'Your team did not play this round.',
+    moveOnTable: 'Move your clay pawn on the physical board.',
+    yourTeamWon: 'Your team won!',
+    otherTeamWon: 'Another team won. Holiday rematch!',
+    boardTitle: 'TBE Board',
+    circuit27: '(27-Space Loop)',
+    activeStar: '★ Active Milestone:',
+    starEarned: '🏆 +1 GOLDEN MODEL',
+    collageTag: '✂️ CREATIVE MINIGAME · EXPRESS COLLAGE',
+    collageWaitHost: 'Everyone is building their architectural collage on their phone.',
+    collageSent: '✂️ Collage submitted!',
+    collageWaitVote: 'Waiting for others to finish before voting…',
+    voteTitle: '🗳️ Vote for the best TBE Collage!',
+    voteDone: 'Vote recorded! Waiting for everyone else…',
+    votePrompt: 'Tap the most creative collage (you cannot vote for your own).',
+    voteHost: 'Everyone is voting from their phones.',
+    workNum: 'Work #',
+    yours: ' (Yours)',
+    voteBtn: 'Vote',
+    galleryResults: '🏆 Studio Gallery — Results',
+    tapialTag: '🧱 SKILL MINIGAME · STACK THE RAMMED EARTH',
+    tapialHost: 'Everyone is stacking their rammed-earth wall live on their phone.',
+    tapialDone: '🧱 Wall complete!',
+    layersWord: 'layers',
+    tapialWait: 'Waiting for everyone else to finish…',
+    tapialTop: '🧱 Tallest Rammed-Earth Walls',
+    tapialEmpty: 'Nobody stacked blocks this round.',
+  },
+};
+const L = (k) => (I18N[lang] && I18N[lang][k]) || I18N.es[k] || k;
+const pickLang = (es, en) => (lang === 'en' && en ? en : es);
 
 // Cargar metadatos del tablero arquitectonico TBE (27 casillas)
 fetch('/tablero/board-data.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
@@ -59,8 +275,8 @@ function connect(hello) {
   };
   ws.onclose = (e) => {
     if (closed || e.code === 4000 || e.code === 4001) {
-      if (e.code === 4000) { SS.del('jm:pid:' + ctx.code); toast = 'El anfitrión te sacó de la sala.'; ctx.mode = 'join'; }
-      if (e.code === 4001) { toast = 'La sala expiró.'; ctx.mode = 'home'; }
+      if (e.code === 4000) { SS.del('jm:pid:' + ctx.code); toast = L('kicked'); ctx.mode = 'join'; }
+      if (e.code === 4001) { toast = L('expired'); ctx.mode = 'home'; }
       return render(true);
     }
     connect.t = setTimeout(() => connect(hello), 1500);
@@ -113,7 +329,7 @@ let pickedTeam = 'auto';
 function doJoin(pid) {
   const nameEl = document.getElementById('name');
   const name = pid ? '' : (nameEl ? nameEl.value : draftName).trim();
-  if (!pid && !name) { toast = 'Escribe tu nombre.'; return render(true); }
+  if (!pid && !name) { toast = L('writeName'); return render(true); }
   if (name) { draftName = name; LS.set('jm:name', name); }
   ctx.mode = 'player';
   connect(() => ({ t: 'hello', role: 'player', pid: SS.get('jm:pid:' + ctx.code) || undefined, name, team: pickedTeam }));
@@ -138,7 +354,8 @@ document.addEventListener('click', (e) => {
   else if (a === 'event') { send({ t: 'event' }); }
   else if (a === 'manual') { send({ t: 'manualMove', teamId: el.dataset.team, delta: Number(v) }); }
   else if (a === 'mute') { MG && MG.SFX.toggleMute(); render(true); }
-  else if (['start', 'next', 'reset'].includes(a)) { if (a !== 'reset' || confirm('¿Reiniciar la partida?')) send({ t: a }); }
+  else if (a === 'lang') { lang = lang === 'es' ? 'en' : 'es'; LS.set('jm:lang', lang); render(true); }
+  else if (['start', 'next', 'reset'].includes(a)) { if (a !== 'reset' || confirm(L('confirmReset'))) send({ t: a }); }
   else if (a === 'kick') send({ t: 'kick', pid: v });
   else if (a === 'home') { location.href = '/'; }
 });
@@ -156,27 +373,31 @@ document.addEventListener('change', (e) => {
 
 // ---------- Helpers de vista ----------
 const teamOf = (id) => S.config.teams.find((t) => t.id === id) || { name: '?', color: '#999', emoji: '●' };
-const tileOf = (idx) => (boardData && boardData.tiles[idx]) || { id: idx + 1, name: `Casilla ${idx + 1}`, project: `Casilla ${idx + 1}` };
+const teamName = (t) => pickLang(t.name, t.nameEn);
+const tileOf = (idx) => (boardData && boardData.tiles[idx]) || { id: idx + 1, name: `${L('spaceWord')} ${idx + 1}`, nameEn: `Space ${idx + 1}` };
+const tileName = (tl) => pickLang(tl.name, tl.nameEn);
 const teamEmoji = (t) => (t && t.emoji && t.emoji !== '●' ? t.emoji + ' ' : '');
-const chip = (t, on, act) => `<button class="chip ${on ? 'on' : ''}" ${act || ''}><span class="dot" style="--c:${t.color}"></span>${teamEmoji(t)}${esc(t.name)}</button>`;
-const teamTag = (t) => `<span class="row" style="gap:6px"><span class="dot" style="--c:${t.color}"></span><b>${teamEmoji(t)}${esc(t.name)}</b></span>`;
+const chip = (t, on, act) => `<button class="chip ${on ? 'on' : ''}" ${act || ''}><span class="dot" style="--c:${t.color}"></span>${teamEmoji(t)}${esc(teamName(t))}</button>`;
+const teamTag = (t) => `<span class="row" style="gap:6px"><span class="dot" style="--c:${t.color}"></span><b>${teamEmoji(t)}${esc(teamName(t))}</b></span>`;
 const muteBtn = () => `<button class="ghost small" data-act="mute">${MG && MG.SFX.isMuted() ? '🔇' : '🔊'}</button>`;
+const langBtn = () => `<button class="ghost small" data-act="lang" title="Español / English">${lang === 'es' ? 'ES / EN' : 'EN / ES'}</button>`;
 
 function boardHTML() {
   if (S.loopBoard && boardData && window.TBEBoardSVG) {
     const teamPositions = S.config.teams.map((t) => ({
       id: t.id,
-      name: t.name,
+      name: teamName(t),
       color: t.color,
       emoji: t.emoji || '●',
       tileId: (S.pos[t.id] || 0) + 1,
     }));
     const svg = window.TBEBoardSVG.renderBoardSvg(boardData, {
       mode: 'art',
+      lang,
       artHref: '/tablero/city-drawing-tbe.jpg',
       qrUrl: `${location.origin}/?c=${S.code}`,
       roomCode: S.code,
-      activeStarTileId: (S.starTile ?? 6) + 1,
+      activeStarTileId: (S.starTile ?? 10) + 1,
       teamPositions,
       interactive: false,
     });
@@ -185,14 +406,14 @@ function boardHTML() {
   const n = S.config.board;
   let h = '<div class="board">';
   for (let i = 0; i < n; i++) {
-    const toks = S.config.teams.filter((t) => S.pos[t.id] === i).map((t) => `<span class="tok" style="--c:${t.color}" title="${esc(t.name)}"></span>`).join('');
+    const toks = S.config.teams.filter((t) => S.pos[t.id] === i).map((t) => `<span class="tok" style="--c:${t.color}" title="${esc(teamName(t))}"></span>`).join('');
     h += `<div class="cell ${i === n - 1 ? 'end' : ''}">${i === 0 ? 'S' : i === n - 1 ? '🏁' : i + 1}${toks}</div>`;
   }
   return h + '</div>';
 }
 
 function standingsHTML(withManualControls) {
-  const starTileInfo = S.loopBoard ? tileOf(S.starTile ?? 6) : null;
+  const starTileInfo = S.loopBoard ? tileOf(S.starTile ?? 10) : null;
   const rows = S.config.teams.map((t) => {
     const idx = S.pos[t.id] || 0;
     const tl = S.loopBoard ? tileOf(idx) : null;
@@ -203,16 +424,16 @@ function standingsHTML(withManualControls) {
           <button class="ghost small" data-act="manual" data-team="${t.id}" data-v="1">+1</button>
         </span>`
       : '';
-    return `<div class="row between" style="width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:#fff">
-      <span class="row" style="gap:6px"><span class="dot" style="--c:${t.color}"></span><b>${esc(t.name)}</b> <span class="muted">#${String(idx + 1).padStart(2, '0')}${tl ? ' · ' + esc(tl.name) : ''}</span></span>
+    return `<div class="row between" style="width:100%;padding:6px 8px;border:1px solid var(--line);background:#fff">
+      <span class="row" style="gap:6px"><span class="dot" style="--c:${t.color}"></span><b>${esc(teamName(t))}</b> <span class="muted">#${String(idx + 1).padStart(2, '0')}${tl ? ' · ' + esc(tileName(tl)) : ''}</span></span>
       <span class="row" style="gap:8px">${S.loopBoard ? `<span class="star-pill">🏆 ${st}</span>` : ''}${ctrl}</span>
     </div>`;
   }).join('');
 
   return `<div class="card">
     <div class="row between">
-      <h3>Tablero TBE ${S.loopBoard ? '(Circuito 27)' : ''}</h3>
-      ${starTileInfo ? `<span class="star-pill">★ Hito activo: #${String(starTileInfo.id).padStart(2, '0')} ${esc(starTileInfo.name)}</span>` : ''}
+      <h3>${L('boardTitle')} ${S.loopBoard ? L('circuit27') : ''}</h3>
+      ${starTileInfo ? `<span class="star-pill">${L('activeStar')} #${String(starTileInfo.id).padStart(2, '0')} ${esc(tileName(starTileInfo))}</span>` : ''}
     </div>
     ${boardHTML()}
     <div style="display:flex;flex-direction:column;gap:6px">${rows}</div>
@@ -222,28 +443,30 @@ function standingsHTML(withManualControls) {
 function teamsListHTML(withKick) {
   return `<div class="grid2">${S.config.teams.map((t) => {
     const ps = S.players.filter((p) => p.team === t.id);
-    return `<div class="team-box"><h3><span class="dot" style="--c:${t.color}"></span>${teamEmoji(t)}${esc(t.name)} <span class="muted">${ps.length}</span></h3><div class="names">${ps.map((p) => `<span class="name ${p.connected ? '' : 'off'}">${esc(p.name)}${withKick ? ` <a data-act="kick" data-v="${p.id}" style="cursor:pointer">✕</a>` : ''}</span>`).join('') || '<span class="muted">—</span>'}</div></div>`;
+    return `<div class="team-box"><h3><span class="dot" style="--c:${t.color}"></span>${teamEmoji(t)}${esc(teamName(t))} <span class="muted">${ps.length}</span></h3><div class="names">${ps.map((p) => `<span class="name ${p.connected ? '' : 'off'}">${esc(p.name)}${withKick ? ` <a data-act="kick" data-v="${p.id}" style="cursor:pointer">✕</a>` : ''}</span>`).join('') || '<span class="muted">—</span>'}</div></div>`;
   }).join('')}</div>`;
 }
 
 const timerHTML = () => {
-  const lbl = S.phase === 'question' ? 'Tiempo' : S.phase === 'vote' ? 'Votación' : S.phase === 'reveal' ? 'Siguiente en' : 'Pausa para mover monitos';
+  const lbl = S.phase === 'question' ? L('time') : S.phase === 'vote' ? L('voting') : S.phase === 'reveal' ? L('nextIn') : L('movePause');
   return `<div class="row between"><span class="muted">${lbl}</span><span class="timer" data-timer></span></div><div class="bar"><i data-bar></i></div>`;
 };
 
 const header = () => {
   const ty = S.types[S.roundType] || {};
-  return `<div class="row between"><span class="mono">Sala <b>${S.code}</b></span><span class="row" style="gap:8px"><span class="muted">Ronda ${S.round + 1}/${S.config.rounds}${S.q ? ` · ${ty.emoji || ''} ${esc(ty.label || '')} ${S.qIndex + 1}/${S.qCount}` : ''}</span>${ctx.mode === 'player' ? muteBtn() : ''}</span></div>`;
+  const tyLbl = pickLang(ty.label, ty.labelEn);
+  const controls = ctx.mode === 'player' ? `${langBtn()}${muteBtn()}` : '';
+  return `<div class="row between"><span class="mono">${L('room')} <b>${S.code}</b></span><span class="row" style="gap:8px"><span class="muted">${L('round')} ${S.round + 1}/${S.config.rounds}${S.q ? ` · ${ty.emoji || ''} ${esc(tyLbl || '')} ${S.qIndex + 1}/${S.qCount}` : ''}</span>${controls}</span></div>`;
 };
 
 function diceAndEventBannerHTML() {
   let out = '';
   if (S.lastDice && Date.now() + offset - S.lastDice.at < 45000) {
-    const label = S.lastDice.special === 'tapial' ? 'Dado Tapial (1–3)' : S.lastDice.special === 'obra' ? 'Dado Obra (4–8)' : 'Dado TBE (1–6)';
+    const label = S.lastDice.special === 'tapial' ? L('diceLblTapial') : S.lastDice.special === 'obra' ? L('diceLblObra') : L('diceLblNormal');
     out += `<div class="card dice-banner center"><span class="mono">${label}</span><div style="font-size:2.8rem;font-weight:900;line-height:1">🎲 ${S.lastDice.value}</div></div>`;
   }
   if (S.lastEvent && Date.now() + offset - S.lastEvent.at < 60000) {
-    out += `<div class="card event-banner"><h3>${esc(S.lastEvent.title)}</h3><p>${esc(S.lastEvent.desc)}</p></div>`;
+    out += `<div class="card event-banner"><h3>${esc(pickLang(S.lastEvent.title, S.lastEvent.titleEn))}</h3><p>${esc(pickLang(S.lastEvent.desc, S.lastEvent.descEn))}</p></div>`;
   }
   return out;
 }
@@ -252,23 +475,27 @@ function diceAndEventBannerHTML() {
 function questionHTML(interactive) {
   const q = S.q, reveal = S.phase === 'reveal';
   const my = S.you && S.you.answer;
+  const qPrompt = pickLang(q.prompt, q.promptEn);
+  const qHint = pickLang(q.hint, q.hintEn);
+  const qExplain = pickLang(q.explain, q.explainEn);
+  const qClues = (lang === 'en' && Array.isArray(q.cluesEn)) ? q.cluesEn : q.clues;
+  const qOptions = (lang === 'en' && Array.isArray(q.optionsEn)) ? q.optionsEn : q.options;
 
-  // 1. Collage Expres
   if (q.type === 'collage') {
     if (S.phase === 'question') {
       if (!interactive) {
         return `<div class="card hero">
-          <span class="mono">✂️ MICROJUEGO CREATIVO · COLLAGE EXPRÉS</span>
-          <div class="prompt">${esc(q.prompt)}</div>
-          <p class="muted">${esc(q.hint || 'Cada jugador está armando su collage arquitectónico en su celular.')}</p>
+          <span class="mono">${L('collageTag')}</span>
+          <div class="prompt">${esc(qPrompt)}</div>
+          <p class="muted">${esc(qHint || L('collageWaitHost'))}</p>
         </div>`;
       }
       if (my && my.submitted) {
-        return `<div class="card center hero"><h2>✂️ ¡Collage enviado!</h2><p class="muted">Esperando a que los demás terminen su obra para votar…</p></div>`;
+        return `<div class="card center hero"><h2>${L('collageSent')}</h2><p class="muted">${L('collageWaitVote')}</p></div>`;
       }
       return `<div class="card">
-        <div class="prompt">${esc(q.prompt)}</div>
-        <p class="muted">${esc(q.hint || '')}</p>
+        <div class="prompt">${esc(qPrompt)}</div>
+        <p class="muted">${esc(qHint || '')}</p>
         <div id="collage-mount" style="display:flex;flex-direction:column;gap:8px"></div>
       </div>`;
     }
@@ -277,8 +504,8 @@ function questionHTML(interactive) {
       const myPid = S.you && S.you.id;
       const myVote = S.you && S.you.voted;
       return `<div class="card">
-        <h3>🗳️ ¡Voten por el mejor Collage TBE!</h3>
-        <p class="muted">${interactive ? (myVote ? '¡Voto registrado! Esperando al resto…' : 'Toca el collage más creativo (no puedes votar por el tuyo).') : 'Cada jugador está votando desde su celular.'}</p>
+        <h3>${L('voteTitle')}</h3>
+        <p class="muted">${interactive ? (myVote ? L('voteDone') : L('votePrompt')) : L('voteHost')}</p>
         <div class="gallery-grid">
           ${list.map((c, idx) => {
             const isMine = myPid && c.pid === myPid;
@@ -286,70 +513,67 @@ function questionHTML(interactive) {
             return `<div class="gallery-card ${myVote === c.pid ? 'voted' : ''}">
               <div class="gallery-mini">${MG.renderCollageSvg(c)}</div>
               <div class="row between">
-                <span class="mono">Obra #${idx + 1}${isMine ? ' (Tuya)' : ''}</span>
-                ${canVote ? `<button class="small primary" data-act="vote" data-v="${c.pid}">Votar</button>` : ''}
+                <span class="mono">${L('workNum')}${idx + 1}${isMine ? L('yours') : ''}</span>
+                ${canVote ? `<button class="small primary" data-act="vote" data-v="${c.pid}">${L('voteBtn')}</button>` : ''}
               </div>
             </div>`;
           }).join('')}
         </div>
       </div>`;
     }
-    // Reveal collage winners
     const sorted = (S.gallery || []).slice().sort((a, b) => (b.votes || 0) - (a.votes || 0));
     return `<div class="card">
-      <h3>🏆 Galería del Taller — Resultados</h3>
+      <h3>${L('galleryResults')}</h3>
       <div class="gallery-grid">
         ${sorted.map((c, i) => {
           const tm = teamOf(c.team);
           return `<div class="gallery-card ${i === 0 ? 'winner' : ''}">
             <div class="gallery-mini">${MG.renderCollageSvg(c)}</div>
             <div><b>${i === 0 ? '🥇 ' : ''}${esc(c.author)}</b></div>
-            <div class="row between"><span class="muted">${esc(tm.name)}</span><span class="star-pill">❤️ ${c.votes || 0} · +${c.pts || 0}</span></div>
+            <div class="row between"><span class="muted">${esc(teamName(tm))}</span><span class="star-pill">❤️ ${c.votes || 0} · +${c.pts || 0}</span></div>
           </div>`;
         }).join('')}
       </div>
     </div>`;
   }
 
-  // 2. Apila el Tapial
   if (q.type === 'tapial') {
     if (S.phase === 'question') {
       if (!interactive) {
         return `<div class="card hero">
-          <span class="mono">🧱 MICROJUEGO DE HABILIDAD · APILA EL TAPIAL</span>
-          <div class="prompt">${esc(q.prompt)}</div>
-          <p class="muted">Todos están levantando su muro de tierra compactada en tiempo real desde su celular.</p>
+          <span class="mono">${L('tapialTag')}</span>
+          <div class="prompt">${esc(qPrompt)}</div>
+          <p class="muted">${L('tapialHost')}</p>
         </div>`;
       }
       if (my) {
         return `<div class="card center hero">
-          <h2>🧱 ¡Muro completado!</h2>
-          <div class="verdict good">${my.layers || 0} pisos · ${my.pts || 0} pts</div>
-          <p class="muted">Esperando a que los demás terminen su obra…</p>
+          <h2>${L('tapialDone')}</h2>
+          <div class="verdict good">${my.layers || 0} ${L('layersWord')} · ${my.pts || 0} pts</div>
+          <p class="muted">${L('tapialWait')}</p>
         </div>`;
       }
       return `<div class="card">
-        <div class="prompt">${esc(q.prompt)}</div>
+        <div class="prompt">${esc(qPrompt)}</div>
         <div id="tapial-mount"></div>
       </div>`;
     }
     const board = S.tapialBoard || [];
     return `<div class="card">
-      <h3>🧱 Mejores Muros de Tapial</h3>
+      <h3>${L('tapialTop')}</h3>
       ${board.length ? board.slice(0, 8).map((b, i) => {
         const tm = teamOf(b.team);
         return `<div class="rank">
           <div class="pos">${i + 1}</div>
-          <div class="who"><b>${esc(b.name)}</b> <small>${esc(tm.name)} · ${b.layers} pisos</small></div>
+          <div class="who"><b>${esc(b.name)}</b> <small>${esc(teamName(tm))} · ${b.layers} ${L('layersWord')}</small></div>
           <div class="star-pill">+${b.pts} pts</div>
         </div>`;
-      }).join('') : '<p class="muted">Nadie alcanzó a apilar bloques en esta ronda.</p>'}
+      }).join('') : `<p class="muted">${L('tapialEmpty')}</p>`}
     </div>`;
   }
 
-  // 3. Trivia / Adivina / VF
-  const clues = q.clues ? `<div class="clues">${q.clues.map((c, i) => `<div class="clue ${reveal ? '' : 'hidden'}" data-clue="${i}">${esc(c)}</div>`).join('')}</div>` : '';
-  const opts = (q.options || []).map((o, i) => {
+  const clues = qClues ? `<div class="clues">${qClues.map((c, i) => `<div class="clue ${reveal ? '' : 'hidden'}" data-clue="${i}">${esc(c)}</div>`).join('')}</div>` : '';
+  const opts = (qOptions || []).map((o, i) => {
     let cls = 'opt';
     if (reveal) cls += i === q.answer ? ' right' : my && my.choice === i ? ' wrong' : ' dim';
     else if (my && my.choice === i) cls += ' chosen';
@@ -357,10 +581,10 @@ function questionHTML(interactive) {
     return `<button class="${cls}" ${attr} ${interactive && (my || reveal) ? 'disabled' : ''}>${esc(o)}</button>`;
   }).join('');
   return `<div class="card">
-    ${q.image ? `<div class="big-emoji">${/^https?:|^\//.test(q.image) ? `<img src="${esc(q.image)}" alt="" style="max-width:100%;max-height:220px;border-radius:8px">` : esc(q.image)}</div>` : ''}
-    <div class="prompt">${esc(q.prompt)}</div>${clues}
-    <div class="opts ${(q.options || []).length === 2 ? 'two' : ''}">${opts}</div>
-    ${reveal && q.explain ? `<p class="muted">💡 ${esc(q.explain)}</p>` : ''}
+    ${q.image ? `<div class="big-emoji">${/^https?:|^\//.test(q.image) ? `<img src="${esc(q.image)}" alt="" style="max-width:100%;max-height:220px">` : esc(q.image)}</div>` : ''}
+    <div class="prompt">${esc(qPrompt)}</div>${clues}
+    <div class="opts ${(qOptions || []).length === 2 ? 'two' : ''}">${opts}</div>
+    ${reveal && qExplain ? `<p class="muted">💡 ${esc(qExplain)}</p>` : ''}
   </div>`;
 }
 
@@ -370,11 +594,12 @@ function rankingHTML(mineTeam) {
     const t = teamOf(x.teamId);
     const mv = x.delta !== undefined ? x.delta : x.to - x.from;
     const tl = S.loopBoard ? tileOf(x.to) : null;
+    const txt = pickLang(x.text, x.textEn);
     return `<div class="rank ${x.teamId === mineTeam ? 'mine' : ''}">
       <div class="pos">${x.rank + 1}</div>
       <div class="who">
-        ${teamTag(t)} ${x.earnedStar ? '<span class="star-pill">🏆 +1 MAQUETA DE ORO</span>' : ''}
-        <small>${x.score} pts · ${esc(x.text)}${tl ? ` → #${String(tl.id).padStart(2, '0')} ${esc(tl.name)}` : ''}</small>
+        ${teamTag(t)} ${x.earnedStar ? `<span class="star-pill">${L('starEarned')}</span>` : ''}
+        <small>${x.score} pts · ${esc(txt)}${tl ? ` → #${String(tl.id).padStart(2, '0')} ${esc(tileName(tl))}` : ''}</small>
       </div>
       <div class="move ${mv > 0 ? 'up' : mv < 0 ? 'down' : ''}">${mv > 0 ? '+' + mv : mv}</div>
     </div>`;
@@ -385,83 +610,83 @@ function rankingHTML(mineTeam) {
 function hostLobby() {
   const joinUrl = `${location.origin}/?c=${S.code}`;
   const c = S.config;
-  const typeBoxes = Object.entries(S.types).map(([k, v]) => `<label class="chip"><input type="checkbox" name="types" value="${k}" ${c.types.includes(k) ? 'checked' : ''}> ${v.emoji} ${esc(v.label)}</label>`).join('');
+  const typeBoxes = Object.entries(S.types).map(([k, v]) => `<label class="chip"><input type="checkbox" name="types" value="${k}" ${c.types.includes(k) ? 'checked' : ''}> ${v.emoji} ${esc(pickLang(v.label, v.labelEn))}</label>`).join('');
   const num = (n, label, v, min, max) => `<label class="field">${label}<input type="number" name="${n}" value="${v}" min="${min}" max="${max}" inputmode="numeric"></label>`;
   return `<div class="grid2">
     <div class="card center hero">
-      <span class="mono">Escanea con tu celular o entra a ${esc(location.host)}</span>
+      <span class="mono">${L('scanSub')} ${esc(location.host)}</span>
       <div class="big-code">${S.code}</div>
       <img class="qr" alt="QR" src="${qrData(joinUrl)}">
       <p class="muted" style="word-break:break-all">${esc(joinUrl)}</p>
-      <a class="btn ghost small" href="/tablero/" target="_blank">🗺️ Abrir Tablero Imprimible (60×60 cm / Láser)</a>
+      <a class="btn ghost small" href="/tablero/" target="_blank">${L('openBoardSmall')}</a>
     </div>
     <div class="card">
-      <h2>Equipos de Barro (${S.players.length} jugadores)</h2>
+      <h2>${L('teamsHeading')} (${S.players.length} ${L('playersWord')})</h2>
       ${teamsListHTML(true)}
-      <button class="primary" data-act="start" ${S.players.length ? '' : 'disabled'}>▶ Empezar TBE Party</button>
+      <button class="primary" data-act="start" ${S.players.length ? '' : 'disabled'}>${L('startBtn')}</button>
     </div>
   </div>
   <form id="cfg" class="card" onsubmit="return false">
-    <h3>Ajustes de la Partida</h3>
+    <h3>${L('settings')}</h3>
     <div class="row">
-      ${num('teamCount', 'Equipos (monitos)', c.teams.length, 2, 8)}
-      ${num('rounds', 'Rondas', c.rounds, 1, 20)}
-      ${num('perRound', 'Preguntas por ronda', c.perRound, 1, 6)}
-      ${num('seconds', 'Segundos (trivia)', c.seconds, 5, 60)}
-      ${num('board', 'Casillas (27 = TBE)', c.board, 10, 100)}
-      ${num('moveSeconds', 'Pausa tablero (s)', c.moveSeconds, 10, 300)}
+      ${num('teamCount', L('cfgTeams'), c.teams.length, 2, 8)}
+      ${num('rounds', L('cfgRounds'), c.rounds, 1, 20)}
+      ${num('perRound', L('cfgPerRound'), c.perRound, 1, 6)}
+      ${num('seconds', L('cfgSeconds'), c.seconds, 5, 60)}
+      ${num('board', L('cfgBoard'), c.board, 10, 100)}
+      ${num('moveSeconds', L('cfgPause'), c.moveSeconds, 10, 300)}
     </div>
-    <div class="row">${c.teams.map((t, i) => `<label class="field" style="width:130px"><span><span class="dot" style="--c:${t.color}"></span> Equipo ${i + 1}</span><input type="text" name="tn${i}" value="${esc(t.name)}" maxlength="20"></label>`).join('')}</div>
-    <div><div class="muted" style="margin-bottom:6px">Microjuegos activos</div><div class="chips">${typeBoxes}</div></div>
+    <div class="row">${c.teams.map((t, i) => `<label class="field" style="width:130px"><span><span class="dot" style="--c:${t.color}"></span> ${L('cfgTeamPrefix')} ${i + 1}</span><input type="text" name="tn${i}" value="${esc(t.name)}" maxlength="20"></label>`).join('')}</div>
+    <div><div class="muted" style="margin-bottom:6px">${L('activeMinigames')}</div><div class="chips">${typeBoxes}</div></div>
   </form>`;
 }
 
 function hostView() {
   const p = S.phase;
   const head = `<div class="row between" style="border-bottom:1px solid #e5e5e5;padding-bottom:10px">
-    <div class="wordmark">Tatiana Bilbao ESTUDIO <span class="muted" style="font-style:italic">· Board Game</span></div>
-    <span class="row">${muteBtn()}<button class="ghost small" data-act="reset">+ Reiniciar</button></span>
+    <div class="wordmark">Tatiana Bilbao ESTUDIO <span class="muted" style="font-style:italic">· ${L('boardGame')}</span></div>
+    <span class="row">${langBtn()}${muteBtn()}<button class="ghost small" data-act="reset">${L('reset')}</button></span>
   </div>`;
   if (p === 'lobby') return head + hostLobby();
   let body = '';
   if (p === 'question' || p === 'vote' || p === 'reveal') {
     const total = S.players.filter((x) => x.connected).length;
-    const statusTitle = p === 'vote' ? `Votaron ${S.answered}/${total}` : p === 'question' ? `Listos ${S.answered}/${total}` : 'Resultados';
+    const statusTitle = p === 'vote' ? `${L('voted')} ${S.answered}/${total}` : p === 'question' ? `${L('ready')} ${S.answered}/${total}` : L('results');
     body = `<div class="card">${header()}${timerHTML()}</div>
       <div class="grid2">
         <div>${questionHTML(false)}</div>
         <div class="card">
           <h3>${statusTitle}</h3>
-          <button class="ghost" data-act="next">${p === 'reveal' ? 'Siguiente ya ▸' : 'Saltar paso ▸'}</button>
+          <button class="ghost" data-act="next">${p === 'reveal' ? L('nextNow') : L('skipStep')}</button>
           ${standingsHTML(false)}
         </div>
       </div>`;
   } else if (p === 'roundResult') {
-    body = `<div class="card hero">${header()}<h2>🧱 ¡A mover los monitos de barro!</h2><p class="muted">Avancen o retrocedan en el tablero físico. Si alguien cayó en <b>🟪 Evento TBE</b> o necesita un dado, úsalos abajo.</p></div>
+    body = `<div class="card hero">${header()}<h2>${L('moveHeading')}</h2><p class="muted">${L('moveDesc')}</p></div>
       ${diceAndEventBannerHTML()}
       <div class="grid2">
         <div class="card">
-          <h3>Ranking de la Ronda</h3>
+          <h3>${L('roundRanking')}</h3>
           ${rankingHTML()}
           <div class="row" style="margin-top:8px">
-            <button class="gold small" data-act="dice" data-v="normal">🎲 Dado (1–6)</button>
-            <button class="ghost small" data-act="dice" data-v="tapial">🧱 Dado Tapial (1–3)</button>
-            <button class="ghost small" data-act="dice" data-v="obra">🚀 Dado Obra (4–8)</button>
-            <button class="purple small" data-act="event">🟪 Ruleta Evento TBE</button>
+            <button class="gold small" data-act="dice" data-v="normal">${L('diceNormal')}</button>
+            <button class="ghost small" data-act="dice" data-v="tapial">${L('diceTapial')}</button>
+            <button class="ghost small" data-act="dice" data-v="obra">${L('diceObra')}</button>
+            <button class="purple small" data-act="event">${L('eventBtn')}</button>
           </div>
         </div>
         ${standingsHTML(true)}
       </div>
-      <div class="card">${timerHTML()}<button class="primary" data-act="next">${S.finishing ? '🏆 Ver ganador final' : 'Siguiente ronda ▸'}</button></div>`;
+      <div class="card">${timerHTML()}<button class="primary" data-act="next">${S.finishing ? L('seeWinner') : L('nextRound')}</button></div>`;
   } else if (p === 'finished') {
     const w = teamOf(S.winner);
     body = `<div class="card center hero">
-      <span class="mono">🏆 GRAN INAUGURACIÓN · GANADOR TBE PARTY</span>
-      <h1><span class="dot" style="--c:${w.color};width:18px;height:18px;margin-right:8px"></span>${esc(w.name)}</h1>
-      <p>¡El equipo campeón del estudio! (${(S.stars && S.stars[w.id]) || 0} Maquetas de Oro)</p>
+      <span class="mono">${L('winnerEyebrow')}</span>
+      <h1><span class="dot" style="--c:${w.color};width:18px;height:18px;margin-right:8px"></span>${esc(teamName(w))}</h1>
+      <p>${L('winnerDesc')} (${(S.stars && S.stars[w.id]) || 0} ${L('goldenModels')})</p>
     </div>
     ${standingsHTML(false)}
-    <button class="primary" data-act="reset">Jugar otra partida</button>`;
+    <button class="primary" data-act="reset">${L('playAgain')}</button>`;
   }
   return head + body;
 }
@@ -469,22 +694,22 @@ function hostView() {
 // ---------- Pantallas Jugador (Celular) ----------
 function playerView() {
   const me = S.you, t = teamOf(me.team), p = S.phase;
-  const top = `<div class="row between"><span class="mono">Sala <b>${S.code}</b></span><span class="row">${teamTag(t)} <span class="muted">· ${esc(me.name)}</span>${muteBtn()}</span></div>`;
+  const top = `<div class="row between"><span class="mono">${L('room')} <b>${S.code}</b></span><span class="row">${teamTag(t)} <span class="muted">· ${esc(me.name)}</span>${langBtn()}${muteBtn()}</span></div>`;
   if (p === 'lobby') {
-    return top + `<div class="card center hero"><h2>¡Estás dentro!</h2><p class="muted">Esperando a que el anfitrión inicie la partida…</p></div>
-      <div class="card"><h3>Elige tu equipo (monito de barro)</h3><div class="chips">${S.config.teams.map((x) => chip(x, x.id === me.team, `data-act="pickteam" data-v="${x.id}"`)).join('')}</div></div>
-      <div class="card"><h3>Jugadores (${S.players.length})</h3>${teamsListHTML(false)}</div>`;
+    return top + `<div class="card center hero"><h2>${L('youAreIn')}</h2><p class="muted">${L('waitingHost')}</p></div>
+      <div class="card"><h3>${L('switchTeam')}</h3><div class="chips">${S.config.teams.map((x) => chip(x, x.id === me.team, `data-act="pickteam" data-v="${x.id}"`)).join('')}</div></div>
+      <div class="card"><h3>${L('playersTitle')} (${S.players.length})</h3>${teamsListHTML(false)}</div>`;
   }
   if (p === 'question' || p === 'vote') {
     const waitNote = p === 'question' && me.answer && !['collage', 'tapial'].includes(S.q.type)
-      ? '<p class="muted center">Respuesta enviada. Esperando al resto…</p>' : '';
+      ? `<p class="muted center">${L('answerSent')}</p>` : '';
     return header() + `<div class="card">${timerHTML()}</div>` + questionHTML(true) + waitNote;
   }
   if (p === 'reveal') {
     let banner = '';
     if (S.q && !['collage', 'tapial'].includes(S.q.type)) {
       const a = me.answer, ok = a && a.choice === S.q.answer;
-      banner = `<div class="card center">${!a ? '<div class="verdict bad">Sin respuesta</div>' : ok ? `<div class="verdict good">¡Correcto! +${a.pts ?? 0}</div>` : '<div class="verdict bad">Nop · +0</div>'}</div>`;
+      banner = `<div class="card center">${!a ? `<div class="verdict bad">${L('noAnswer')}</div>` : ok ? `<div class="verdict good">${L('correct')} +${a.pts ?? 0}</div>` : `<div class="verdict bad">${L('wrong')}</div>`}</div>`;
     }
     return header() + banner + questionHTML(true);
   }
@@ -494,51 +719,51 @@ function playerView() {
     const tl = mine && S.loopBoard ? tileOf(mine.to) : null;
     const big = mine
       ? `<div class="card center hero">
-          <p class="muted">Tu equipo: ${teamTag(t)}</p>
-          <div class="move ${mv > 0 ? 'up' : mv < 0 ? 'down' : ''}">${mv > 0 ? 'Avanza +' + mv : mv < 0 ? 'Retrocede ' + mv : 'Quieto'}</div>
-          <p>${esc(mine.text)}</p>
-          ${tl ? `<span class="star-pill">📍 Casilla #${String(tl.id).padStart(2, '0')} · ${esc(tl.name)}</span>` : `<p class="muted">Ahora en la casilla ${mine.to + 1}</p>`}
+          <p class="muted">${L('yourTeam')} ${teamTag(t)}</p>
+          <div class="move ${mv > 0 ? 'up' : mv < 0 ? 'down' : ''}">${mv > 0 ? L('advance') + mv : mv < 0 ? L('retreat') + Math.abs(mv) : L('stay')}</div>
+          <p>${esc(pickLang(mine.text, mine.textEn))}</p>
+          ${tl ? `<span class="star-pill">📍 ${L('spaceWord')} #${String(tl.id).padStart(2, '0')} · ${esc(tileName(tl))}</span>` : `<p class="muted">${L('nowAtSpace')} ${mine.to + 1}</p>`}
         </div>`
-      : `<div class="card center"><p>Tu equipo no jugó esta ronda.</p></div>`;
-    return header() + diceAndEventBannerHTML() + big + `<div class="card"><h3>Ranking de la ronda</h3>${rankingHTML(me.team)}</div>` + standingsHTML(false) + `<div class="card">${timerHTML()}<p class="muted center">Muevan su monito de barro en la mesa.</p></div>`;
+      : `<div class="card center"><p>${L('didNotPlay')}</p></div>`;
+    return header() + diceAndEventBannerHTML() + big + `<div class="card"><h3>${L('roundRanking')}</h3>${rankingHTML(me.team)}</div>` + standingsHTML(false) + `<div class="card">${timerHTML()}<p class="muted center">${L('moveOnTable')}</p></div>`;
   }
   if (p === 'finished') {
     const w = teamOf(S.winner);
-    return top + `<div class="card center hero"><h1>🏆 ${esc(w.name)}</h1><p>${w.name === t.name ? '¡Ganó tu equipo!' : 'Ganó otro equipo. ¡Revancha navideña!'}</p></div>` + standingsHTML(false);
+    return top + `<div class="card center hero"><h1><span class="dot" style="--c:${w.color};width:18px;height:18px;margin-right:8px"></span>${esc(teamName(w))}</h1><p>${w.id === t.id ? L('yourTeamWon') : L('otherTeamWon')}</p></div>` + standingsHTML(false);
   }
   return '';
 }
 
 function homeView() {
-  return `<div class="card hero" style="margin-top:3vh">
+  return `<div class="card hero" style="margin-top:2vh">
       <div class="row between" style="align-items:flex-start">
         <div class="wordmark">Tatiana<br>Bilbao<br>ESTUDIO</div>
-        <span class="mono">Christmas Edition</span>
+        <span class="row">${langBtn()}</span>
       </div>
-      <p class="muted" style="font-style:italic">Board Game — 27 proyectos de tatianabilbao.com · Monitos de barro + celulares</p>
-      <img class="thumb-preview" src="/tablero/city-drawing-tbe.jpg" alt="Tatiana Bilbao Estudio City Drawing" onerror="this.style.display='none'">
+      <p class="muted" style="font-style:italic">${L('homeSub')}</p>
+      <img class="thumb-preview" src="/tablero/city-drawing-tbe.jpg" alt="Tatiana Bilbao Estudio" onerror="this.style.display='none'">
     </div>
     <div class="card">
-      <div class="mono">+ Unirme a una sala</div>
-      <input id="code" class="code" type="text" maxlength="4" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters" value="${esc(qs.get('c') || '')}">
-      <button class="primary" data-act="open">+ Entrar con mi celular</button>
+      <div class="mono">${L('joinTitle')}</div>
+      <input id="code" class="code" type="text" maxlength="4" placeholder="${L('codePh')}" autocomplete="off" autocapitalize="characters" value="${esc(qs.get('c') || '')}">
+      <button class="primary" data-act="open">${L('enterPhone')}</button>
     </div>
     <div class="card">
-      <div class="mono">+ Anfitrión y Tablero Físico</div>
-      <button data-act="create">+ Crear sala nueva</button>
-      <a class="btn ghost" href="/tablero/">+ Abrir Tablero 60 × 60 cm (Imprimir / Corte Láser)</a>
+      <div class="mono">${L('hostTitle')}</div>
+      <button data-act="create">${L('createRoom')}</button>
+      <a class="btn ghost" href="/tablero/">${L('openBoard')}</a>
     </div>`;
 }
 
 function joinView() {
   const teams = ctx.info.teams;
-  return `<div class="card center hero"><span class="mono">Unirse a partida</span><h2>Sala ${ctx.code}</h2></div>
+  return `<div class="card hero"><div class="row between"><span class="mono">${L('joinRoom')}</span>${langBtn()}</div><h2>${L('room')} ${ctx.code}</h2></div>
     <div class="card">
-      <label class="field">Tu nombre<input id="name" type="text" maxlength="16" value="${esc(draftName)}" autocomplete="nickname"></label>
-      <div><div class="muted" style="margin-bottom:6px">Elige tu equipo (monito de barro)</div><div class="chips">${chip({ name: 'Automático', color: '#bbb' }, pickedTeam === 'auto', 'data-act="pickteam" data-v="auto"')}${teams.map((t) => chip(t, pickedTeam === t.id, `data-act="pickteam" data-v="${t.id}"`)).join('')}</div></div>
-      <button class="primary" data-act="join">Entrar al juego</button>
+      <label class="field">${L('yourName')}<input id="name" type="text" maxlength="16" value="${esc(draftName)}" autocomplete="nickname"></label>
+      <div><div class="muted" style="margin-bottom:6px">${L('pickTeam')}</div><div class="chips">${chip({ name: L('auto'), nameEn: 'Automatic', color: '#bbb' }, pickedTeam === 'auto', 'data-act="pickteam" data-v="auto"')}${teams.map((t) => chip(t, pickedTeam === t.id, `data-act="pickteam" data-v="${t.id}"`)).join('')}</div></div>
+      <button class="primary" data-act="join">${L('enterGame')}</button>
     </div>
-    <button class="ghost" data-act="home">Cambiar de sala</button>`;
+    <button class="ghost" data-act="home">${L('changeRoom')}</button>`;
 }
 
 function qrData(text) {
@@ -548,9 +773,8 @@ function qrData(text) {
 
 // ---------- Render & Montaje de Microjuegos Interactivos ----------
 function render(force) {
-  // Evitar destruir el editor de Collage o el canvas de Tapial mientras el jugador está jugando
   const widgetKey = S && ctx.mode === 'player' && S.phase === 'question' && S.q && ['collage', 'tapial'].includes(S.q.type) && !(S.you && S.you.answer)
-    ? `${S.code}|${S.round}|${S.qIndex}|${S.q.id}`
+    ? `${S.code}|${S.round}|${S.qIndex}|${S.q.id}|${lang}`
     : '';
 
   if (!force && widgetKey && widgetKey === activeWidget.key) {
@@ -562,17 +786,16 @@ function render(force) {
   $app.className = ctx.mode === 'host' ? 'host' : '';
   if (ctx.mode === 'home') html = homeView();
   else if (ctx.mode === 'join') html = joinView();
-  else if (!S || S.code !== ctx.code) html = '<div class="card center"><p>Conectando a la sala…</p></div>';
+  else if (!S || S.code !== ctx.code) html = `<div class="card center"><p>${L('connecting')}</p></div>`;
   else html = ctx.mode === 'host' ? hostView() : playerView();
   if (toast) html = `<div class="toast">${esc(toast)}</div>` + html;
 
-  const key = [ctx.mode, S && S.phase, S && S.round, S && S.qIndex, toast].join('|');
+  const key = [ctx.mode, S && S.phase, S && S.round, S && S.qIndex, toast, lang].join('|');
   const ae = document.activeElement;
   if (!force && ae && ae.tagName === 'INPUT' && $app.contains(ae) && key === lastKey) return;
   lastKey = key;
   $app.innerHTML = html;
 
-  // Montar microjuego interactivo si aplica
   activeWidget = { key: '', autoFinish: null };
   if (widgetKey && MG) {
     if (S.q.type === 'collage') {
@@ -581,6 +804,7 @@ function render(force) {
         activeWidget.key = widgetKey;
         const getCollage = MG.mountCollageEditor(mount, {
           initialPalette: S.q.palette,
+          lang,
           onSubmit: (data) => {
             activeWidget.key = '';
             send({ t: 'collageSubmit', bg: data.bg, items: data.items });
@@ -598,6 +822,7 @@ function render(force) {
         activeWidget.key = widgetKey;
         activeWidget.autoFinish = MG.mountTapialGame(mount, {
           theme: S.q.theme,
+          lang,
           onProgress: ({ pts, layers }) => {
             send({ t: 'tapialProgress', pts, layers });
           },
@@ -626,7 +851,6 @@ function tick() {
     const bar = document.querySelector('[data-bar]');
     if (bar) bar.style.width = Math.max(0, Math.min(100, (left / Math.max(1, S.deadline - start)) * 100)) + '%';
 
-    // Auto-enviar collage o puntaje de tapial 900 ms antes de que expire la alarma del servidor
     if (activeWidget.autoFinish && left > 0 && left <= 900) {
       const fn = activeWidget.autoFinish;
       activeWidget.autoFinish = null;

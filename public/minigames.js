@@ -50,54 +50,18 @@
 
   // ---------- Collage Stickers (Crisp TBE architectural + Christmas SVG cutouts) ----------
   const STICKERS = [
-    {
-      k: 'tapial', label: 'Tapial',
-      svg: `<g><rect x="-36" y="-22" width="72" height="44" rx="2" fill="#C86D51" stroke="#1E1D1B" stroke-width="2"/><line x1="-36" y1="-10" x2="36" y2="-10" stroke="#9A452B" stroke-width="3"/><line x1="-36" y1="2" x2="36" y2="2" stroke="#E09474" stroke-width="4"/><line x1="-36" y1="12" x2="36" y2="12" stroke="#9A452B" stroke-width="2.5"/></g>`
-    },
-    {
-      k: 'concreto', label: 'Concreto',
-      svg: `<g><path d="M-34,24 V-22 H34 V24 H14 V2 A14,14 0 0 0 -14,2 V24 Z" fill="#C7C2B8" stroke="#1E1D1B" stroke-width="2"/><circle cx="-24" cy="-12" r="2" fill="#6F675D"/><circle cx="24" cy="-12" r="2" fill="#6F675D"/></g>`
-    },
-    {
-      k: 'techo', label: 'Vivienda+',
-      svg: `<g><polygon points="-32,22 -32,-4 0,-28 32,-4 32,22" fill="#E8DCC6" stroke="#1E1D1B" stroke-width="2"/><rect x="-10" y="2" width="20" height="20" fill="#4A6B82" stroke="#1E1D1B" stroke-width="1.6"/><line x1="-36" y1="-1" x2="0" y2="-31" stroke="#C85A3A" stroke-width="4"/></g>`
-    },
-    {
-      k: 'palmera', label: 'Botánico',
-      svg: `<g><path d="M-4,30 Q0,4 6,-16" fill="none" stroke="#6B4E37" stroke-width="5" stroke-linecap="round"/><path d="M6,-16 Q-22,-28 -30,-6 Q-12,-14 6,-16 Z" fill="#3E7C59" stroke="#1E1D1B" stroke-width="1.4"/><path d="M6,-16 Q32,-30 34,-4 Q16,-14 6,-16 Z" fill="#2F7D57" stroke="#1E1D1B" stroke-width="1.4"/><path d="M6,-16 Q-6,-36 16,-34 Q10,-22 6,-16 Z" fill="#5E9E75" stroke="#1E1D1B" stroke-width="1.4"/></g>`
-    },
-    {
-      k: 'mar', label: 'Mar Cortés',
-      svg: `<g><path d="M-40,12 Q-26,-6 -12,6 T16,4 T40,10 V24 H-40 Z" fill="#2B6E8C" fill-opacity="0.82" stroke="#1E1D1B" stroke-width="1.8"/><path d="M-32,16 Q-18,6 -4,14 T24,14" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></g>`
-    },
-    {
-      k: 'escala', label: 'Escala H.',
-      svg: `<g><circle cx="0" cy="-20" r="7" fill="#1E1D1B"/><path d="M-8,-10 H8 L10,12 H4 V30 H-4 V12 H-10 Z" fill="#1E1D1B"/></g>`
-    },
-    {
-      k: 'perro', label: 'Perrito',
-      svg: `<g><rect x="-18" y="-4" width="30" height="14" rx="6" fill="#B5653B" stroke="#1E1D1B" stroke-width="1.8"/><circle cx="14" cy="-10" r="8" fill="#B5653B" stroke="#1E1D1B" stroke-width="1.8"/><path d="M18,-14 L22,-4" stroke="#1E1D1B" stroke-width="2.5" stroke-linecap="round"/><line x1="-12" y1="10" x2="-12" y2="22" stroke="#1E1D1B" stroke-width="3"/><line x1="8" y1="10" x2="8" y2="22" stroke="#1E1D1B" stroke-width="3"/><path d="M-18,0 L-26,-8" stroke="#1E1D1B" stroke-width="2.5" stroke-linecap="round"/></g>`
-    },
-    {
-      k: 'pinata', label: 'Piñata',
-      svg: `<g><polygon points="0,-28 7,-10 26,-12 12,2 22,20 4,11 -6,28 -10,9 -28,8 -13,-4 -22,-22 -4,-12" fill="#D6537A" stroke="#1E1D1B" stroke-width="1.8"/><circle cx="0" cy="0" r="9" fill="#F2C94C" stroke="#1E1D1B" stroke-width="1.5"/></g>`
-    },
-    {
-      k: 'arbolnav', label: 'Pino Nav.',
-      svg: `<g><polygon points="0,-30 22,6 -22,6" fill="#2F7D57" stroke="#1E1D1B" stroke-width="1.8"/><polygon points="0,-16 26,18 -26,18" fill="#246344" stroke="#1E1D1B" stroke-width="1.8"/><rect x="-5" y="18" width="10" height="10" fill="#7D4E34"/><circle cx="0" cy="-30" r="5" fill="#F2C94C" stroke="#1E1D1B" stroke-width="1.2"/><circle cx="-7" cy="4" r="3" fill="#D6537A"/><circle cx="8" cy="11" r="3" fill="#F2C94C"/></g>`
-    },
-    {
-      k: 'sol', label: 'Sol / Luna',
-      svg: `<g><circle cx="0" cy="0" r="20" fill="#E9B949" stroke="#1E1D1B" stroke-width="1.8"/><circle cx="6" cy="-5" r="5" fill="#FFF3C4" opacity="0.6"/></g>`
-    },
-    {
-      k: 'nube', label: 'Nube',
-      svg: `<g><path d="M-26,12 H26 A12,12 0 0 0 24,-10 A16,16 0 0 0 -8,-14 A13,13 0 0 0 -26,12 Z" fill="#FFFFFF" stroke="#1E1D1B" stroke-width="1.8"/></g>`
-    },
-    {
-      k: 'cafe', label: 'Café TBE',
-      svg: `<g><rect x="-15" y="-12" width="26" height="28" rx="4" fill="#EFE8DA" stroke="#1E1D1B" stroke-width="2"/><path d="M11,-6 H18 A6,6 0 0 1 18,8 H11" fill="none" stroke="#1E1D1B" stroke-width="2.5"/><path d="M-6,-18 Q-2,-24 -6,-28 M4,-18 Q8,-24 4,-28" fill="none" stroke="#C85A3A" stroke-width="2" stroke-linecap="round"/></g>`
-    }
+    { k: 'tapial', label: 'Tapial', labelEn: 'Rammed Earth', svg: `<g><rect x="-36" y="-22" width="72" height="44" rx="2" fill="#C86D51" stroke="#1E1D1B" stroke-width="2"/><line x1="-36" y1="-10" x2="36" y2="-10" stroke="#9A452B" stroke-width="3"/><line x1="-36" y1="2" x2="36" y2="2" stroke="#E09474" stroke-width="4"/><line x1="-36" y1="12" x2="36" y2="12" stroke="#9A452B" stroke-width="2.5"/></g>` },
+    { k: 'concreto', label: 'Concreto', labelEn: 'Concrete', svg: `<g><path d="M-34,24 V-22 H34 V24 H14 V2 A14,14 0 0 0 -14,2 V24 Z" fill="#C7C2B8" stroke="#1E1D1B" stroke-width="2"/><circle cx="-24" cy="-12" r="2" fill="#6F675D"/><circle cx="24" cy="-12" r="2" fill="#6F675D"/></g>` },
+    { k: 'techo', label: 'Vivienda+', labelEn: 'Housing+', svg: `<g><polygon points="-32,22 -32,-4 0,-28 32,-4 32,22" fill="#E8DCC6" stroke="#1E1D1B" stroke-width="2"/><rect x="-10" y="2" width="20" height="20" fill="#4A6B82" stroke="#1E1D1B" stroke-width="1.6"/><line x1="-36" y1="-1" x2="0" y2="-31" stroke="#C85A3A" stroke-width="4"/></g>` },
+    { k: 'palmera', label: 'Botánico', labelEn: 'Botanical', svg: `<g><path d="M-4,30 Q0,4 6,-16" fill="none" stroke="#6B4E37" stroke-width="5" stroke-linecap="round"/><path d="M6,-16 Q-22,-28 -30,-6 Q-12,-14 6,-16 Z" fill="#3E7C59" stroke="#1E1D1B" stroke-width="1.4"/><path d="M6,-16 Q32,-30 34,-4 Q16,-14 6,-16 Z" fill="#2F7D57" stroke="#1E1D1B" stroke-width="1.4"/><path d="M6,-16 Q-6,-36 16,-34 Q10,-22 6,-16 Z" fill="#5E9E75" stroke="#1E1D1B" stroke-width="1.4"/></g>` },
+    { k: 'mar', label: 'Mar Cortés', labelEn: 'Sea of Cortez', svg: `<g><path d="M-40,12 Q-26,-6 -12,6 T16,4 T40,10 V24 H-40 Z" fill="#2B6E8C" fill-opacity="0.82" stroke="#1E1D1B" stroke-width="1.8"/><path d="M-32,16 Q-18,6 -4,14 T24,14" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></g>` },
+    { k: 'escala', label: 'Escala H.', labelEn: 'Scale Fig.', svg: `<g><circle cx="0" cy="-20" r="7" fill="#1E1D1B"/><path d="M-8,-10 H8 L10,12 H4 V30 H-4 V12 H-10 Z" fill="#1E1D1B"/></g>` },
+    { k: 'perro', label: 'Perrito', labelEn: 'Dog', svg: `<g><rect x="-18" y="-4" width="30" height="14" rx="6" fill="#B5653B" stroke="#1E1D1B" stroke-width="1.8"/><circle cx="14" cy="-10" r="8" fill="#B5653B" stroke="#1E1D1B" stroke-width="1.8"/><path d="M18,-14 L22,-4" stroke="#1E1D1B" stroke-width="2.5" stroke-linecap="round"/><line x1="-12" y1="10" x2="-12" y2="22" stroke="#1E1D1B" stroke-width="3"/><line x1="8" y1="10" x2="8" y2="22" stroke="#1E1D1B" stroke-width="3"/><path d="M-18,0 L-26,-8" stroke="#1E1D1B" stroke-width="2.5" stroke-linecap="round"/></g>` },
+    { k: 'pinata', label: 'Piñata', labelEn: 'Piñata', svg: `<g><polygon points="0,-28 7,-10 26,-12 12,2 22,20 4,11 -6,28 -10,9 -28,8 -13,-4 -22,-22 -4,-12" fill="#D6537A" stroke="#1E1D1B" stroke-width="1.8"/><circle cx="0" cy="0" r="9" fill="#F2C94C" stroke="#1E1D1B" stroke-width="1.5"/></g>` },
+    { k: 'arbolnav', label: 'Pino Nav.', labelEn: 'Xmas Tree', svg: `<g><polygon points="0,-30 22,6 -22,6" fill="#2F7D57" stroke="#1E1D1B" stroke-width="1.8"/><polygon points="0,-16 26,18 -26,18" fill="#246344" stroke="#1E1D1B" stroke-width="1.8"/><rect x="-5" y="18" width="10" height="10" fill="#7D4E34"/><circle cx="0" cy="-30" r="5" fill="#F2C94C" stroke="#1E1D1B" stroke-width="1.2"/><circle cx="-7" cy="4" r="3" fill="#D6537A"/><circle cx="8" cy="11" r="3" fill="#F2C94C"/></g>` },
+    { k: 'sol', label: 'Sol / Luna', labelEn: 'Sun / Moon', svg: `<g><circle cx="0" cy="0" r="20" fill="#E9B949" stroke="#1E1D1B" stroke-width="1.8"/><circle cx="6" cy="-5" r="5" fill="#FFF3C4" opacity="0.6"/></g>` },
+    { k: 'nube', label: 'Nube', labelEn: 'Cloud', svg: `<g><path d="M-26,12 H26 A12,12 0 0 0 24,-10 A16,16 0 0 0 -8,-14 A13,13 0 0 0 -26,12 Z" fill="#FFFFFF" stroke="#1E1D1B" stroke-width="1.8"/></g>` },
+    { k: 'cafe', label: 'Café TBE', labelEn: 'Studio Coffee', svg: `<g><rect x="-15" y="-12" width="26" height="28" rx="4" fill="#EFE8DA" stroke="#1E1D1B" stroke-width="2"/><path d="M11,-6 H18 A6,6 0 0 1 18,8 H11" fill="none" stroke="#1E1D1B" stroke-width="2.5"/><path d="M-6,-18 Q-2,-24 -6,-28 M4,-18 Q8,-24 4,-28" fill="none" stroke="#C85A3A" stroke-width="2" stroke-linecap="round"/></g>` }
   ];
 
   const STICKER_MAP = Object.fromEntries(STICKERS.map((s) => [s.k, s]));
@@ -122,7 +86,8 @@
   }
 
   // Interactive Touch Collage Editor mounted into a container
-  function mountCollageEditor(container, { onSubmit, initialPalette }) {
+  function mountCollageEditor(container, { onSubmit, initialPalette, lang }) {
+    const isEn = lang === 'en';
     const defaultBg = initialPalette === 'mar' ? '#E5EEF4'
       : initialPalette === 'botanico' ? '#E7F0EA'
       : initialPalette === 'tapial' ? '#F6E5DC' : '#F4EFE5';
@@ -155,11 +120,11 @@
         ${STICKERS.map((s) => `
           <button type="button" class="sticker-btn" data-cadd="${s.k}">
             <svg viewBox="-42 -36 84 72" width="38" height="30">${s.svg}</svg>
-            <span>${s.label}</span>
+            <span>${isEn ? (s.labelEn || s.label) : s.label}</span>
           </button>
         `).join('')}
       </div>
-      <button type="button" class="primary" id="c-submit">✂️ Enviar mi Collage</button>
+      <button type="button" class="primary" id="c-submit">${isEn ? '✂️ Submit Collage' : '✂️ Enviar mi Collage'}</button>
     `;
 
     const stage = container.querySelector('#c-stage');
@@ -257,7 +222,8 @@
   }
 
   // ---------- Apila el Tapial (60fps Canvas Stacking Minigame) ----------
-  function mountTapialGame(container, { theme, onProgress, onFinish }) {
+  function mountTapialGame(container, { theme, lang, onProgress, onFinish }) {
+    const isEn = lang === 'en';
     const palettes = {
       ajijic: ['#C86D51', '#B85A3F', '#D98B6C', '#A64D35', '#DF9E82'],
       housing: ['#4A6B82', '#C9963B', '#C86D51', '#3E7C59', '#8A7B6A'],
@@ -268,12 +234,12 @@
     container.innerHTML = `
       <div class="tapial-wrap">
         <div class="row between" style="width:100%;max-width:340px">
-          <span class="mono">PISOS: <b id="tap-layers">0</b></span>
-          <span class="mono">PUNTOS: <b id="tap-pts">0</b></span>
+          <span class="mono">${isEn ? 'LAYERS' : 'PISOS'}: <b id="tap-layers">0</b></span>
+          <span class="mono">${isEn ? 'POINTS' : 'PUNTOS'}: <b id="tap-pts">0</b></span>
         </div>
         <canvas class="tapial-canvas" id="tap-canvas" width="300" height="400"></canvas>
-        <p class="muted center" id="tap-msg">Toca el lienzo o el botón para soltar cada bloque de tapial.</p>
-        <button type="button" class="primary" id="tap-drop" style="width:100%;max-width:340px">🧱 SOLTAR BLOQUE</button>
+        <p class="muted center" id="tap-msg">${isEn ? 'Tap the canvas or button to drop each rammed-earth block.' : 'Toca el lienzo o el botón para soltar cada bloque de tapial.'}</p>
+        <button type="button" class="primary" id="tap-drop" style="width:100%;max-width:340px">${isEn ? '🧱 DROP BLOCK' : '🧱 SOLTAR BLOQUE'}</button>
       </div>
     `;
 
@@ -311,7 +277,9 @@
 
       if (overlap <= 4) {
         SFX.bad();
-        return finishGame(`¡Se derrumbó el muro! Lograste ${stack.length - 1} pisos (${pts} pts).`);
+        return finishGame(isEn
+          ? `Wall collapsed! You reached ${stack.length - 1} layers (${pts} pts).`
+          : `¡Se derrumbó el muro! Lograste ${stack.length - 1} pisos (${pts} pts).`);
       }
 
       const perfect = Math.abs(cur.x - top.x) <= 5;
@@ -327,7 +295,9 @@
 
       layersEl.textContent = String(stack.length - 1);
       ptsEl.textContent = String(pts);
-      msgEl.textContent = perfect ? `✨ ¡Alineación perfecta! +${gain} pts` : `¡Bien! +${gain} pts`;
+      msgEl.textContent = perfect
+        ? (isEn ? `✨ Perfect alignment! +${gain} pts` : `✨ ¡Alineación perfecta! +${gain} pts`)
+        : (isEn ? `Nice! +${gain} pts` : `¡Bien! +${gain} pts`);
       if (onProgress) onProgress({ pts, layers: stack.length - 1 });
 
       const nextSpeed = Math.min(6.4, 2.8 + (stack.length - 1) * 0.24);
@@ -336,7 +306,9 @@
 
       if (stack.length >= 22) {
         SFX.good();
-        finishGame(`🏆 ¡Obra terminada! ${stack.length - 1} pisos (${pts} pts).`);
+        finishGame(isEn
+          ? `🏆 Structure complete! ${stack.length - 1} layers (${pts} pts).`
+          : `🏆 ¡Obra terminada! ${stack.length - 1} pisos (${pts} pts).`);
       }
     }
 

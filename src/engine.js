@@ -1,14 +1,14 @@
 // Logica pura del juego (sin dependencias de Cloudflare) para poder probarla con `npm test`.
 
 export const TEAM_PALETTE = [
-  { name: 'Density', color: '#f22100', emoji: '●' },
-  { name: 'Domesticity', color: '#00a600', emoji: '●' },
-  { name: 'Social Landscape', color: '#e0ad00', emoji: '●' },
-  { name: 'Education', color: '#9625a6', emoji: '●' },
-  { name: 'Affordability', color: '#204aff', emoji: '●' },
-  { name: 'Hospitality', color: '#a96800', emoji: '●' },
-  { name: 'Culture', color: '#838383', emoji: '●' },
-  { name: 'Religious', color: '#000000', emoji: '●' },
+  { name: 'Densidad', nameEn: 'Density', color: '#f22100', emoji: '●' },
+  { name: 'Domesticidad', nameEn: 'Domesticity', color: '#00a600', emoji: '●' },
+  { name: 'Paisaje Social', nameEn: 'Social Landscape', color: '#e0ad00', emoji: '●' },
+  { name: 'Educación', nameEn: 'Education', color: '#9625a6', emoji: '●' },
+  { name: 'Vivienda', nameEn: 'Affordability', color: '#204aff', emoji: '●' },
+  { name: 'Hospitalidad', nameEn: 'Hospitality', color: '#a96800', emoji: '●' },
+  { name: 'Cultura', nameEn: 'Culture', color: '#838383', emoji: '●' },
+  { name: 'Religioso', nameEn: 'Religious', color: '#000000', emoji: '●' },
 ];
 
 // 0-indexed positions on the 27-tile TBE board corresponding to iconic Star Landmarks:
@@ -46,9 +46,10 @@ export function clampConfig(input, prev, validTypes) {
     const old = prev.teams[i];
     const pal = TEAM_PALETTE[i % TEAM_PALETTE.length];
     const name = String((given && given.name) || (old && old.name) || pal.name).trim().slice(0, 20) || pal.name;
+    const nameEn = (given && given.nameEn) || (old && old.nameEn) || pal.nameEn || name;
     const color = /^#[0-9a-fA-F]{6}$/.test(given && given.color) ? given.color : (old && old.color) || pal.color;
     const emoji = (given && given.emoji) || (old && old.emoji) || pal.emoji || '●';
-    teams.push({ id: 't' + (i + 1), name, color, emoji });
+    teams.push({ id: 't' + (i + 1), name, nameEn, color, emoji });
   }
   c.teams = teams;
   c.rounds = clamp(input.rounds ?? prev.rounds, LIMITS.rounds, prev.rounds);
@@ -90,12 +91,17 @@ export function pickQuestions(questions, type, n, used, rnd = Math.random) {
   return { picked, used: [...usedSet] };
 }
 
-// Prepara una pregunta para jugarla: vf lleva opciones fijas; collage/tapial no llevan opciones; el resto se baraja.
+// Prepara una pregunta para jugarla: vf lleva opciones fijas; collage/tapial no llevan opciones; el resto se baraja manteniendo ES/EN sincronizado.
 export function prepareQuestion(q, rnd = Math.random) {
-  if (q.type === 'vf') return { ...q, options: ['Verdadero', 'Falso'] };
+  if (q.type === 'vf') return { ...q, options: ['Verdadero', 'Falso'], optionsEn: ['True', 'False'] };
   if (q.type === 'collage' || q.type === 'tapial' || !Array.isArray(q.options)) return { ...q };
   const idx = shuffle(q.options.map((_, i) => i), rnd);
-  return { ...q, options: idx.map((i) => q.options[i]), answer: idx.indexOf(q.answer) };
+  return {
+    ...q,
+    options: idx.map((i) => q.options[i]),
+    ...(Array.isArray(q.optionsEn) ? { optionsEn: idx.map((i) => q.optionsEn[i]) } : {}),
+    answer: idx.indexOf(q.answer),
+  };
 }
 
 export function pickType(config, round) {
@@ -156,11 +162,11 @@ export function rankTeams(entries, moves) {
   });
 }
 
-export function moveText(copy, move, rnd = Math.random) {
+export function moveText(copy, move, rnd = Math.random, unitSingular = 'casilla', unitPlural = 'casillas') {
   const list = move > 0 ? copy.up : move < 0 ? copy.down : copy.stay;
   const tpl = list[Math.floor(rnd() * list.length)] || '';
   const n = Math.abs(move);
-  return tpl.replace('{n}', `${n} casilla${n === 1 ? '' : 's'}`);
+  return tpl.replace('{n}', `${n} ${n === 1 ? unitSingular : unitPlural}`);
 }
 
 export function genCode(rnd = Math.random) {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tatiana Bilbao ESTUDIO — Board Game (60 × 60 cm)</title>
+  <title>Tatiana Bilbao ESTUDIO — Juego de Mesa (60 × 60 cm)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
@@ -28,25 +28,11 @@
       overflow-y: auto;
       max-height: 100vh;
     }
-    .wordmark {
-      font-size: 1.55rem;
-      line-height: 1.12;
-      font-weight: 400;
-    }
+    .wordmark { font-size: 1.55rem; line-height: 1.12; font-weight: 400; }
     .sub { color: #666; font-size: 0.96rem; line-height: 1.38; margin-top: 6px; font-style: italic; }
-    .group {
-      border-top: 1px solid #ececec;
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .label {
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #000;
-    }
+    .group { border-top: 1px solid #ececec; padding-top: 14px; display: flex; flex-direction: column; gap: 9px; }
+    .label { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: #000; }
+    .btn-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .btn-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     button, a.btn-link {
       background: #ffffff;
@@ -64,7 +50,6 @@
     button:hover, a.btn-link:hover { border-color: #000000; }
     button.active { background: #000000; border-color: #000000; color: #ffffff; }
     button.primary { background: #000000; border-color: #000000; color: #ffffff; }
-    button.primary:hover { background: #222222; }
     input[type="text"] {
       width: 100%;
       background: #ffffff;
@@ -76,20 +61,10 @@
       font-size: 0.95rem;
     }
     label.check { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; cursor: pointer; }
-    .tile-card {
-      border: 1px solid #e5e5e5;
-      padding: 12px;
-      font-size: 0.95rem;
-      line-height: 1.4;
-    }
+    .tile-card { border: 1px solid #e5e5e5; padding: 12px; font-size: 0.95rem; line-height: 1.4; }
     .tile-card h3 { margin: 0 0 3px 0; font-size: 1.15rem; font-style: italic; font-weight: 500; }
     .tile-card .meta { font-size: 0.85rem; color: #666; margin-bottom: 6px; }
-    .cat-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px 10px;
-      font-size: 0.95rem;
-    }
+    .cat-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; font-size: 0.95rem; }
     main {
       background: #f7f7f7;
       display: flex;
@@ -124,7 +99,7 @@
   <aside>
     <div>
       <div class="wordmark">Tatiana<br/>Bilbao<br/>ESTUDIO</div>
-      <div class="sub">Board Game · 27 proyectos exactos de tatianabilbao.com · 60 × 60 cm</div>
+      <div class="sub">Juego de Mesa en Español · 27 proyectos de tatianabilbao.com · 60 × 60 cm</div>
     </div>
 
     <div class="group">
@@ -146,14 +121,14 @@
     </div>
 
     <div class="group">
-      <div class="label">Exportar</div>
+      <div class="label">Exportar Tablero Impreso (Español)</div>
       <button id="btn-download" class="primary">+ Descargar SVG (60 × 60 cm)</button>
       <button id="btn-print">+ Imprimir / Guardar PDF</button>
       <a class="btn-link" href="/">← Volver al Juego</a>
     </div>
 
     <div class="group">
-      <div class="label">+ Project Information</div>
+      <div class="label">+ Información del Proyecto</div>
       <div class="tile-card" id="tile-info">
         <h3>Haz clic en cualquier proyecto</h3>
         <div class="meta">27 proyectos · 8 categorías</div>
@@ -211,6 +186,7 @@
       const qrUrl = document.getElementById('qr-url').value.trim() || 'https://tatianabilbao.com';
       const svg = window.TBEBoardSVG.renderBoardSvg(boardData, {
         mode,
+        lang: 'es',
         artHref: './city-drawing-tbe.jpg',
         showModules,
         qrUrl,
@@ -245,7 +221,7 @@
     document.getElementById('btn-download').addEventListener('click', async () => {
       const svgEl = document.querySelector('#board-stage svg');
       if (!svgEl) return;
-      let xml = svgEl.outerHTML;
+      let xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + svgEl.outerHTML;
       if (mode === 'art') {
         try {
           const res = await fetch('./city-drawing-tbe.jpg');
@@ -257,7 +233,7 @@
       const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `tablero-tatianabilbao-${mode}-60x60cm.svg`;
+      a.download = `tablero-tatianabilbao-es-${mode}-60x60cm.svg`;
       a.click();
       URL.revokeObjectURL(a.href);
     });
