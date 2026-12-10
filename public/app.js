@@ -90,6 +90,10 @@ const I18N = {
     nextRound: '+ Siguiente ronda',
     winnerEyebrow: 'Gran Inauguración · Equipo Ganador',
     winnerDesc: 'Campeones de la partida',
+    awardsTitle: 'Premios de la oficina',
+    award_mvp: 'Arquitecto/a estrella',
+    award_humo: 'Premio Humo (el render que nunca cargó)',
+    award_medio: 'Premio Medianía Estructural (ni fu ni fa)',
     goldenModels: 'Maquetas de Oro',
     playAgain: '+ Jugar otra partida',
     youAreIn: 'Estás dentro',
@@ -220,6 +224,10 @@ const I18N = {
     nextRound: '+ Next round',
     winnerEyebrow: 'Grand Opening · Winning Team',
     winnerDesc: 'Match champions',
+    awardsTitle: 'Office awards',
+    award_mvp: 'Starchitect',
+    award_humo: 'Smoke Prize (the render that never loaded)',
+    award_medio: 'Structural Mediocrity Prize (so-so)',
     goldenModels: 'Golden Models',
     playAgain: '+ Play another match',
     youAreIn: 'You are in',
@@ -903,6 +911,7 @@ function hostView() {
       <p class="muted">${L('winnerDesc')} · ${(S.stars && S.stars[w.id]) || 0} ${L('goldenModels')}</p>
       <button class="primary" style="margin-top:8px" data-act="reset">${L('playAgain')}</button>
     </div>
+    ${awardsHTML()}
     ${standingsHTML(false, false)}`;
   }
 
@@ -914,6 +923,15 @@ function hostView() {
 }
 
 // ---------- Player Views (Mobile-First) ----------
+function awardsHTML() {
+  const a = S.awards;
+  if (!a || !a.length) return '';
+  return `<div class="section flush"><span class="kicker">${L('awardsTitle')}</span>${a.map((x) => {
+    const t = teamOf(x.team);
+    return `<div class="row between" style="padding:10px 0;border-bottom:1px solid var(--line,#ddd)"><span><span class="dot" style="--c:${t.color}"></span> <i>${esc(x.name)}</i><br><span class="muted" style="font-size:0.86rem">${L('award_' + x.key)}</span></span><b>${x.pts} pts</b></div>`;
+  }).join('')}</div>`;
+}
+
 function playerView() {
   const me = S.you, t = teamOf(me.team), p = S.phase;
   const idx = S.pos[t.id] || 0;
@@ -982,7 +1000,7 @@ function playerView() {
         <span class="kicker">${L('winnerEyebrow')}</span>
         <h1><span class="dot" style="--c:${w.color};width:15px;height:15px;margin-right:8px"></span><i>${esc(teamName(w))}</i></h1>
         <p class="muted">${w.id === t.id ? L('yourTeamWon') : L('otherTeamWon')}</p>
-      </div>` + standingsHTML(false, true) + bar;
+      </div>` + awardsHTML() + standingsHTML(false, true) + bar;
   }
   return bar;
 }

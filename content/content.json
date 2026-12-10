@@ -55,17 +55,27 @@
       "Avanza {n}. La maqueta quedó de museo.",
       "Mueve tu monito {n}. Obra en tiempo y presupuesto.",
       "{n} hacia adelante. Corte fugado aprobado a la primera.",
-      "+{n}. Se nota el café del estudio."
+      "+{n}. Se nota el café del estudio.",
+      "Avanza {n}. Entregaste antes del viernes y nadie lo puede creer.",
+      "+{n}. El cliente dijo \"me encanta\" sin pedir cambios.",
+      "Mueve tu monito {n}. Alguien guardó el archivo ANTES de que se cerrara.",
+      "Avanza {n}. La maqueta resistió el traslado en Uber."
     ],
     "down": [
       "Retrocede {n}. El cliente pidió otro sótano a última hora.",
       "Para atrás {n}. Se acabó el papel bond del plotter.",
       "Regresa {n}. Faltó la escala humana en el collage.",
-      "Retrocede {n}. El render se trabó al 99%."
+      "Retrocede {n}. El render se trabó al 99%.",
+      "Retrocede {n}. Alguien abrió el modelo sin la última versión.",
+      "Para atrás {n}. La impresora de planos se comió el A0.",
+      "Retrocede {n}. Se perdió la cotización en el hilo de WhatsApp.",
+      "Regresa {n}. Pegaste la maqueta con Resistol y se despegó."
     ],
     "stay": [
       "Te quedas en tu casilla. Estabilidad estructural.",
-      "Sin movimiento. Tu monito de barro descansa en el patio."
+      "Sin movimiento. Tu monito de barro descansa en el patio.",
+      "Sin movimiento. Reunión que pudo ser un correo.",
+      "Te quedas. El monito de barro está en comida."
     ]
   },
   "copyEn": {
@@ -73,26 +83,114 @@
       "Move forward {n}. Museum-worthy model.",
       "Move your clay pawn {n}. Built on time and budget.",
       "{n} ahead. Perspective section approved on first crit.",
-      "+{n}. Clearly powered by studio coffee."
+      "+{n}. Clearly powered by studio coffee.",
+      "Advance {n}. You delivered before Friday and nobody can believe it.",
+      "+{n}. The client said \"love it\" without asking for changes.",
+      "Move {n}. Someone saved the file BEFORE it crashed."
     ],
     "down": [
       "Move back {n}. The client added another basement last minute.",
       "Back {n}. The plotter ran out of bond paper.",
       "Go back {n}. You forgot the scale figure in the collage.",
-      "Move back {n}. The render froze at 99%."
+      "Move back {n}. The render froze at 99%.",
+      "Back {n}. Someone opened the model without the latest version.",
+      "Back {n}. The plotter ate the A0 sheet.",
+      "Back {n}. The quote got lost in the WhatsApp thread."
     ],
     "stay": [
       "Stay put. Structural stability.",
-      "No move. Your clay pawn rests in the courtyard."
+      "No move. Your clay pawn rests in the courtyard.",
+      "No move. A meeting that could have been an email."
     ]
   },
   "events": [
-    { "id": "ev1", "title": "Intercambio de Monitos", "titleEn": "Clay Pawn Swap", "desc": "El equipo en turno puede intercambiar su lugar en el tablero físico con el equipo que elija.", "descEn": "The active team may swap spaces on the physical board with any team they choose.", "delta": 0 },
-    { "id": "ev2", "title": "Aguinaldo TBE", "titleEn": "TBE Christmas Bonus", "desc": "Espíritu navideño: todos los equipos avanzan +1 casilla en el tablero.", "descEn": "Holiday spirit: every team advances +1 space on the board.", "delta": 1, "all": true },
-    { "id": "ev3", "title": "Cambio de Escala", "titleEn": "Scale Shift", "desc": "El equipo en último lugar recibe un empujón de +2 casillas.", "descEn": "The team in last place gets a +2 space boost.", "delta": 2, "target": "last" },
-    { "id": "ev4", "title": "Café de Desvelada", "titleEn": "All-Nighter Coffee", "desc": "El equipo en turno tira un dado extra (1–3) para avanzar de inmediato.", "descEn": "The active team rolls an extra die (1–3) to move immediately.", "delta": 2 },
-    { "id": "ev5", "title": "Atasco en el Plotter", "titleEn": "Plotter Jam", "desc": "El equipo líder retrocede −1 casilla por revisión de planos.", "descEn": "The leading team moves back −1 space for drawing revisions.", "delta": -1, "target": "first" },
-    { "id": "ev6", "title": "Collage Sorpresa", "titleEn": "Surprise Collage", "desc": "El siguiente microjuego vale doble movimiento para el 1.er lugar.", "descEn": "The next minigame awards double movement to 1st place.", "delta": 0 }
+    {
+      "id": "ev1",
+      "title": "Intercambio de Monitos",
+      "titleEn": "Clay Pawn Swap",
+      "desc": "El equipo en turno puede intercambiar su lugar en el tablero físico con el equipo que elija.",
+      "descEn": "The active team may swap spaces on the physical board with any team they choose.",
+      "delta": 0
+    },
+    {
+      "id": "ev2",
+      "title": "Aguinaldo TBE",
+      "titleEn": "TBE Christmas Bonus",
+      "desc": "Espíritu navideño: todos los equipos avanzan +1 casilla en el tablero.",
+      "descEn": "Holiday spirit: every team advances +1 space on the board.",
+      "delta": 1,
+      "all": true
+    },
+    {
+      "id": "ev3",
+      "title": "Cambio de Escala",
+      "titleEn": "Scale Shift",
+      "desc": "El equipo en último lugar recibe un empujón de +2 casillas.",
+      "descEn": "The team in last place gets a +2 space boost.",
+      "delta": 2,
+      "target": "last"
+    },
+    {
+      "id": "ev4",
+      "title": "Café de Desvelada",
+      "titleEn": "All-Nighter Coffee",
+      "desc": "El equipo en turno tira un dado extra (1–3) para avanzar de inmediato.",
+      "descEn": "The active team rolls an extra die (1–3) to move immediately.",
+      "delta": 2
+    },
+    {
+      "id": "ev5",
+      "title": "Atasco en el Plotter",
+      "titleEn": "Plotter Jam",
+      "desc": "El equipo líder retrocede −1 casilla por revisión de planos.",
+      "descEn": "The leading team moves back −1 space for drawing revisions.",
+      "delta": -1,
+      "target": "first"
+    },
+    {
+      "id": "ev6",
+      "title": "Collage Sorpresa",
+      "titleEn": "Surprise Collage",
+      "desc": "El siguiente microjuego vale doble movimiento para el 1.er lugar.",
+      "descEn": "The next minigame awards double movement to 1st place.",
+      "delta": 0
+    },
+    {
+      "id": "ev7",
+      "title": "Cliente Cambia de Opinión",
+      "titleEn": "Client Changes Their Mind",
+      "desc": "El equipo líder retrocede −2 casillas porque el cliente quiere \"algo más minimalista, pero con más cosas\".",
+      "descEn": "The leading team moves back −2 spaces because the client wants \"more minimalist, but with more stuff\".",
+      "delta": -2,
+      "target": "first"
+    },
+    {
+      "id": "ev8",
+      "title": "Pizza en la Oficina",
+      "titleEn": "Office Pizza",
+      "desc": "Llegó la pizza: todos los equipos avanzan +1 casilla por la moral del estudio.",
+      "descEn": "Pizza arrived: every team advances +1 space for studio morale.",
+      "delta": 1,
+      "all": true
+    },
+    {
+      "id": "ev9",
+      "title": "Entrega Milagrosa",
+      "titleEn": "Miracle Delivery",
+      "desc": "El equipo en último lugar entrega a las 11:59 pm y avanza +3 casillas.",
+      "descEn": "The last-place team delivers at 11:59 pm and advances +3 spaces.",
+      "delta": 3,
+      "target": "last"
+    },
+    {
+      "id": "ev10",
+      "title": "Se Cayó el Servidor",
+      "titleEn": "Server Down",
+      "desc": "Nadie guardó: todos los equipos retroceden −1 casilla. Fue culpa de alguien más.",
+      "descEn": "Nobody saved: every team moves back −1 space. It was somebody else's fault.",
+      "delta": -1,
+      "all": true
+    }
   ],
   "questions": [
     {
@@ -100,8 +198,18 @@
       "type": "trivia",
       "prompt": "¿En qué año fundó Tatiana Bilbao su estudio en la Ciudad de México?",
       "promptEn": "In what year did Tatiana Bilbao found her studio in Mexico City?",
-      "options": ["2004", "1998", "2010", "2014"],
-      "optionsEn": ["2004", "1998", "2010", "2014"],
+      "options": [
+        "2004",
+        "1998",
+        "2010",
+        "2014"
+      ],
+      "optionsEn": [
+        "2004",
+        "1998",
+        "2010",
+        "2014"
+      ],
       "answer": 0,
       "explain": "Tatiana Bilbao Estudio nació en la Ciudad de México en 2004.",
       "explainEn": "Tatiana Bilbao Estudio was founded in Mexico City in 2004."
@@ -111,8 +219,18 @@
       "type": "trivia",
       "prompt": "¿Qué material vernacular es el protagonista de Casa Ajijic frente al Lago de Chapala?",
       "promptEn": "What vernacular material defines Ajijic House on the shores of Lake Chapala?",
-      "options": ["Tierra compactada (tapial)", "Acero corten", "Vidrio curvo", "Aluminio anodizado"],
-      "optionsEn": ["Rammed earth (tapial)", "Corten steel", "Curved glass", "Anodized aluminum"],
+      "options": [
+        "Tierra compactada (tapial)",
+        "Acero corten",
+        "Vidrio curvo",
+        "Aluminio anodizado"
+      ],
+      "optionsEn": [
+        "Rammed earth (tapial)",
+        "Corten steel",
+        "Curved glass",
+        "Anodized aluminum"
+      ],
       "answer": 0,
       "explain": "Casa Ajijic usa tierra compactada del propio sitio para maximizar espacio y confort térmico.",
       "explainEn": "Ajijic House uses site-sourced rammed earth to maximize space affordably with thermal comfort."
@@ -122,8 +240,18 @@
       "type": "trivia",
       "prompt": "¿En qué ciudad está el Centro de Investigación Mar de Cortés diseñado por TBE?",
       "promptEn": "In which city is the Sea of Cortez Research Center designed by TBE located?",
-      "options": ["Mazatlán, Sinaloa", "La Paz, BCS", "Puerto Vallarta, Jalisco", "Guaymas, Sonora"],
-      "optionsEn": ["Mazatlan, Sinaloa", "La Paz, BCS", "Puerto Vallarta, Jalisco", "Guaymas, Sonora"],
+      "options": [
+        "Mazatlán, Sinaloa",
+        "La Paz, BCS",
+        "Puerto Vallarta, Jalisco",
+        "Guaymas, Sonora"
+      ],
+      "optionsEn": [
+        "Mazatlan, Sinaloa",
+        "La Paz, BCS",
+        "Puerto Vallarta, Jalisco",
+        "Guaymas, Sonora"
+      ],
       "answer": 0,
       "explain": "Está en el Parque Central de Mazatlán, concebido como una gran ruina viva junto al mar.",
       "explainEn": "Located in Central Park Mazatlan, conceived as a living ruin reclaimed by sea and flora."
@@ -133,8 +261,18 @@
       "type": "trivia",
       "prompt": "¿Qué herramienta analógica distingue el proceso de diseño de Tatiana Bilbao Estudio?",
       "promptEn": "Which analog tool is a signature generator of Tatiana Bilbao Estudio's design process?",
-      "options": ["Collages, maquetas físicas y dibujo a mano", "Realidad virtual exclusivamente", "Impresión 3D de metal", "Solo renders fotorrealistas"],
-      "optionsEn": ["Collages, physical models, and hand drawing", "Virtual reality only", "Metal 3D printing", "Photorealistic renders only"],
+      "options": [
+        "Collages, maquetas físicas y dibujo a mano",
+        "Realidad virtual exclusivamente",
+        "Impresión 3D de metal",
+        "Solo renders fotorrealistas"
+      ],
+      "optionsEn": [
+        "Collages, physical models, and hand drawing",
+        "Virtual reality only",
+        "Metal 3D printing",
+        "Photorealistic renders only"
+      ],
       "answer": 0,
       "explain": "En TBE el collage es generador de proyecto: integra territorio, comunidad y escala humana.",
       "explainEn": "At TBE, collage is a design generator weaving together territory, community, and human scale."
@@ -144,8 +282,18 @@
       "type": "trivia",
       "prompt": "¿Cuál de estos proyectos de 2025 aparece en la categoría Cultura de tatianabilbao.com?",
       "promptEn": "Which 2025 project appears under the Culture category on tatianabilbao.com?",
-      "options": ["Mueble Arquitectónico II: ¿Mesa para cuántos?", "Torre Reforma Norte", "Museo del Desierto", "Pabellón Nube"],
-      "optionsEn": ["Mueble Arquitectónico II: ¿Mesa para cuántos?", "Torre Reforma Norte", "Museo del Desierto", "Cloud Pavilion"],
+      "options": [
+        "Mueble Arquitectónico II: ¿Mesa para cuántos?",
+        "Torre Reforma Norte",
+        "Museo del Desierto",
+        "Pabellón Nube"
+      ],
+      "optionsEn": [
+        "Mueble Arquitectónico II: ¿Mesa para cuántos?",
+        "Torre Reforma Norte",
+        "Museo del Desierto",
+        "Cloud Pavilion"
+      ],
       "answer": 0,
       "explain": "Mueble Arquitectónico II: ¿Mesa para cuántos? (2025, Zapopan) está publicado en Cultura.",
       "explainEn": "Mueble Arquitectónico II: ¿Mesa para cuántos? (2025, Zapopan) is featured in Culture."
@@ -155,8 +303,18 @@
       "type": "trivia",
       "prompt": "¿Qué metáfora natural guía el diseño del edificio Bioinnova en Culiacán?",
       "promptEn": "What natural metaphor guides the design of the Bioinnova building in Culiacan?",
-      "options": ["Un árbol (raíces académicas y ramas corporativas)", "Una concha marina", "Un volcán escalonado", "Un nido de aves"],
-      "optionsEn": ["A tree (academic roots and corporate branches)", "A seashell", "A stepped volcano", "A bird's nest"],
+      "options": [
+        "Un árbol (raíces académicas y ramas corporativas)",
+        "Una concha marina",
+        "Un volcán escalonado",
+        "Un nido de aves"
+      ],
+      "optionsEn": [
+        "A tree (academic roots and corporate branches)",
+        "A seashell",
+        "A stepped volcano",
+        "A bird's nest"
+      ],
       "answer": 0,
       "explain": "Bioinnova separa el programa académico en la base ('raíces') y los espacios empresariales arriba ('ramas').",
       "explainEn": "Bioinnova separates academic space at the base ('roots') from cantilevered business spaces above ('branches')."
@@ -166,8 +324,18 @@
       "type": "trivia",
       "prompt": "¿Qué orden religiosa encargó a TBE el monasterio Kloster Maria Friedenshort en Alemania?",
       "promptEn": "Which religious order commissioned Kloster Maria Friedenshort in Germany from TBE?",
-      "options": ["Monjes cistercienses", "Benedictinos", "Franciscanos", "Jesuitas"],
-      "optionsEn": ["Cistercian monks", "Benedictines", "Franciscans", "Jesuits"],
+      "options": [
+        "Monjes cistercienses",
+        "Benedictinos",
+        "Franciscanos",
+        "Jesuitas"
+      ],
+      "optionsEn": [
+        "Cistercian monks",
+        "Benedictines",
+        "Franciscans",
+        "Jesuits"
+      ],
       "answer": 0,
       "explain": "Es el primer monasterio cisterciense nuevo en Brandeburgo desde la Edad Media.",
       "explainEn": "It is the first new Cistercian monastery built in Brandenburg since the Middle Ages."
@@ -177,13 +345,22 @@
       "type": "trivia",
       "prompt": "¿Cuántas categorías de colores organizan el índice de proyectos en tatianabilbao.com?",
       "promptEn": "How many color-coded categories organize the project index on tatianabilbao.com?",
-      "options": ["8 categorías (Densidad a Vivienda Asequible)", "3 solamente", "12 por año", "5 por continente"],
-      "optionsEn": ["8 categories (Density through Affordability)", "Only 3", "12 by year", "5 by continent"],
+      "options": [
+        "8 categorías (Densidad a Vivienda Asequible)",
+        "3 solamente",
+        "12 por año",
+        "5 por continente"
+      ],
+      "optionsEn": [
+        "8 categories (Density through Affordability)",
+        "Only 3",
+        "12 by year",
+        "5 by continent"
+      ],
       "answer": 0,
       "explain": "tatianabilbao.com usa 8 categorías, cada una con su propio color distintivo.",
       "explainEn": "tatianabilbao.com uses 8 categories, each with its own signature color."
     },
-
     {
       "id": "tbe-a1",
       "type": "adivina",
@@ -199,8 +376,18 @@
         "Architecture dissolves into nature to frame trees and daylight.",
         "Located in Culiacán, Sinaloa."
       ],
-      "options": ["Jardín Botánico de Culiacán", "Parque Ecológico La Huasteca", "Casa Escondida", "Bioinnova"],
-      "optionsEn": ["Botanical Garden (Culiacán)", "Parque Ecologico La Huasteca", "Casa Escondida", "Bioinnova"],
+      "options": [
+        "Jardín Botánico de Culiacán",
+        "Parque Ecológico La Huasteca",
+        "Casa Escondida",
+        "Bioinnova"
+      ],
+      "optionsEn": [
+        "Botanical Garden (Culiacán)",
+        "Parque Ecologico La Huasteca",
+        "Casa Escondida",
+        "Bioinnova"
+      ],
       "answer": 0,
       "explain": "Los pabellones del Jardín Botánico acompañan el recorrido sin competir con la flora.",
       "explainEn": "The Botanical Garden pavilions accompany the landscape without competing with the plants."
@@ -220,8 +407,18 @@
         "Merges marine research, mangroves, and open-air civic space.",
         "Located in Mazatlan, Sinaloa."
       ],
-      "options": ["Centro de Investigación Mar de Cortés", "Casa Sisal", "Solo House", "Campos Elíseos"],
-      "optionsEn": ["Sea of Cortez Research Center", "Casa Sisal", "Solo House", "Campos Eliseos"],
+      "options": [
+        "Centro de Investigación Mar de Cortés",
+        "Casa Sisal",
+        "Solo House",
+        "Campos Elíseos"
+      ],
+      "optionsEn": [
+        "Sea of Cortez Research Center",
+        "Casa Sisal",
+        "Solo House",
+        "Campos Eliseos"
+      ],
       "answer": 0,
       "explain": "Celebra el umbral entre mar, tierra y arquitectura.",
       "explainEn": "Celebrates the threshold between sea, land, and architecture."
@@ -241,8 +438,18 @@
         "Combines rammed earth and reflective glass immersed in forest.",
         "Located in the Sierra Madre foothills in Monterrey."
       ],
-      "options": ["Los Terrenos", "Casa Ajijic", "Casa Metepec", "Tornel 34"],
-      "optionsEn": ["Los Terrenos", "Ajijic House", "Casa Metepec", "Tornel 34"],
+      "options": [
+        "Los Terrenos",
+        "Casa Ajijic",
+        "Casa Metepec",
+        "Tornel 34"
+      ],
+      "optionsEn": [
+        "Los Terrenos",
+        "Ajijic House",
+        "Casa Metepec",
+        "Tornel 34"
+      ],
       "answer": 0,
       "explain": "Los Terrenos fragmenta la domesticidad en volúmenes autónomos en el bosque.",
       "explainEn": "Los Terrenos fragments domestic life into autonomous volumes nestled in the forest."
@@ -262,8 +469,18 @@
         "Includes the Gratitude Open Chapel, whose concrete slabs frame a cross to the sky.",
         "Spans 117 kilometers across the mountains of Jalisco."
       ],
-      "options": ["Ruta del Peregrino", "Kloster Maria Friedenshort", "Parque La Huasteca", "Estoa – UDEM"],
-      "optionsEn": ["Pilgrim’s Route", "Kloster Maria Friedenshort", "Parque La Huasteca", "Estoa – UDEM"],
+      "options": [
+        "Ruta del Peregrino",
+        "Kloster Maria Friedenshort",
+        "Parque La Huasteca",
+        "Estoa – UDEM"
+      ],
+      "optionsEn": [
+        "Pilgrim’s Route",
+        "Kloster Maria Friedenshort",
+        "Parque La Huasteca",
+        "Estoa – UDEM"
+      ],
       "answer": 0,
       "explain": "La Ruta del Peregrino dignifica el trayecto hacia Talpa de Allende.",
       "explainEn": "Pilgrim's Route provides shelters, lookouts, and chapels along the journey to Talpa."
@@ -283,13 +500,22 @@
         "Developed through participatory research and local materials.",
         "Built as prototypes in Chiapas and Acuña, Coahuila."
       ],
-      "options": ["Housing + (Vivienda Social)", "Tornel 34", "Casa Matraca", "Olive West"],
-      "optionsEn": ["Housing +", "Tornel 34", "Casa Matraca", "Olive West"],
+      "options": [
+        "Housing + (Vivienda Social)",
+        "Tornel 34",
+        "Casa Matraca",
+        "Olive West"
+      ],
+      "optionsEn": [
+        "Housing +",
+        "Tornel 34",
+        "Casa Matraca",
+        "Olive West"
+      ],
       "answer": 0,
       "explain": "Housing + replantea la vivienda social en México desde la dignidad y la flexibilidad.",
       "explainEn": "Housing + rethinks social housing in Mexico through dignity and adaptability."
     },
-
     {
       "id": "tbe-m1",
       "type": "mapa",
@@ -394,7 +620,6 @@
       "explain": "St. Louis está en el corazón del medio oeste de Estados Unidos, junto al río Misisipi.",
       "explainEn": "St. Louis sits in the US Midwest along the Mississippi River."
     },
-
     {
       "id": "tbe-d1",
       "type": "dibuja",
@@ -402,8 +627,18 @@
       "promptEn": "Sketch this project without writing any letters or numbers:",
       "secret": "Ruta del Peregrino (Capilla Cruz)",
       "secretEn": "Pilgrim's Route (Cross Chapel)",
-      "options": ["Ruta del Peregrino", "Jardín Botánico", "Campos Elíseos", "Hotel Bacalar"],
-      "optionsEn": ["Pilgrim's Route", "Botanical Garden", "Campos Eliseos", "Hotel Bacalar"],
+      "options": [
+        "Ruta del Peregrino",
+        "Jardín Botánico",
+        "Campos Elíseos",
+        "Hotel Bacalar"
+      ],
+      "optionsEn": [
+        "Pilgrim's Route",
+        "Botanical Garden",
+        "Campos Eliseos",
+        "Hotel Bacalar"
+      ],
       "answer": 0,
       "explain": "La Capilla Abierta de la Gratitud forma una cruz monumental en la montaña.",
       "explainEn": "The Gratitude Open Chapel forms a monumental cross in the mountains."
@@ -415,8 +650,18 @@
       "promptEn": "Sketch this project without writing any letters or numbers:",
       "secret": "Centro de Investigación Mar de Cortés",
       "secretEn": "Sea of Cortez Research Center",
-      "options": ["Mar de Cortés", "Casa Ajijic", "Kloster Maria", "Estoa – UDEM"],
-      "optionsEn": ["Sea of Cortez", "Ajijic House", "Kloster Maria", "Estoa – UDEM"],
+      "options": [
+        "Mar de Cortés",
+        "Casa Ajijic",
+        "Kloster Maria",
+        "Estoa – UDEM"
+      ],
+      "optionsEn": [
+        "Sea of Cortez",
+        "Ajijic House",
+        "Kloster Maria",
+        "Estoa – UDEM"
+      ],
       "answer": 0,
       "explain": "Peces, agua, manglares y una gran ruina porosa de concreto.",
       "explainEn": "Marine life, water, mangroves, and a porous concrete ruin."
@@ -428,8 +673,18 @@
       "promptEn": "Sketch this project without writing any letters or numbers:",
       "secret": "Bioinnova (edificio árbol)",
       "secretEn": "Bioinnova (tree building)",
-      "options": ["Bioinnova", "Solo House", "Tornel 34", "Casa Escondida"],
-      "optionsEn": ["Bioinnova", "Solo House", "Tornel 34", "Casa Escondida"],
+      "options": [
+        "Bioinnova",
+        "Solo House",
+        "Tornel 34",
+        "Casa Escondida"
+      ],
+      "optionsEn": [
+        "Bioinnova",
+        "Solo House",
+        "Tornel 34",
+        "Casa Escondida"
+      ],
       "answer": 0,
       "explain": "Bioinnova parte de la metáfora de un árbol con raíces académicas y ramas corporativas.",
       "explainEn": "Bioinnova grows from the metaphor of a tree with academic roots and business branches."
@@ -441,8 +696,18 @@
       "promptEn": "Sketch this project without writing any letters or numbers:",
       "secret": "Housing + (casitas modulares a dos aguas)",
       "secretEn": "Housing + (modular gable homes)",
-      "options": ["Housing +", "Porte de Montreuil", "Parque La Huasteca", "Casa Ventura"],
-      "optionsEn": ["Housing +", "Porte de Montreuil", "Parque La Huasteca", "Casa Ventura"],
+      "options": [
+        "Housing +",
+        "Porte de Montreuil",
+        "Parque La Huasteca",
+        "Casa Ventura"
+      ],
+      "optionsEn": [
+        "Housing +",
+        "Porte de Montreuil",
+        "Parque La Huasteca",
+        "Casa Ventura"
+      ],
       "answer": 0,
       "explain": "Módulos habitacionales a dos aguas que crecen junto con la familia.",
       "explainEn": "Modular gable-roof homes that expand alongside the family."
@@ -454,13 +719,22 @@
       "promptEn": "Sketch this studio concept without letters or numbers:",
       "secret": "Jardín Botánico de Culiacán",
       "secretEn": "Culiacán Botanical Garden",
-      "options": ["Jardín Botánico", "Olive West", "Museo Juan Soriano", "Los Terrenos"],
-      "optionsEn": ["Botanical Garden", "Olive West", "Juan Soriano Museum", "Los Terrenos"],
+      "options": [
+        "Jardín Botánico",
+        "Olive West",
+        "Museo Juan Soriano",
+        "Los Terrenos"
+      ],
+      "optionsEn": [
+        "Botanical Garden",
+        "Olive West",
+        "Juan Soriano Museum",
+        "Los Terrenos"
+      ],
       "answer": 0,
       "explain": "Pabellones mínimos rodeados de palmeras y flora tropical.",
       "explainEn": "Minimal pavilions surrounded by palms and tropical greenery."
     },
-
     {
       "id": "tbe-s1",
       "type": "swipe",
@@ -469,14 +743,46 @@
       "prompt": "Desliza derecha (+ Aprobar) o izquierda (× Rechazar) para el Jardín Botánico:",
       "promptEn": "Swipe right (+ Approve) or left (× Reject) for the Botanical Garden:",
       "cards": [
-        { "t": "Pabellones discretos dispersos entre árboles", "tEn": "Discreet pavilions scattered among trees", "ok": true },
-        { "t": "Un solo domo hermético de acero y aire acondicionado", "tEn": "A single sealed steel dome with AC", "ok": false },
-        { "t": "Concreto en diálogo con vegetación tropical", "tEn": "Concrete framing lush tropical flora", "ok": true },
-        { "t": "Estacionamiento de 12 pisos al centro del jardín", "tEn": "A 12-story parking garage in the center", "ok": false },
-        { "t": "Arquitectura que se disuelve en el paisaje", "tEn": "Architecture dissolving into landscape", "ok": true },
-        { "t": "Talar las palmeras para despejar la fachada", "tEn": "Clear-cut palms to expose the facade", "ok": false },
-        { "t": "Recorridos abiertos e integrados a la ciudad", "tEn": "Open public paths integrated with the city", "ok": true },
-        { "t": "Muro ciego de 6 metros aislando el parque", "tEn": "6-meter blank wall isolating the park", "ok": false }
+        {
+          "t": "Pabellones discretos dispersos entre árboles",
+          "tEn": "Discreet pavilions scattered among trees",
+          "ok": true
+        },
+        {
+          "t": "Un solo domo hermético de acero y aire acondicionado",
+          "tEn": "A single sealed steel dome with AC",
+          "ok": false
+        },
+        {
+          "t": "Concreto en diálogo con vegetación tropical",
+          "tEn": "Concrete framing lush tropical flora",
+          "ok": true
+        },
+        {
+          "t": "Estacionamiento de 12 pisos al centro del jardín",
+          "tEn": "A 12-story parking garage in the center",
+          "ok": false
+        },
+        {
+          "t": "Arquitectura que se disuelve en el paisaje",
+          "tEn": "Architecture dissolving into landscape",
+          "ok": true
+        },
+        {
+          "t": "Talar las palmeras para despejar la fachada",
+          "tEn": "Clear-cut palms to expose the facade",
+          "ok": false
+        },
+        {
+          "t": "Recorridos abiertos e integrados a la ciudad",
+          "tEn": "Open public paths integrated with the city",
+          "ok": true
+        },
+        {
+          "t": "Muro ciego de 6 metros aislando el parque",
+          "tEn": "6-meter blank wall isolating the park",
+          "ok": false
+        }
       ]
     },
     {
@@ -487,14 +793,46 @@
       "prompt": "¿Qué sí va en la arquitectura doméstica de tierra compactada de TBE?",
       "promptEn": "What belongs in TBE's rammed-earth domestic architecture?",
       "cards": [
-        { "t": "Tierra excavada del propio terreno (tapial)", "tEn": "Site-excavated rammed earth (tapial)", "ok": true },
-        { "t": "Fachada de aluminio espejo importado", "tEn": "Imported mirror-aluminum curtain wall", "ok": false },
-        { "t": "Volúmenes fragmentados entre el bosque", "tEn": "Fragmented volumes nestled in forest", "ok": true },
-        { "t": "Una sola torre monolítica de 25 pisos", "tEn": "A single 25-story monolithic tower", "ok": false },
-        { "t": "Inercia térmica natural por muros gruesos", "tEn": "Natural thermal mass from thick walls", "ok": true },
-        { "t": "Aire acondicionado industrial en patios abiertos", "tEn": "Industrial AC in open-air patios", "ok": false },
-        { "t": "Franjas estratificadas visibles en el muro", "tEn": "Visible horizontal strata in the walls", "ok": true },
-        { "t": "Pintar todo de blanco brillante sintético", "tEn": "Cover all earth walls in glossy synthetic paint", "ok": false }
+        {
+          "t": "Tierra excavada del propio terreno (tapial)",
+          "tEn": "Site-excavated rammed earth (tapial)",
+          "ok": true
+        },
+        {
+          "t": "Fachada de aluminio espejo importado",
+          "tEn": "Imported mirror-aluminum curtain wall",
+          "ok": false
+        },
+        {
+          "t": "Volúmenes fragmentados entre el bosque",
+          "tEn": "Fragmented volumes nestled in forest",
+          "ok": true
+        },
+        {
+          "t": "Una sola torre monolítica de 25 pisos",
+          "tEn": "A single 25-story monolithic tower",
+          "ok": false
+        },
+        {
+          "t": "Inercia térmica natural por muros gruesos",
+          "tEn": "Natural thermal mass from thick walls",
+          "ok": true
+        },
+        {
+          "t": "Aire acondicionado industrial en patios abiertos",
+          "tEn": "Industrial AC in open-air patios",
+          "ok": false
+        },
+        {
+          "t": "Franjas estratificadas visibles en el muro",
+          "tEn": "Visible horizontal strata in the walls",
+          "ok": true
+        },
+        {
+          "t": "Pintar todo de blanco brillante sintético",
+          "tEn": "Cover all earth walls in glossy synthetic paint",
+          "ok": false
+        }
       ]
     },
     {
@@ -505,17 +843,48 @@
       "prompt": "Aprueba o rechaza criterios para el prototipo Housing +:",
       "promptEn": "Approve or reject principles for the Housing + prototype:",
       "cards": [
-        { "t": "Núcleo central rígido que crece por módulos", "tEn": "Rigid central core expandable by modules", "ok": true },
-        { "t": "Plano cerrado imposible de ampliar", "tEn": "Closed rigid plan impossible to expand", "ok": false },
-        { "t": "Diálogo participativo con las familias", "tEn": "Participatory dialogue with families", "ok": true },
-        { "t": "Mismo diseño idéntico para desierto y selva", "tEn": "Identical design for desert and jungle", "ok": false },
-        { "t": "Materiales locales y mano de obra regional", "tEn": "Local materials and regional craft", "ok": true },
-        { "t": "Acabados de mármol italiano obligatorio", "tEn": "Mandatory imported Italian marble", "ok": false },
-        { "t": "Respuesta climática a Chiapas y Coahuila", "tEn": "Climate response for Chiapas & Coahuila", "ok": true },
-        { "t": "Eliminar patios y ventilación cruzada", "tEn": "Remove patios and cross-ventilation", "ok": false }
+        {
+          "t": "Núcleo central rígido que crece por módulos",
+          "tEn": "Rigid central core expandable by modules",
+          "ok": true
+        },
+        {
+          "t": "Plano cerrado imposible de ampliar",
+          "tEn": "Closed rigid plan impossible to expand",
+          "ok": false
+        },
+        {
+          "t": "Diálogo participativo con las familias",
+          "tEn": "Participatory dialogue with families",
+          "ok": true
+        },
+        {
+          "t": "Mismo diseño idéntico para desierto y selva",
+          "tEn": "Identical design for desert and jungle",
+          "ok": false
+        },
+        {
+          "t": "Materiales locales y mano de obra regional",
+          "tEn": "Local materials and regional craft",
+          "ok": true
+        },
+        {
+          "t": "Acabados de mármol italiano obligatorio",
+          "tEn": "Mandatory imported Italian marble",
+          "ok": false
+        },
+        {
+          "t": "Respuesta climática a Chiapas y Coahuila",
+          "tEn": "Climate response for Chiapas & Coahuila",
+          "ok": true
+        },
+        {
+          "t": "Eliminar patios y ventilación cruzada",
+          "tEn": "Remove patios and cross-ventilation",
+          "ok": false
+        }
       ]
     },
-
     {
       "id": "tbe-e1",
       "type": "escala",
@@ -564,7 +933,6 @@
       "explain": "Un equilibrio exacto 50 / 50 entre claustro habitable y vacío central.",
       "explainEn": "An exact 50 / 50 balance between inhabited cloister and central void."
     },
-
     {
       "id": "tbe-c1",
       "type": "collage",
@@ -601,7 +969,6 @@
       "hint": "Módulos con techo a dos aguas, patio comunitario y fiesta.",
       "hintEn": "Gable-roof modules, shared courtyard, and holiday cheer."
     },
-
     {
       "id": "tbe-tap1",
       "type": "tapial",

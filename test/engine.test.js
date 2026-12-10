@@ -64,3 +64,11 @@ test('scorePin y scoreScale premian precision exacta y penalizan error grande', 
   assert.ok(E.scoreScale(60, 62).pts > 220);
   assert.equal(E.scoreScale(10, 90).pts, 0);
 });
+
+test('computeAwards: MVP, humo y medianía; vacío sin jugadores', () => {
+  assert.deepEqual(E.computeAwards([]), []);
+  const mk = (id, total) => ({ id, name: id, team: 't1', total, played: true });
+  const a = E.computeAwards([mk('a', 10), mk('b', 50), mk('c', 30), mk('d', 5), mk('e', 20)]);
+  assert.deepEqual(a.map((x) => [x.key, x.pid]), [['mvp', 'b'], ['humo', 'd'], ['medio', 'e']]);
+  assert.equal(E.computeAwards([mk('a', 1), mk('b', 2)]).length, 1);
+});
