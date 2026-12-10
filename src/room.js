@@ -467,10 +467,10 @@ export class Room extends DurableObject {
       r.delta = moved.actualDelta;
       r.earnedStar = moved.earnedStar;
       r.text = moved.earnedStar
-        ? '🏆 ¡Conseguiste una MAQUETA DE ORO en esta vuelta!'
+        ? '★ Conseguiste una Maqueta de Oro en esta vuelta.'
         : E.moveText(content.copy, moved.actualDelta);
       r.textEn = moved.earnedStar
-        ? '🏆 You earned a GOLDEN MODEL on this lap!'
+        ? '★ You earned a Golden Model on this lap.'
         : E.moveText(content.copyEn || content.copy, moved.actualDelta, Math.random, 'space', 'spaces');
     }
 

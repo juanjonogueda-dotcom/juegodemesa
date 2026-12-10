@@ -79,14 +79,16 @@ export function shuffle(arr, rnd = Math.random) {
 export function pickQuestions(questions, type, n, used, rnd = Math.random) {
   const pool = questions.filter((q) => q.type === type);
   if (!pool.length) return { picked: [], used };
-  let usedSet = new Set(used);
-  let avail = pool.filter((q) => !usedSet.has(q.id));
-  if (avail.length < n) {
-    // Banco agotado para este tipo: reinicia solo ese tipo.
+  const target = Math.min(n, pool.length);
+  const usedSet = new Set(used);
+  const avail = shuffle(pool.filter((q) => !usedSet.has(q.id)), rnd);
+  let picked = avail.slice(0, target);
+  if (picked.length < target) {
     for (const q of pool) usedSet.delete(q.id);
-    avail = pool;
+    const pickedIds = new Set(picked.map((q) => q.id));
+    const refill = shuffle(pool.filter((q) => !pickedIds.has(q.id)), rnd);
+    picked = [...picked, ...refill.slice(0, target - picked.length)];
   }
-  const picked = shuffle(avail, rnd).slice(0, Math.min(n, pool.length));
   for (const q of picked) usedSet.add(q.id);
   return { picked, used: [...usedSet] };
 }

@@ -105,26 +105,26 @@
 
     container.innerHTML = `
       <div class="collage-stage" id="c-stage" style="background:${state.bg}"></div>
-      <div class="row between" style="margin-top:4px">
-        <div class="row" style="gap:6px">
-          ${PAPER_TINTS.map((c) => `<button type="button" class="small ghost" data-cbg="${c}" style="width:28px;height:28px;min-height:28px;padding:0;background:${c};border:2px solid #999"></button>`).join('')}
+      <div class="collage-toolbar">
+        <div class="row nowrap" style="gap:4px">
+          ${PAPER_TINTS.map((c) => `<button type="button" class="swatch" data-cbg="${c}" style="background:${c}" aria-label="Papel"></button>`).join('')}
         </div>
-        <div class="row" style="gap:6px">
-          <button type="button" class="small ghost" data-cedit="smaller">−</button>
-          <button type="button" class="small ghost" data-cedit="bigger">+</button>
-          <button type="button" class="small ghost" data-cedit="rot">↻</button>
-          <button type="button" class="small ghost" data-cedit="del">🗑️</button>
+        <div class="row nowrap" style="gap:4px">
+          <button type="button" class="tool-btn" data-cedit="smaller" aria-label="Reducir">−</button>
+          <button type="button" class="tool-btn" data-cedit="bigger" aria-label="Agrandar">+</button>
+          <button type="button" class="tool-btn" data-cedit="rot" aria-label="Rotar">↻</button>
+          <button type="button" class="tool-btn" data-cedit="del" aria-label="Eliminar">×</button>
         </div>
       </div>
       <div class="sticker-tray">
         ${STICKERS.map((s) => `
           <button type="button" class="sticker-btn" data-cadd="${s.k}">
-            <svg viewBox="-42 -36 84 72" width="38" height="30">${s.svg}</svg>
+            <svg viewBox="-42 -36 84 72" width="34" height="28">${s.svg}</svg>
             <span>${isEn ? (s.labelEn || s.label) : s.label}</span>
           </button>
         `).join('')}
       </div>
-      <button type="button" class="primary" id="c-submit">${isEn ? '✂️ Submit Collage' : '✂️ Enviar mi Collage'}</button>
+      <button type="button" class="primary" id="c-submit" style="max-width:340px;width:100%;margin:0 auto">${isEn ? '+ Submit Collage' : '+ Enviar collage'}</button>
     `;
 
     const stage = container.querySelector('#c-stage');
@@ -233,13 +233,13 @@
 
     container.innerHTML = `
       <div class="tapial-wrap">
-        <div class="row between" style="width:100%;max-width:340px">
-          <span class="mono">${isEn ? 'LAYERS' : 'PISOS'}: <b id="tap-layers">0</b></span>
-          <span class="mono">${isEn ? 'POINTS' : 'PUNTOS'}: <b id="tap-pts">0</b></span>
+        <div class="tapial-hud">
+          <span class="kicker">${isEn ? 'Layers' : 'Pisos'} <b id="tap-layers" style="color:#000;font-size:1rem">0</b></span>
+          <span class="kicker">${isEn ? 'Points' : 'Puntos'} <b id="tap-pts" style="color:#000;font-size:1rem">0</b></span>
         </div>
         <canvas class="tapial-canvas" id="tap-canvas" width="300" height="400"></canvas>
-        <p class="muted center" id="tap-msg">${isEn ? 'Tap the canvas or button to drop each rammed-earth block.' : 'Toca el lienzo o el botón para soltar cada bloque de tapial.'}</p>
-        <button type="button" class="primary" id="tap-drop" style="width:100%;max-width:340px">${isEn ? '🧱 DROP BLOCK' : '🧱 SOLTAR BLOQUE'}</button>
+        <p class="muted center italic" id="tap-msg" style="min-height:1.4em">${isEn ? 'Tap the canvas or button to drop each layer.' : 'Toca el lienzo o el botón para soltar cada capa.'}</p>
+        <button type="button" class="primary" id="tap-drop" style="width:100%;max-width:320px">${isEn ? '+ Drop Layer' : '+ Soltar capa'}</button>
       </div>
     `;
 
@@ -296,8 +296,8 @@
       layersEl.textContent = String(stack.length - 1);
       ptsEl.textContent = String(pts);
       msgEl.textContent = perfect
-        ? (isEn ? `✨ Perfect alignment! +${gain} pts` : `✨ ¡Alineación perfecta! +${gain} pts`)
-        : (isEn ? `Nice! +${gain} pts` : `¡Bien! +${gain} pts`);
+        ? (isEn ? `Perfect alignment · +${gain} pts` : `Alineación exacta · +${gain} pts`)
+        : `+${gain} pts`;
       if (onProgress) onProgress({ pts, layers: stack.length - 1 });
 
       const nextSpeed = Math.min(6.4, 2.8 + (stack.length - 1) * 0.24);
@@ -307,17 +307,17 @@
       if (stack.length >= 22) {
         SFX.good();
         finishGame(isEn
-          ? `🏆 Structure complete! ${stack.length - 1} layers (${pts} pts).`
-          : `🏆 ¡Obra terminada! ${stack.length - 1} pisos (${pts} pts).`);
+          ? `Structure complete — ${stack.length - 1} layers (${pts} pts).`
+          : `Obra terminada — ${stack.length - 1} pisos (${pts} pts).`);
       }
     }
 
     function loop() {
-      ctx.fillStyle = '#F4EFE5';
+      ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle architectural grid
-      ctx.strokeStyle = 'rgba(30,29,27,0.06)';
+      // Subtle architectural hairline grid
+      ctx.strokeStyle = 'rgba(0,0,0,0.05)';
       ctx.lineWidth = 1;
       for (let gx = 0; gx < W; gx += 25) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
       for (let gy = 0; gy < H; gy += 25) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }

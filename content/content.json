@@ -74,12 +74,12 @@
     ]
   },
   "events": [
-    { "id": "ev1", "title": "🔄 Intercambio de Monitos", "titleEn": "🔄 Clay Pawn Swap", "desc": "El equipo en turno puede intercambiar su lugar en el tablero físico con el equipo que elija.", "descEn": "The active team may swap spaces on the physical board with any team they choose.", "delta": 0 },
-    { "id": "ev2", "title": "🎄 Aguinaldo TBE", "titleEn": "🎄 TBE Christmas Bonus", "desc": "¡Espíritu navideño! Todos los equipos avanzan +1 casilla en el tablero.", "descEn": "Holiday spirit! Every team advances +1 space on the board.", "delta": 1, "all": true },
-    { "id": "ev3", "title": "📐 Cambio de Escala", "titleEn": "📐 Scale Shift", "desc": "El equipo en último lugar recibe un empujón de +2 casillas.", "descEn": "The team in last place gets a +2 space boost.", "delta": 2, "target": "last" },
-    { "id": "ev4", "title": "☕ Café de Desvelada", "titleEn": "☕ All-Nighter Coffee", "desc": "El equipo en turno tira un dado extra (1–3) para avanzar de inmediato.", "descEn": "The active team rolls an extra die (1–3) to move immediately.", "delta": 2 },
-    { "id": "ev5", "title": "🖨️ Atasco en el Plotter", "titleEn": "🖨️ Plotter Jam", "desc": "El equipo líder retrocede -1 casilla por revisión de planos.", "descEn": "The leading team moves back -1 space for drawing revisions.", "delta": -1, "target": "first" },
-    { "id": "ev6", "title": "✂️ Collage Sorpresa", "titleEn": "✂️ Surprise Collage", "desc": "¡El siguiente microjuego vale doble movimiento para el 1.er lugar!", "descEn": "The next minigame awards double movement to 1st place!", "delta": 0 }
+    { "id": "ev1", "title": "Intercambio de Monitos", "titleEn": "Clay Pawn Swap", "desc": "El equipo en turno puede intercambiar su lugar en el tablero físico con el equipo que elija.", "descEn": "The active team may swap spaces on the physical board with any team they choose.", "delta": 0 },
+    { "id": "ev2", "title": "Aguinaldo TBE", "titleEn": "TBE Christmas Bonus", "desc": "Espíritu navideño: todos los equipos avanzan +1 casilla en el tablero.", "descEn": "Holiday spirit: every team advances +1 space on the board.", "delta": 1, "all": true },
+    { "id": "ev3", "title": "Cambio de Escala", "titleEn": "Scale Shift", "desc": "El equipo en último lugar recibe un empujón de +2 casillas.", "descEn": "The team in last place gets a +2 space boost.", "delta": 2, "target": "last" },
+    { "id": "ev4", "title": "Café de Desvelada", "titleEn": "All-Nighter Coffee", "desc": "El equipo en turno tira un dado extra (1–3) para avanzar de inmediato.", "descEn": "The active team rolls an extra die (1–3) to move immediately.", "delta": 2 },
+    { "id": "ev5", "title": "Atasco en el Plotter", "titleEn": "Plotter Jam", "desc": "El equipo líder retrocede −1 casilla por revisión de planos.", "descEn": "The leading team moves back −1 space for drawing revisions.", "delta": -1, "target": "first" },
+    { "id": "ev6", "title": "Collage Sorpresa", "titleEn": "Surprise Collage", "desc": "El siguiente microjuego vale doble movimiento para el 1.er lugar.", "descEn": "The next minigame awards double movement to 1st place.", "delta": 0 }
   ],
   "questions": [
     {
