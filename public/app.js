@@ -8,12 +8,18 @@ const LS = {
   set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
   del: (k) => { try { localStorage.removeItem(k); } catch {} },
 };
+const SS = {
+  get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} },
+  del: (k) => { try { sessionStorage.removeItem(k); } catch {} },
+};
 const MG = window.TBEMinigames;
 
 let ws = null, S = null, offset = 0, toast = '', closed = false;
 let ctx = { mode: 'home', code: '', info: null }; // mode: home | join | host | player
 let lastKey = '';
 let boardData = null;
+let draftName = LS.get('jm:name') || '';
 let activeWidget = { key: '', autoFinish: null };
 let prevDiceAt = 0, prevEventAt = 0, prevPhase = '';
 
@@ -37,10 +43,10 @@ function connect(hello) {
   ws.onopen = () => ws.send(JSON.stringify(hello()));
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);
-    if (m.t === 'joined') { LS.set('jm:pid:' + ctx.code, m.pid); return; }
+    if (m.t === 'joined') { SS.set('jm:pid:' + ctx.code, m.pid); return; }
     if (m.t === 'error') {
       toast = m.message;
-      if (m.fatal) { closed = true; if (ctx.mode === 'player') LS.del('jm:pid:' + ctx.code); ctx.mode = ctx.mode === 'host' ? 'home' : 'join'; }
+      if (m.fatal) { closed = true; if (ctx.mode === 'player') SS.del('jm:pid:' + ctx.code); ctx.mode = ctx.mode === 'host' ? 'home' : 'join'; }
       return render(true);
     }
     if (m.t === 'state') {
@@ -53,7 +59,7 @@ function connect(hello) {
   };
   ws.onclose = (e) => {
     if (closed || e.code === 4000 || e.code === 4001) {
-      if (e.code === 4000) { LS.del('jm:pid:' + ctx.code); toast = 'El anfitrión te sacó de la sala.'; ctx.mode = 'join'; }
+      if (e.code === 4000) { SS.del('jm:pid:' + ctx.code); toast = 'El anfitrión te sacó de la sala.'; ctx.mode = 'join'; }
       if (e.code === 4001) { toast = 'La sala expiró.'; ctx.mode = 'home'; }
       return render(true);
     }
@@ -98,20 +104,25 @@ async function openJoin(code) {
     ctx = { mode: 'join', code, info: await api('/api/room/' + code) };
     toast = '';
     history.replaceState(null, '', `?c=${code}`);
-    const pid = LS.get('jm:pid:' + code);
+    const pid = SS.get('jm:pid:' + code);
     if (pid) return doJoin(pid);
   } catch (e) { toast = e.message; ctx = { mode: 'home', code: '' }; }
   render(true);
 }
 let pickedTeam = 'auto';
 function doJoin(pid) {
-  const name = pid ? '' : document.getElementById('name').value.trim();
+  const nameEl = document.getElementById('name');
+  const name = pid ? '' : (nameEl ? nameEl.value : draftName).trim();
   if (!pid && !name) { toast = 'Escribe tu nombre.'; return render(true); }
-  if (name) LS.set('jm:name', name);
+  if (name) { draftName = name; LS.set('jm:name', name); }
   ctx.mode = 'player';
-  connect(() => ({ t: 'hello', role: 'player', pid: LS.get('jm:pid:' + ctx.code) || undefined, name, team: pickedTeam }));
+  connect(() => ({ t: 'hello', role: 'player', pid: SS.get('jm:pid:' + ctx.code) || undefined, name, team: pickedTeam }));
   render(true);
 }
+
+document.addEventListener('input', (e) => {
+  if (e.target && e.target.id === 'name') draftName = e.target.value;
+});
 
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-act]');
@@ -146,8 +157,9 @@ document.addEventListener('change', (e) => {
 // ---------- Helpers de vista ----------
 const teamOf = (id) => S.config.teams.find((t) => t.id === id) || { name: '?', color: '#999', emoji: '●' };
 const tileOf = (idx) => (boardData && boardData.tiles[idx]) || { id: idx + 1, name: `Casilla ${idx + 1}`, project: `Casilla ${idx + 1}` };
-const chip = (t, on, act) => `<button class="chip ${on ? 'on' : ''}" ${act || ''}><span class="dot" style="--c:${t.color}"></span>${t.emoji ? t.emoji + ' ' : ''}${esc(t.name)}</button>`;
-const teamTag = (t) => `<span class="row" style="gap:6px"><span class="dot" style="--c:${t.color}"></span><b>${t.emoji ? t.emoji + ' ' : ''}${esc(t.name)}</b></span>`;
+const teamEmoji = (t) => (t && t.emoji && t.emoji !== '●' ? t.emoji + ' ' : '');
+const chip = (t, on, act) => `<button class="chip ${on ? 'on' : ''}" ${act || ''}><span class="dot" style="--c:${t.color}"></span>${teamEmoji(t)}${esc(t.name)}</button>`;
+const teamTag = (t) => `<span class="row" style="gap:6px"><span class="dot" style="--c:${t.color}"></span><b>${teamEmoji(t)}${esc(t.name)}</b></span>`;
 const muteBtn = () => `<button class="ghost small" data-act="mute">${MG && MG.SFX.isMuted() ? '🔇' : '🔊'}</button>`;
 
 function boardHTML() {
@@ -210,7 +222,7 @@ function standingsHTML(withManualControls) {
 function teamsListHTML(withKick) {
   return `<div class="grid2">${S.config.teams.map((t) => {
     const ps = S.players.filter((p) => p.team === t.id);
-    return `<div class="team-box"><h3><span class="dot" style="--c:${t.color}"></span>${t.emoji || ''} ${esc(t.name)} <span class="muted">${ps.length}</span></h3><div class="names">${ps.map((p) => `<span class="name ${p.connected ? '' : 'off'}">${esc(p.name)}${withKick ? ` <a data-act="kick" data-v="${p.id}" style="cursor:pointer">✕</a>` : ''}</span>`).join('') || '<span class="muted">—</span>'}</div></div>`;
+    return `<div class="team-box"><h3><span class="dot" style="--c:${t.color}"></span>${teamEmoji(t)}${esc(t.name)} <span class="muted">${ps.length}</span></h3><div class="names">${ps.map((p) => `<span class="name ${p.connected ? '' : 'off'}">${esc(p.name)}${withKick ? ` <a data-act="kick" data-v="${p.id}" style="cursor:pointer">✕</a>` : ''}</span>`).join('') || '<span class="muted">—</span>'}</div></div>`;
   }).join('')}</div>`;
 }
 
@@ -221,7 +233,7 @@ const timerHTML = () => {
 
 const header = () => {
   const ty = S.types[S.roundType] || {};
-  return `<div class="row between"><span class="mono">Sala <b>${S.code}</b></span><span class="row" style="gap:8px"><span class="muted">Ronda ${S.round + 1}/${S.config.rounds}${S.q ? ` · ${ty.emoji || ''} ${esc(ty.label || '')} ${S.qIndex + 1}/${S.qCount}` : ''}</span>${muteBtn()}</span></div>`;
+  return `<div class="row between"><span class="mono">Sala <b>${S.code}</b></span><span class="row" style="gap:8px"><span class="muted">Ronda ${S.round + 1}/${S.config.rounds}${S.q ? ` · ${ty.emoji || ''} ${esc(ty.label || '')} ${S.qIndex + 1}/${S.qCount}` : ''}</span>${ctx.mode === 'player' ? muteBtn() : ''}</span></div>`;
 };
 
 function diceAndEventBannerHTML() {
@@ -445,7 +457,7 @@ function hostView() {
     const w = teamOf(S.winner);
     body = `<div class="card center hero">
       <span class="mono">🏆 GRAN INAUGURACIÓN · GANADOR TBE PARTY</span>
-      <h1>${w.emoji || '🏆'} ${esc(w.name)}</h1>
+      <h1><span class="dot" style="--c:${w.color};width:18px;height:18px;margin-right:8px"></span>${esc(w.name)}</h1>
       <p>¡El equipo campeón del estudio! (${(S.stars && S.stars[w.id]) || 0} Maquetas de Oro)</p>
     </div>
     ${standingsHTML(false)}
@@ -522,7 +534,7 @@ function joinView() {
   const teams = ctx.info.teams;
   return `<div class="card center hero"><span class="mono">Unirse a partida</span><h2>Sala ${ctx.code}</h2></div>
     <div class="card">
-      <label class="field">Tu nombre<input id="name" type="text" maxlength="16" value="${esc(LS.get('jm:name') || '')}" autocomplete="nickname"></label>
+      <label class="field">Tu nombre<input id="name" type="text" maxlength="16" value="${esc(draftName)}" autocomplete="nickname"></label>
       <div><div class="muted" style="margin-bottom:6px">Elige tu equipo (monito de barro)</div><div class="chips">${chip({ name: 'Automático', color: '#bbb' }, pickedTeam === 'auto', 'data-act="pickteam" data-v="auto"')}${teams.map((t) => chip(t, pickedTeam === t.id, `data-act="pickteam" data-v="${t.id}"`)).join('')}</div></div>
       <button class="primary" data-act="join">Entrar al juego</button>
     </div>
@@ -586,6 +598,9 @@ function render(force) {
         activeWidget.key = widgetKey;
         activeWidget.autoFinish = MG.mountTapialGame(mount, {
           theme: S.q.theme,
+          onProgress: ({ pts, layers }) => {
+            send({ t: 'tapialProgress', pts, layers });
+          },
           onFinish: ({ pts, layers }) => {
             activeWidget.key = '';
             send({ t: 'tapialScore', pts, layers });

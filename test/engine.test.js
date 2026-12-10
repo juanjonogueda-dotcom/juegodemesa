@@ -36,13 +36,18 @@ test('clampConfig respeta límites', () => {
   const c = E.clampConfig({ teamCount: 99, seconds: 1, rounds: 'x' }, E.defaultConfig(), ['trivia']);
   assert.equal(c.teams.length, 8); assert.equal(c.seconds, 5); assert.equal(c.rounds, 6);
 });
-test('stepLoop avanza en circuito cerrado y otorga Maqueta de Oro al pasar por el hito', () => {
-  const res = E.stepLoop(4, 3, 6, 21);
+test('stepLoop avanza en circuito cerrado, no retrocede antes de salida y otorga Maqueta de Oro', () => {
+  const res = E.stepLoop(4, 3, 6, 21, 4);
   assert.equal(res.to, 7);
+  assert.equal(res.progress, 7);
   assert.equal(res.earnedStar, true);
-  const back = E.stepLoop(0, -2, 6, 21);
-  assert.equal(back.to, 19);
-  assert.equal(back.earnedStar, false);
+  const clamped = E.stepLoop(0, -2, 6, 21, 0);
+  assert.equal(clamped.to, 0);
+  assert.equal(clamped.progress, 0);
+  assert.equal(clamped.earnedStar, false);
+  const back = E.stepLoop(5, -2, 6, 21, 5);
+  assert.equal(back.to, 3);
+  assert.equal(back.progress, 3);
 });
 test('prepareQuestion soporta collage y tapial sin opciones', () => {
   assert.equal(E.prepareQuestion({ id: 'c1', type: 'collage', prompt: 'x' }).type, 'collage');

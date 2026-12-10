@@ -231,7 +231,9 @@
       }
 
       if (isActiveStar) {
-        parts.push(`<text x="0" y="${-r - 11}" text-anchor="middle" class="tbe-serif" font-size="11.5" font-weight="700" fill="#b38800">★ MAQUETA DE ORO</text>`);
+        const starY = tile.labelPos === 'top' ? r + 24 : -r - 14;
+        parts.push(`<rect x="-56" y="${starY - 10}" width="112" height="14" fill="#FFFFFF" fill-opacity="0.92"/>`);
+        parts.push(`<text x="0" y="${starY}" text-anchor="middle" class="tbe-serif" font-size="11" font-weight="700" fill="#b38800">★ MAQUETA DE ORO</text>`);
       }
 
       parts.push(`</g>`);

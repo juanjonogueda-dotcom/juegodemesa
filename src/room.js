@@ -36,8 +36,9 @@ export class Room extends DurableObject {
         phase: 'lobby',
         players: {},
         pos: {},
+        progress: {},
         stars: {},
-        starTile: E.TBE_STAR_SPOTS[1], // #07 Jardin Botanico
+        starTile: E.TBE_STAR_SPOTS[1], // #11 Botanical Garden
         round: -1,
         qIndex: 0,
         qs: [],
@@ -176,15 +177,28 @@ export class Room extends DurableObject {
         if (connected.every((x) => s.answers[x.id])) this.advance();
         return this.commit();
       }
-      if (m.t === 'tapialScore' && s.phase === 'question' && !s.answers[p.id]) {
+      if (m.t === 'tapialProgress' && s.phase === 'question') {
         const q = s.qs[s.qIndex];
         if (!q || q.type !== 'tapial') return;
         const pts = Math.max(0, Math.min(600, Math.round(Number(m.pts) || 0)));
         const layers = Math.max(0, Math.min(40, Math.round(Number(m.layers) || 0)));
-        s.answers[p.id] = { pts, layers };
+        const prev = s.answers[p.id];
+        if (!prev || !prev.done) {
+          s.answers[p.id] = { pts: Math.max(pts, prev?.pts || 0), layers: Math.max(layers, prev?.layers || 0), done: false };
+          p.played = true;
+        }
+        return this.save();
+      }
+      if (m.t === 'tapialScore' && s.phase === 'question' && !(s.answers[p.id] && s.answers[p.id].done)) {
+        const q = s.qs[s.qIndex];
+        if (!q || q.type !== 'tapial') return;
+        const pts = Math.max(0, Math.min(600, Math.round(Number(m.pts) || 0)));
+        const layers = Math.max(0, Math.min(40, Math.round(Number(m.layers) || 0)));
+        const prev = s.answers[p.id];
+        s.answers[p.id] = { pts: Math.max(pts, prev?.pts || 0), layers: Math.max(layers, prev?.layers || 0), done: true };
         p.played = true;
         const connected = Object.values(s.players).filter((x) => x.connected);
-        if (connected.every((x) => s.answers[x.id])) this.advance();
+        if (connected.every((x) => s.answers[x.id] && s.answers[x.id].done)) this.advance();
         return this.commit();
       }
       if (m.t === 'collageSubmit' && s.phase === 'question' && !s.collages[p.id]) {
@@ -266,6 +280,7 @@ export class Room extends DurableObject {
 
   resetPositions() {
     this.s.pos = Object.fromEntries(this.s.config.teams.map((t) => [t.id, 0]));
+    this.s.progress = Object.fromEntries(this.s.config.teams.map((t) => [t.id, 0]));
     this.s.stars = Object.fromEntries(this.s.config.teams.map((t) => [t.id, 0]));
     this.s.starTile = E.TBE_STAR_SPOTS[1];
   }
@@ -274,20 +289,23 @@ export class Room extends DurableObject {
     const s = this.s;
     const from = s.pos[teamId] || 0;
     if (this.isLoopBoard()) {
-      const step = E.stepLoop(from, delta, s.starTile);
+      const prevProg = (s.progress && s.progress[teamId]) || 0;
+      const step = E.stepLoop(from, delta, s.starTile, E.TBE_MAIN_LOOP_LEN, prevProg);
       s.pos[teamId] = step.to;
+      if (!s.progress) s.progress = {};
+      s.progress[teamId] = step.progress;
       let earnedStar = false;
       if (step.earnedStar) {
         s.stars[teamId] = (s.stars[teamId] || 0) + 1;
         s.starTile = E.nextStarSpot(s.starTile);
         earnedStar = true;
       }
-      return { from, to: step.to, earnedStar };
+      return { from, to: step.to, actualDelta: step.progress - prevProg, earnedStar };
     }
     const last = s.config.board - 1;
     const to = Math.max(0, Math.min(last, from + delta));
     s.pos[teamId] = to;
-    return { from, to, earnedStar: false };
+    return { from, to, actualDelta: to - from, earnedStar: false };
   }
 
   applyBoardEvent(ev) {
@@ -446,11 +464,11 @@ export class Room extends DurableObject {
       const moved = this.moveTeam(r.teamId, mv);
       r.from = moved.from;
       r.to = moved.to;
-      r.delta = mv;
+      r.delta = moved.actualDelta;
       r.earnedStar = moved.earnedStar;
       r.text = moved.earnedStar
         ? '🏆 ¡Conseguiste una MAQUETA DE ORO en esta vuelta!'
-        : E.moveText(content.copy, this.isLoopBoard() ? mv : r.to - r.from);
+        : E.moveText(content.copy, moved.actualDelta);
     }
 
     s.result = { round: s.round, type: s.roundType, ranking: ranked, doubleActive };
@@ -466,7 +484,9 @@ export class Room extends DurableObject {
     for (const p of Object.values(s.players)) score[p.team] = (score[p.team] || 0) + p.total;
     const order = s.config.teams.map((t) => t.id).sort((a, b) => {
       if (this.isLoopBoard()) {
-        return ((s.stars[b] || 0) - (s.stars[a] || 0)) || ((s.pos[b] || 0) - (s.pos[a] || 0)) || ((score[b] || 0) - (score[a] || 0));
+        const pa = (s.progress && s.progress[a]) || 0;
+        const pb = (s.progress && s.progress[b]) || 0;
+        return ((s.stars[b] || 0) - (s.stars[a] || 0)) || ((score[b] || 0) - (score[a] || 0)) || (pb - pa);
       }
       return (s.pos[b] - s.pos[a]) || ((score[b] || 0) - (score[a] || 0));
     });
@@ -548,7 +568,11 @@ export class Room extends DurableObject {
       qCount: s.qs.length,
       qStart: s.qStart || 0,
       deadline: s.deadline,
-      answered: s.phase === 'vote' ? Object.keys(s.votes).length : Object.keys(s.answers).length,
+      answered: s.phase === 'vote'
+        ? Object.keys(s.votes).length
+        : q && q.type === 'tapial'
+        ? Object.values(s.answers).filter((a) => a.done).length
+        : Object.keys(s.answers).length,
       q: q && ['question', 'vote', 'reveal'].includes(s.phase)
         ? {
             id: q.id,
@@ -577,6 +601,7 @@ export class Room extends DurableObject {
   broadcast() {
     if (!this.s) return;
     const base = this.baseView();
+    const curQ = this.s.qs[this.s.qIndex];
     for (const ws of this.ctx.getWebSockets()) {
       const att = ws.deserializeAttachment();
       if (!att) continue;
@@ -593,7 +618,9 @@ export class Room extends DurableObject {
           team: p.team,
           total: p.total,
           roundPts: p.roundPts,
-          answer: a ? { choice: a.choice ?? null, pts: a.pts ?? null, layers: a.layers ?? null, submitted: !!a.submitted } : null,
+          answer: a && (curQ?.type !== 'tapial' || a.done)
+            ? { choice: a.choice ?? null, pts: a.pts ?? null, layers: a.layers ?? null, submitted: !!a.submitted }
+            : null,
           voted: this.s.votes[p.id] || null,
         };
       }

@@ -117,18 +117,23 @@ export function moveFor(rank, n, moves) {
 }
 
 // Avanza en circuito cerrado de 21 casillas exteriores (tablero TBE oficial) y detecta si pasa por la Maqueta de Oro.
-export function stepLoop(from, move, starTile, loopLen = TBE_MAIN_LOOP_LEN) {
+// No permite retroceder por debajo de la salida al inicio de la partida (progress >= 0).
+export function stepLoop(from, move, starTile, loopLen = TBE_MAIN_LOOP_LEN, prevProgress = from) {
   let cur = ((from % loopLen) + loopLen) % loopLen;
+  let progress = Math.max(0, Number(prevProgress) || 0);
   let earnedStar = false;
   if (move > 0) {
     for (let i = 0; i < move; i++) {
       cur = (cur + 1) % loopLen;
+      progress++;
       if (cur === starTile) earnedStar = true;
     }
   } else if (move < 0) {
-    cur = (((cur + move) % loopLen) + loopLen) % loopLen;
+    const back = Math.min(progress, Math.abs(move));
+    progress -= back;
+    cur = (((cur - back) % loopLen) + loopLen) % loopLen;
   }
-  return { to: cur, earnedStar };
+  return { to: cur, earnedStar, progress };
 }
 
 export function nextStarSpot(current, rnd = Math.random) {

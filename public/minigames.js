@@ -257,7 +257,7 @@
   }
 
   // ---------- Apila el Tapial (60fps Canvas Stacking Minigame) ----------
-  function mountTapialGame(container, { theme, onFinish }) {
+  function mountTapialGame(container, { theme, onProgress, onFinish }) {
     const palettes = {
       ajijic: ['#C86D51', '#B85A3F', '#D98B6C', '#A64D35', '#DF9E82'],
       housing: ['#4A6B82', '#C9963B', '#C86D51', '#3E7C59', '#8A7B6A'],
@@ -328,6 +328,7 @@
       layersEl.textContent = String(stack.length - 1);
       ptsEl.textContent = String(pts);
       msgEl.textContent = perfect ? `✨ ¡Alineación perfecta! +${gain} pts` : `¡Bien! +${gain} pts`;
+      if (onProgress) onProgress({ pts, layers: stack.length - 1 });
 
       const nextSpeed = Math.min(6.4, 2.8 + (stack.length - 1) * 0.24);
       const startLeft = stack.length % 2 === 0;
