@@ -15,8 +15,6 @@ const staticPaths = [
   '/tablero/board-svg.js',
   '/tablero/qr.js',
   '/tablero/city-drawing-tbe.jpg',
-  '/tablero/guia-monitos-barro.jpg',
-  '/tablero/mockup-mesa-tbe.jpg',
 ];
 for (const p of staticPaths) {
   const res = await fetch(BASE + p);

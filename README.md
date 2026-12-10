@@ -7,14 +7,13 @@ Juego de mesa **híbrido (físico + digital)** inspirado en los proyectos, mater
 
 ---
 
-## 🗺️ Archivos del Tablero Físico (`tablero/`)
+## 🗺️ Archivos del Tablero Físico (`tablero/`) — 100% en español
 - [`tablero/tablero-tbe-web-60x60cm.svg`](tablero/tablero-tbe-web-60x60cm.svg): **Listo para imprimir en plotter a 60×60 cm** (estilo visual exacto de `tatianabilbao.com`: blanco puro, dibujo a línea, 27 proyectos reales y los 8 colores de categoría).
 - [`tablero/preview-tablero-tatianabilbao.png`](tablero/preview-tablero-tatianabilbao.png): Vista previa en PNG del tablero terminado.
-- [`tablero/tablero-tbe-color-60x60cm.svg`](tablero/tablero-tbe-color-60x60cm.svg): Versión **vectorial pura a color** editable en Illustrator/Rhino.
+- [`tablero/tablero-tbe-color-60x60cm.svg`](tablero/tablero-tbe-color-60x60cm.svg): Versión **vectorial pura minimalista** editable en Illustrator/Rhino.
 - [`tablero/tablero-tbe-laser-60x60cm.svg`](tablero/tablero-tbe-laser-60x60cm.svg): Versión **corte láser** (negro grabado, rojo corte + guías de 4 módulos encajables de 30×30 cm).
 - [`tablero/guia-monitos-barro.jpg`](tablero/guia-monitos-barro.jpg): Referencia visual para esculpir los 6 monitos de barro.
-- [`tablero/mockup-mesa-tbe.jpg`](tablero/mockup-mesa-tbe.jpg): Mockup del juego en mesa de taller.
-- **Estudio interactivo del tablero:** al correr la app, abre `/tablero/` para cambiar el **QR central** por tu URL definitiva antes de exportar SVG o imprimir PDF.
+- **Estudio interactivo del tablero:** al correr o desplegar la app, abre `/tablero/` para cambiar el **QR central** por tu URL definitiva antes de exportar SVG o imprimir PDF.
 - **Regenerar SVGs por terminal con tu URL real:**
   ```bash
   node tablero/export-svgs.mjs https://juego-de-mesa.<tu-subdominio>.workers.dev
@@ -22,7 +21,8 @@ Juego de mesa **híbrido (físico + digital)** inspirado en los proyectos, mater
 
 ---
 
-## 📱 Microjuegos y Mecánicas en Vivo
+## 📱 Microjuegos y Mecánicas en Vivo (Bilingüe ES / EN)
+Cada jugador puede cambiar entre **Español e Inglés (`ES / EN`)** en cualquier momento desde su celular.
 1. **🧠 Trivia TBE:** Preguntas de proyectos, materiales y cultura del estudio (bono por rapidez).
 2. **🏛️ Adivina el Proyecto:** 3 pistas progresivas de materialidad, lugar y concepto.
 3. **✂️ Collage Exprés:** Lienzo táctil en tu celular para armar un collage estilo TBE + votación anónima en vivo.

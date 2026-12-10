@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import '../shared/qr.js';
-import '../shared/board-svg.js';
+import '../public/tablero/qr.js';
+import '../public/tablero/board-svg.js';
 
 const content = JSON.parse(fs.readFileSync(new URL('../content/content.json', import.meta.url), 'utf8'));
-const board = JSON.parse(fs.readFileSync(new URL('../shared/board-data.json', import.meta.url), 'utf8'));
+const board = JSON.parse(fs.readFileSync(new URL('../public/tablero/board-data.json', import.meta.url), 'utf8'));
 
 test('content.json tiene los 5 tipos de microjuego y preguntas bilingues ES/EN validas', () => {
   for (const t of ['trivia', 'adivina', 'collage', 'tapial', 'vf']) {
