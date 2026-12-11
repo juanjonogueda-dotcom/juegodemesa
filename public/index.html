@@ -70,8 +70,20 @@ wall.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.id)open
 /* ---- ruleta vertical ---- */
 const box=document.getElementById('box'),rl=document.getElementById('rl');
 const items=order.map(id=>{const d=document.createElement('div');d.className='it';d.dataset.id=id;rl.appendChild(d);return d;});
-const loaded=new Set();
-function ensure(i){for(let k=i-4;k<=i+4;k++){if(k<0||k>=items.length||loaded.has(k))continue;loaded.add(k);const im=new Image();im.src='png/sticker_'+order[k]+'.png';im.alt='Sticker '+order[k];im.draggable=false;items[k].appendChild(im);}}
+const loaded=new Set(),big=new Map();
+const bigUrl=id=>'png/sticker_'+id+'.png';
+/* carga el PNG grande (prioridad alta/baja) y lo decodifica antes de mostrarlo */
+function getBig(id,hi){let r=big.get(id);if(r)return r;const im=new Image();im.decoding='async';im.fetchPriority=hi?'high':'low';im.src=bigUrl(id);
+ r=(im.decode?im.decode():new Promise(ok=>{im.onload=ok})).then(()=>im,()=>im);big.set(id,r);return r;}
+function ensure(i){for(let k=i-3;k<=i+3;k++){if(k<0||k>=items.length)continue;const id=order[k];
+  if(!loaded.has(k)){loaded.add(k);const im=new Image();im.src='p/sticker_'+id+'.png';im.alt='Sticker '+id;im.draggable=false;items[k].appendChild(im);
+   getBig(id,k===i).then(b=>{if(im.src!==b.src)im.src=b.src;});}
+  else if(k===i)getBig(id,true);}}
+/* precarga en segundo plano (tras cargar la página) para que el visor abra al instante */
+(function(){const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
+ let n=0,run=0;const q=order.slice();
+ function pump(){while(run<2&&n<q.length){const id=q[n++];run++;getBig(id,false).then(()=>{run--;setTimeout(pump,60);});}}
+ addEventListener('load',()=>setTimeout(pump,(window.requestIdleCallback?800:1500)));})();
 let cur=0,raf=0;
 function fx(){raf=0;const h=items[0].offsetHeight||1,c=rl.scrollTop+rl.clientHeight/2;
  cur=Math.max(0,Math.min(items.length-1,Math.round((c-rl.clientHeight*.22-h/2)/h)));
