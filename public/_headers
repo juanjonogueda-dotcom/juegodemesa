@@ -1,6 +1,6 @@
 /*
   X-Robots-Tag: noindex, nofollow
 /png/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=31536000, immutable
 /p/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=31536000, immutable
