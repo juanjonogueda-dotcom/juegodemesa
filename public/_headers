@@ -1,0 +1,6 @@
+/*
+  X-Robots-Tag: noindex, nofollow
+/png/*
+  Cache-Control: public, max-age=86400
+/p/*
+  Cache-Control: public, max-age=86400
