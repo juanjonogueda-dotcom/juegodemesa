@@ -6,10 +6,11 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" as="font" href="fonts/Union-Regular.woff2" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Union";src:url("fonts/Union-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Union";src:url("fonts/Union-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Union";src:url("fonts/Union-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Union";src:url("fonts/Union-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Union";src:url("fonts/Union-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Union";src:url("fonts/Union-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:#fff}
 body{margin:0;color:#111;font-family:"Union",sans-serif;overflow-x:hidden}
@@ -18,11 +19,12 @@ h1{font-weight:400;font-size:clamp(30px,6.4vw,68px);line-height:1.04;letter-spac
 h1 small{display:block;font-size:.42em;letter-spacing:.02em;margin-top:.35em}
 #wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:8px 4vw 72px;max-width:1400px;margin:0 auto}
 #wall img{height:clamp(104px,21vw,190px);width:auto;margin:-10px -8px;cursor:grab;position:relative;
- transform:rotate(var(--r));animation:bob var(--d) ease-in-out var(--s) infinite alternate;will-change:transform;
+ transform:rotate(var(--r));animation:bob var(--d) ease-in-out var(--s) infinite alternate;
  filter:drop-shadow(0 2px 3px rgba(0,0,0,.18));-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
-#wall img.drag{cursor:grabbing;z-index:50;animation-play-state:paused;scale:1.18;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28))}
+#wall img.drag{cursor:grabbing;z-index:50;animation-play-state:paused;will-change:transform;scale:1.18;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28))}
 @media (hover:hover){#wall img:not(.drag):hover{scale:1.15;z-index:5}}
 @keyframes bob{from{transform:rotate(var(--r)) translateY(-7px)}to{transform:rotate(calc(var(--r)*-.6)) translateY(7px)}}
+body:has(#box.on) #wall img{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){#wall img{animation:none}}
 #box{position:fixed;inset:0;background:#f3f3f1;display:none;z-index:100}
 #box.on{display:block}
@@ -43,7 +45,7 @@ const wall=document.getElementById('wall');
 const pos=new Map();
 order.forEach(id=>{
  const im=new Image();
- im.src='p/sticker_'+id+'.png';im.alt='Sticker '+id;im.loading='lazy';im.decoding='async';im.dataset.id=id;im.draggable=false;
+ im.src='p/sticker_'+id+'.webp';im.alt='Sticker '+id;im.loading='lazy';im.decoding='async';im.dataset.id=id;im.draggable=false;
  im.style.setProperty('--r',(Math.random()*14-7).toFixed(1)+'deg');
  im.style.setProperty('--d',(3+Math.random()*3).toFixed(1)+'s');
  im.style.setProperty('--s','-'+(Math.random()*4).toFixed(1)+'s');
@@ -53,8 +55,10 @@ order.forEach(id=>{
    mantener ~180 ms permite arrastrar en cualquier dirección; deslizar en vertical = scroll de la página ---- */
 let drag=null,zTop=10;
 const P=new Map();
+/* mientras se arrastra con el dedo, la página no debe hacer scroll (iOS exige listener no pasivo) */
+function blockTouch(e){e.preventDefault();}
 function begin(st){if(st.on)return;st.on=true;st.im.classList.add('drag');st.im.style.zIndex=String(++zTop);try{st.im.setPointerCapture(st.id)}catch(_){}
- if(navigator.vibrate&&st.touch)navigator.vibrate(8);drag=st;}
+ if(st.touch){addEventListener('touchmove',blockTouch,{passive:false});if(navigator.vibrate)navigator.vibrate(8);}drag=st;}
 function place(st,x,y){const p=pos.get(st.im);st.cx=p[0]+x-st.sx;st.cy=p[1]+y-st.sy;st.im.style.translate=st.cx+'px '+st.cy+'px';}
 wall.addEventListener('pointerdown',e=>{const im=e.target.closest('img');if(!im||(e.pointerType==='mouse'&&e.button))return;
  const st={im,id:e.pointerId,sx:e.clientX,sy:e.clientY,t:Date.now(),on:false,moved:false,touch:e.pointerType!=='mouse',dead:false};P.set(e.pointerId,st);
@@ -64,13 +68,11 @@ wall.addEventListener('pointermove',e=>{const st=P.get(e.pointerId);if(!st||st.d
  if(!st.on){if(st.touch&&st.moved){if(Math.abs(dx)>=Math.abs(dy))begin(st);else{clearTimeout(st.h);st.dead=true;}}return;}
  place(st,e.clientX,e.clientY);});
 function finish(e,cancel){const st=P.get(e.pointerId);if(!st)return;P.delete(e.pointerId);clearTimeout(st.h);
- if(st.on){st.im.classList.remove('drag');if(drag===st)drag=null;try{st.im.releasePointerCapture(st.id)}catch(_){}
+ if(st.on){st.im.classList.remove('drag');if(drag===st){drag=null;removeEventListener('touchmove',blockTouch);}try{st.im.releasePointerCapture(st.id)}catch(_){}
   if(st.cx!==undefined)pos.set(st.im,[st.cx,st.cy]);if(!st.moved&&!cancel)openAt(order.indexOf(st.im.dataset.id));}
  else if(!st.moved&&!st.dead&&!cancel&&Date.now()-st.t<500)openAt(order.indexOf(st.im.dataset.id));}
 wall.addEventListener('pointerup',e=>finish(e,false));
 wall.addEventListener('pointercancel',e=>finish(e,true));
-/* mientras se arrastra con el dedo, la página no debe hacer scroll (iOS exige listener no pasivo) */
-addEventListener('touchmove',e=>{if(drag)e.preventDefault();},{passive:false});
 wall.addEventListener('contextmenu',e=>e.preventDefault());
 wall.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.id)openAt(order.indexOf(e.target.dataset.id));});
 /* ---- ruleta vertical ---- */
@@ -82,7 +84,7 @@ const bigUrl=id=>'png/sticker_'+id+'.png';
 function getBig(id,hi){let r=big.get(id);if(r)return r;const im=new Image();im.decoding='async';im.fetchPriority=hi?'high':'low';im.src=bigUrl(id);
  r=(im.decode?im.decode():new Promise(ok=>{im.onload=ok})).then(()=>im,()=>im);big.set(id,r);return r;}
 function ensure(i){for(let k=i-3;k<=i+3;k++){if(k<0||k>=items.length)continue;const id=order[k];
-  if(!loaded.has(k)){loaded.add(k);const im=new Image();im.src='p/sticker_'+id+'.png';im.alt='Sticker '+id;im.draggable=false;items[k].appendChild(im);
+  if(!loaded.has(k)){loaded.add(k);const im=new Image();im.src='p/sticker_'+id+'.webp';im.alt='Sticker '+id;im.draggable=false;items[k].appendChild(im);
    getBig(id,k===i).then(b=>{if(im.src!==b.src)im.src=b.src;});}
   else if(k===i)getBig(id,true);}}
 /* precarga en segundo plano (tras cargar la página) para que el visor abra al instante */
